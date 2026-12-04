@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "redirects": [
+    { "source": "/wp-content/uploads/:path*", "destination": "/uploads/:path*", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },
     { "source": "/checkout", "destination": "/cart/", "permanent": true },
