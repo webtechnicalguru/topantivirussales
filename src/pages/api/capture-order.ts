@@ -22,6 +22,25 @@ async function getAccessToken() {
   return data.access_token as string;
 }
 
+async function sendEmail(to: string, subject: string, html: string) {
+  const key = import.meta.env.RESEND_API_KEY;
+  if (!key) return;
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: import.meta.env.EMAIL_FROM || 'Top Antivirus Sales <contact@topantivirussales.com>',
+      to: [to],
+      subject,
+      html,
+    }),
+  });
+  if (!res.ok) console.error('Resend failed:', res.status, await res.text());
+}
+
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     const { orderID } = await request.json();
@@ -35,11 +54,43 @@ export const POST: APIRoute = async ({ request }) => {
     const order = await res.json();
     if (!res.ok) return new Response(JSON.stringify({ error: order }), { status: 502 });
 
-    const capture = order.purchase_units?.[0]?.payments?.captures?.[0];
+    const unit = order.purchase_units?.[0];
+    const capture = unit?.payments?.captures?.[0];
     const status = order.status === 'COMPLETED' ? 'completed' : order.status;
 
-    // TODO: fulfill order — send license key / notify admin by email.
-    // Order details available in `order` (payer email, amount, custom_id = SKU).
+    const productName = unit?.description || unit?.custom_id || 'Digital product';
+    const amount = `${capture?.amount?.value || unit?.amount?.value} ${capture?.amount?.currency_code || unit?.amount?.currency_code || 'USD'}`;
+    const payerEmail = order.payer?.email_address || '';
+    const payerName = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(' ');
+
+    if (status === 'completed') {
+      // Alert the store owner so the license can be fulfilled manually.
+      sendEmail(
+        import.meta.env.ORDER_NOTIFY_EMAIL || 'contact@topantivirussales.com',
+        `New order ${orderID} — ${productName}`,
+        `<h2>New PayPal order received</h2>
+         <p><strong>Product:</strong> ${esc(productName)}<br/>
+         <strong>Amount:</strong> ${esc(amount)}<br/>
+         <strong>Order ID:</strong> ${esc(orderID)}<br/>
+         <strong>Capture ID:</strong> ${esc(capture?.id || '')}<br/>
+         <strong>Customer:</strong> ${esc(payerName)} &lt;${esc(payerEmail)}&gt;</p>
+         <p>Please send the license key to the customer — delivery is expected within ~15 minutes.</p>`
+      ).catch(() => {});
+
+      // Confirmation to the customer.
+      if (payerEmail) {
+        sendEmail(
+          payerEmail,
+          'Order confirmed — Top Antivirus Sales',
+          `<p>Hi ${esc(payerName || 'there')},</p>
+           <p>Thank you for your purchase of <strong>${esc(productName)}</strong> (${esc(amount)}).</p>
+           <p>Your license key and activation instructions will arrive in a separate email within approximately <strong>15 minutes</strong>.</p>
+           <p>Please check your <strong>spam, junk, and promotions folders</strong> if you don't see it. Add <strong>contact@topantivirussales.com</strong> to your contacts to ensure delivery.</p>
+           <p>Questions? Contact Mr. Kevin Jensen at <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> or <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
+           <p>— Top Antivirus Sales</p>`
+        ).catch(() => {});
+      }
+    }
 
     return new Response(JSON.stringify({
       status,
@@ -47,7 +98,7 @@ export const POST: APIRoute = async ({ request }) => {
       captureId: capture?.id,
       amount: capture?.amount?.value,
       currency: capture?.amount?.currency_code,
-      payerEmail: order.payer?.email_address,
+      payerEmail,
     }), { headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500 });

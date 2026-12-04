@@ -43,7 +43,13 @@ export const POST: APIRoute = async ({ request }) => {
         purchase_units: [{
           custom_id: p.sku || slug,
           description: p.name.slice(0, 127),
-          amount: { currency_code: p.currency || 'USD', value: p.price },
+          amount: {
+            currency_code: p.currency || 'USD',
+            value: p.price,
+            breakdown: {
+              item_total: { currency_code: p.currency || 'USD', value: p.price },
+            },
+          },
           items: [{
             name: p.name.slice(0, 127),
             quantity: '1',
