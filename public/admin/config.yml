@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: vijay0262-alt/topantivirussales
+  repo: webtechnicalguru/topantivirussales
   branch: main
   auth_type: implicit
 
