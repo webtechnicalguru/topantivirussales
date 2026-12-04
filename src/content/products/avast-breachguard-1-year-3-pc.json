@@ -1,0 +1,31 @@
+{
+ "id": 15691,
+ "name": "Avast BreachGuard 1-Year / 3-PC (Digital License)",
+ "sku": "15691",
+ "type": "simple",
+ "description": "<div>Protect your sensitive online information from data breaches and collection by third parties.</div>\n<div></div>\n<div><strong>Monitor for data breaches 24/7</strong></div>\n<div>Check for leaks of your personal info and protect it from hackers.</div>\n<div></div>\n<div><strong>Take back your personal info</strong></div>\n<div>Stop companies from collecting and selling your personal info.</div>\n<div></div>\n<div><strong>Get smart privacy advice</strong></div>\n<div>Get help adjusting the privacy settings of your online accounts.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
+ "shortDescription": "<div>Protect your sensitive online information from data breaches and collection by third parties.</div>\n<div></div>\n<div><strong>Monitor for data breaches 24/7</strong></div>\n<div>Check for leaks of your personal info and protect it from hackers.</div>\n<div></div>\n<div><strong>Take back your personal info</strong></div>\n<div>Stop companies from collecting and selling your personal info.</div>\n<div></div>\n<div><strong>Get smart privacy advice</strong></div>\n<div>Get help adjusting the privacy settings of your online accounts.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
+ "price": "59.99",
+ "regularPrice": "74.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/Avast-BreachGuard-1.png",
+   "alt": "Avast-BreachGuard",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [],
+ "tags": [
+  "avast-breachguard",
+  "avast-breachguard-1-year-3-pc"
+ ],
+ "brands": [
+  "avast"
+ ]
+}

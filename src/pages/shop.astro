@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+import categories from '../data/categories.json';
+
+const products = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const sorted = [...products].sort((a, b) => a.name.localeCompare(b.name));
+const onSaleCount = products.filter(p => p.onSale).length;
+---
+<Base title={`Shop — ${products.length} Antivirus & Security Products | Top Antivirus Sales`}>
+  <div class="page-head">
+    <h1>Shop All Products</h1>
+    <p class="sub">{products.length} digital software licenses — {onSaleCount} on sale. Instant email delivery.</p>
+  </div>
+
+  <div class="chip-row">
+    <a class="chip" href="/shop/">All ({products.length})</a>
+    {categories.filter(c => c.count > 0).map(c => (
+      <a class="chip" href={`/product-category/${c.slug}/`}>{c.name} ({c.count})</a>
+    ))}
+  </div>
+
+  <div class="prod-grid">
+    {sorted.map(p => <ProductCard product={p} />)}
+  </div>
+</Base>

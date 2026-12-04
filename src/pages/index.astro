@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+import categories from '../data/categories.json';
+import homepage from '../data/homepage.json';
+
+const products = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const onSale = products.filter(p => p.onSale).slice(0, 8);
+const featured = products.slice(0, 8);
+const title = 'Top Antivirus Sales — Genuine Digital Antivirus & Security Licenses';
+---
+<Base title={title}>
+  <section class="hero">
+    <h1>Digital Antivirus &amp; Internet Security Licenses</h1>
+    <p>Genuine software products. Clear pricing. Digital delivery by email.
+    Top Antivirus Sales is an independent online software license reseller
+    serving customers in the United States and Canada.</p>
+    <a class="btn-primary" href="/shop/">Shop Antivirus Products</a>
+  </section>
+
+  <h2 class="section-title">Shop by Brand</h2>
+  <div class="cat-grid">
+    {categories.map(c => (
+      <a class="cat-card" href={c.url}>
+        {c.name}
+        <small>{c.count} product{c.count === 1 ? '' : 's'}</small>
+      </a>
+    ))}
+  </div>
+
+  {onSale.length > 0 && (
+    <>
+      <h2 class="section-title">On Sale</h2>
+      <div class="prod-grid">
+        {onSale.map(p => <ProductCard product={p} />)}
+      </div>
+    </>
+  )}
+
+  <h2 class="section-title">Popular Products</h2>
+  <div class="prod-grid">
+    {featured.map(p => <ProductCard product={p} />)}
+  </div>
+
+  <div class="content-body" style="margin-top:48px">
+    <Fragment set:html={homepage.content} />
+  </div>
+</Base>

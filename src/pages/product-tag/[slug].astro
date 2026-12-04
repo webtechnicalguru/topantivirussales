@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+import tags from '../../data/tags.json';
+
+export async function getStaticPaths() {
+  return tags.map(t => ({ params: { slug: t.slug }, props: { tag: t } }));
+}
+
+const { tag } = Astro.props;
+const items = (await getCollection('products'))
+  .filter(e => e.data.tags.includes(tag.slug))
+  .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+---
+<Base title={`${tag.name} — Products | Top Antivirus Sales`}>
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{tag.name}</span></nav>
+  <div class="page-head">
+    <h1>{tag.name}</h1>
+    <p class="sub">{items.length} product{items.length === 1 ? '' : 's'}</p>
+  </div>
+  {items.length > 0 ? (
+    <div class="prod-grid">
+      {items.map(p => <ProductCard product={p} />)}
+    </div>
+  ) : (
+    <div class="empty-state">No products found for this tag.</div>
+  )}
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+import categories from '../../data/categories.json';
+
+export async function getStaticPaths() {
+  return categories.map(c => ({ params: { slug: c.slug }, props: { cat: c } }));
+}
+
+const { cat } = Astro.props;
+const entries = await getCollection('products');
+const items = entries
+  .filter(e => e.data.categories.includes(cat.slug))
+  .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const others = categories.filter(c => c.slug !== cat.slug && c.count > 0);
+---
+<Base title={`${cat.name} — ${cat.count} Products | Top Antivirus Sales`}>
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{cat.name}</span></nav>
+  <div class="page-head">
+    <h1>{cat.name}</h1>
+    <p class="sub">{cat.count} product{cat.count === 1 ? '' : 's'} — digital licenses with instant email delivery.</p>
+  </div>
+
+  {cat.description && <div class="content-body" set:html={cat.description} />}
+
+  <div class="chip-row">
+    <a class="chip" href="/shop/">All brands</a>
+    {others.map(c => <a class="chip" href={c.url}>{c.name} ({c.count})</a>)}
+  </div>
+
+  <div class="prod-grid">
+    {items.map(p => <ProductCard product={p} />)}
+  </div>
+</Base>

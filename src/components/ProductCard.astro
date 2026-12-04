@@ -1,0 +1,26 @@
+---
+interface Product {
+  name: string; slug: string; url: string; price: string;
+  regularPrice: string | null; onSale: boolean; inStock: boolean;
+  stockText: string;
+  images: { src: string; alt: string }[];
+}
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const img = p.images[0];
+const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPrice}` : null;
+---
+<article class="prod-card">
+  <a class="thumb" href={p.url} aria-label={p.name}>
+    {img && <img src={img.src} alt={img.alt || p.name} loading="lazy" />}
+  </a>
+  <div class="body">
+    <a class="name" href={p.url}>{p.name}</a>
+    <div class="price-row">
+      <span class="price"><span class="currency">$</span>{p.price}</span>
+      {regular && <del>{regular}</del>}
+      {p.onSale && <span class="badge-sale">Sale</span>}
+    </div>
+    {p.inStock && <span class="badge-stock">{p.stockText || 'In stock'}</span>}
+  </div>
+</article>

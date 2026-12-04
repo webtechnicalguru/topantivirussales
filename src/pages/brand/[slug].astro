@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+import brands from '../../data/brands.json';
+
+export async function getStaticPaths() {
+  return brands.map(b => ({ params: { slug: b.slug }, props: { brand: b } }));
+}
+
+const { brand } = Astro.props;
+const items = (await getCollection('products'))
+  .filter(e => e.data.brands.includes(brand.slug))
+  .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+---
+<Base title={`${brand.name} Products — Digital Licenses | Top Antivirus Sales`}>
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{brand.name}</span></nav>
+  <div class="page-head">
+    <h1>{brand.name}</h1>
+    <p class="sub">{items.length} product{items.length === 1 ? '' : 's'} — genuine digital licenses with instant email delivery.</p>
+  </div>
+  <div class="prod-grid">
+    {items.map(p => <ProductCard product={p} />)}
+  </div>
+</Base>

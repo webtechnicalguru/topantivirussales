@@ -1,0 +1,31 @@
+{
+ "id": 15706,
+ "name": "Avast Driver Updater 1-Year / 3-PC (Digital License)",
+ "sku": "15706",
+ "type": "simple",
+ "description": "<div>Scan, update, and fix all your PC’s drivers to keep your computer and its accessories running smoothly.</div>\n<div></div>\n<div>Automatically scans over 5 million drivers for peak PC performance</div>\n<div></div>\n<div>Less crashing</div>\n<div></div>\n<div>Faster browsing</div>\n<div></div>\n<div>Better graphics</div>\n<div></div>\n<div>Richer audio</div>\n<div></div>\n<div>Fewer device problems</div>\n<div></div>\n<div>Avast Driver Updater detects old, corrupt, missing, or outdated drivers, fixes bugs and vulnerabilities, and backs up and restores current drivers.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
+ "shortDescription": "<div>Scan, update, and fix all your PC’s drivers to keep your computer and its accessories running smoothly.</div>\n<div></div>\n<div>Automatically scans over 5 million drivers for peak PC performance</div>\n<div></div>\n<div>Less crashing</div>\n<div></div>\n<div>Faster browsing</div>\n<div></div>\n<div>Better graphics</div>\n<div></div>\n<div>Richer audio</div>\n<div></div>\n<div>Fewer device problems</div>\n<div></div>\n<div>Avast Driver Updater detects old, corrupt, missing, or outdated drivers, fixes bugs and vulnerabilities, and backs up and restores current drivers.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
+ "price": "59.99",
+ "regularPrice": "74.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/Avast-Driver-Updater.png",
+   "alt": "Avast Driver Updater",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [],
+ "tags": [
+  "avast-driver-updater",
+  "avast-driver-updater-1-year-3-pc"
+ ],
+ "brands": [
+  "avast"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": 15661,
+ "name": "Avast Ultimate &#8211; 1-Year / 5-Device (Digital License)",
+ "sku": "15661",
+ "type": "simple",
+ "description": "<div class=\"actionboxes-list__item\">\n<div class=\"actionboxes-list__title h7 mb-2\">Avast Premium Security</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\"><img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Browse, bank, and shop safely — it’s much more than antivirus.</span></div>\n</div>\n</div>\n<div class=\"actionboxes-list__item\">\n<div class=\"h7 mt-3 mb-2\">Avast SecureLine VPN</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\"><img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Get true privacy with a click — even on unsecured or public Wi-Fi.</span></div>\n</div>\n</div>\n<div class=\"actionboxes-list__item\">\n<div class=\"h7 mt-3 mb-2\">Avast Cleanup Premium</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\"><img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Rid your devices of junk and enjoy speedy performance.</span></div>\n</div>\n</div>\n<div class=\"actionboxes-list__item\">\n<div class=\"h7 mt-3 mb-2\">Avast AntiTrack</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\">\n <img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Stop snoops from tracking you — disguise your online identity with a click.</span><br />\n <strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11, Mac OS 10.12, Mac OS 10.13, Mac OS 10.14, Mac OS 10.15, Mac OS 11 Mac OS 12, Android 6, Android 7, Android 8, Android 9, Android 10, Android 11, Android 12, iOS 12, iOS 13, iOS 14, iOS 15\n </div>\n</div>\n</div>",
+ "shortDescription": "<div class=\"actionboxes-list__item\">\n<div class=\"actionboxes-list__title h7 mb-2\">Avast Ultimate &#8211; 1-Year / 5-Device</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\"><img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Browse, bank, and shop safely — it’s much more than antivirus.</span></div>\n</div>\n</div>\n<div class=\"actionboxes-list__item\">\n<div class=\"h7 mt-3 mb-2\">Avast SecureLine VPN</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\"><img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Get true privacy with a click — even on unsecured or public Wi-Fi.</span></div>\n</div>\n</div>\n<div class=\"actionboxes-list__item\">\n<div class=\"h7 mt-3 mb-2\">Avast Cleanup Premium</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\"><img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Rid your devices of junk and enjoy speedy performance.</span></div>\n</div>\n</div>\n<div class=\"actionboxes-list__item\">\n<div class=\"h7 mt-3 mb-2\">Avast AntiTrack</div>\n<div class=\"list-icons list-icons--vertical list-icons--small\" data-cmp-name=\"cmp-list-icons\">\n<div class=\"list-icons__item\">\n <img src=\"https://static3.avast.com/10001770/web/i/v2/components/tick-orange-16px.svg\" alt=\"\" /><span class=\"list-icons__text\">Stop snoops from tracking you — disguise your online identity with a click.</span><br />\n <strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11, Mac OS 10.12, Mac OS 10.13, Mac OS 10.14, Mac OS 10.15, Mac OS 11 Mac OS 12, Android 6, Android 7, Android 8, Android 9, Android 10, Android 11, Android 12, iOS 12, iOS 13, iOS 14, iOS 15\n </div>\n</div>\n</div>",
+ "price": "87.99",
+ "regularPrice": "109.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/Untitled-1.png",
+   "alt": "Avast Ultimate 2-Year 1-PC",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [],
+ "tags": [
+  "avast",
+  "avast-ultimate",
+  "avast-ultimate-1-year-5-device"
+ ],
+ "brands": [
+  "avast"
+ ]
+}

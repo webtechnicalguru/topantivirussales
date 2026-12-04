@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import categories from '../data/categories.json';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Genuine digital antivirus & internet security licenses. Instant email delivery. Prices for customers in the USA and Canada.' } = Astro.props;
+const path = Astro.url.pathname;
+const site = 'https://topantivirussales.com';
+const canonical = new URL(path, site).href;
+
+const nav = [
+  { label: 'Shop', href: '/shop/' },
+  { label: 'About Us', href: '/about-us-3/' },
+  { label: 'How Delivery Works', href: '/how-digital-delivery-works/' },
+  { label: 'FAQs', href: '/faqs/' },
+  { label: 'Contact', href: '/contact-us/' },
+];
+
+const year = new Date().getFullYear();
+const footerCols = [
+  {
+    title: 'Shop',
+    links: categories.map(c => ({ label: c.name, href: c.url })),
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Us', href: '/about-us-3/' },
+      { label: 'Contact Us', href: '/contact-us/' },
+      { label: 'FAQs', href: '/faqs/' },
+      { label: 'How Digital Delivery Works', href: '/how-digital-delivery-works/' },
+      { label: 'Supplier Verification', href: '/supplier-verification/' },
+    ],
+  },
+  {
+    title: 'Policies',
+    links: [
+      { label: 'Terms & Conditions', href: '/terms-and-conditions/' },
+      { label: 'Privacy Policy', href: '/privacy-policy/' },
+      { label: 'Return Policy', href: '/return-policy/' },
+      { label: 'Disclaimer', href: '/disclaimer/' },
+      { label: 'Cookie Policy', href: '/cookie-policy/' },
+      { label: 'Digital Delivery & Shipping', href: '/digital-delivery-shipping-policy/' },
+      { label: 'Why Prices Differ', href: '/why-our-prices-may-differ/' },
+      { label: 'License Disclosure', href: '/product-purchase-license-disclosure/' },
+    ],
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">Top<span>AntiVirus</span>Sales</a>
+      <nav class="main-nav">
+        {nav.map(n => (
+          <a href={n.href} class={path === n.href ? 'active' : ''}>{n.label}</a>
+        ))}
+      </nav>
+      <a class="header-cta" href="/shop/">Shop Now</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Top<span>AntiVirus</span>Sales</div>
+          <p style="font-size:14px;max-width:280px;margin-top:12px">
+            Independent online software license reseller. Genuine digital
+            antivirus and internet security products with email delivery for
+            customers in the USA and Canada.
+          </p>
+        </div>
+        {footerCols.map(col => (
+          <div>
+            <h4>{col.title}</h4>
+            <ul>
+              {col.links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; {year} Top Antivirus Sales. All rights reserved.</span>
+        <span>Digital products &middot; License keys delivered by email</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

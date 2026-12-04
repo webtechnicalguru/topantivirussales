@@ -1,0 +1,130 @@
+[
+ {
+  "id": 20,
+  "name": "Avast",
+  "slug": "avast",
+  "url": "/product-category/avast/",
+  "count": 23,
+  "description": ""
+ },
+ {
+  "id": 71,
+  "name": "AVG",
+  "slug": "avg",
+  "url": "/product-category/avg/",
+  "count": 15,
+  "description": ""
+ },
+ {
+  "id": 74,
+  "name": "Bitdefender",
+  "slug": "bitdefender",
+  "url": "/product-category/bitdefender/",
+  "count": 14,
+  "description": ""
+ },
+ {
+  "id": 77,
+  "name": "Eset",
+  "slug": "eset",
+  "url": "/product-category/eset/",
+  "count": 13,
+  "description": ""
+ },
+ {
+  "id": 374,
+  "name": "HMA VPN",
+  "slug": "hma-vpn",
+  "url": "/product-category/hma-vpn/",
+  "count": 1,
+  "description": ""
+ },
+ {
+  "id": 464,
+  "name": "Iolo",
+  "slug": "iolo",
+  "url": "/product-category/iolo/",
+  "count": 4,
+  "description": ""
+ },
+ {
+  "id": 466,
+  "name": "MalwareBytes",
+  "slug": "malwarebytes",
+  "url": "/product-category/malwarebytes/",
+  "count": 3,
+  "description": ""
+ },
+ {
+  "id": 73,
+  "name": "Mcafee",
+  "slug": "mcafee",
+  "url": "/product-category/mcafee/",
+  "count": 15,
+  "description": ""
+ },
+ {
+  "id": 463,
+  "name": "Microsoft",
+  "slug": "microsoft",
+  "url": "/product-category/microsoft/",
+  "count": 4,
+  "description": ""
+ },
+ {
+  "id": 72,
+  "name": "Norton",
+  "slug": "norton",
+  "url": "/product-category/norton/",
+  "count": 11,
+  "description": ""
+ },
+ {
+  "id": 81,
+  "name": "Panda Dom",
+  "slug": "panda-dom",
+  "url": "/product-category/panda-dom/",
+  "count": 7,
+  "description": ""
+ },
+ {
+  "id": 79,
+  "name": "Trend Micro",
+  "slug": "trend-micro",
+  "url": "/product-category/trend-micro/",
+  "count": 6,
+  "description": ""
+ },
+ {
+  "id": 453,
+  "name": "TrustPort",
+  "slug": "trustport",
+  "url": "/product-category/trustport/",
+  "count": 1,
+  "description": ""
+ },
+ {
+  "id": 443,
+  "name": "VIPRE",
+  "slug": "vipre",
+  "url": "/product-category/vipre/",
+  "count": 1,
+  "description": ""
+ },
+ {
+  "id": 76,
+  "name": "Watchdog",
+  "slug": "watchdog",
+  "url": "/product-category/watchdog/",
+  "count": 9,
+  "description": ""
+ },
+ {
+  "id": 82,
+  "name": "Webroot",
+  "slug": "webroot",
+  "url": "/product-category/webroot/",
+  "count": 8,
+  "description": ""
+ }
+]

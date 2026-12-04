@@ -1,0 +1,39 @@
+{
+ "id": 15693,
+ "name": "Avast Cleanup Premium 1-Year 1-PC (Digital License)",
+ "sku": "15693",
+ "type": "simple",
+ "description": "<h2>Avast Cleanup Premium 1-Year 1-PC| Optimize &amp; Speed Up Your Computer</h2>\n<p>Give your PC a new lease on life with <strong>Avast Cleanup Premium 1-Year 1-PC</strong>. This advanced optimization tool automatically cleans junk files, removes bloatware, and repairs system issues to boost speed and stability.<br />\n Designed by Avast’s performance experts, Cleanup Premium ensures your computer stays optimized with regular automatic maintenance, so you can work, play, and browse without slowdowns or crashes.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Automatic Maintenance</strong> – Cleans junk files, cache, and broken shortcuts automatically.</li>\n<li> <strong>Disk Cleaner</strong> – Removes leftover and temporary files to free up valuable space.</li>\n<li> <strong>Registry Cleaner</strong> – Fixes hidden registry issues for a smoother, more stable PC.</li>\n<li> <strong>Sleep Mode</strong> – Puts background programs to sleep to improve system speed.</li>\n<li> <strong>Bloatware Removal</strong> – Detects and uninstalls unused apps that slow down your PC.</li>\n<li> <strong>Automatic Updates</strong> – Keeps your system tools current for peak performance.</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 10, 8.1, 8, or 7 (SP2)</li>\n<li><strong>RAM:</strong> Minimum 1 GB (recommended 2 GB)</li>\n<li><strong>Disk Space:</strong> 2 GB free</li>\n<li><strong>Internet Connection:</strong> Required for activation and updates</li>\n</ul>\n<h3>Why Choose Avast Cleanup Premium – 1-Year / 1-PC? Enjoy faster startups, smoother multitasking, and extended system life.</p>",
+ "shortDescription": "<p>Boost your PC performance with <strong>Avast Cleanup Premium 1-Year 1-PC</strong>. Clean junk files, fix registry issues, and speed up your system for faster startup and smoother performance. Keep your computer running like new all year long!</p>",
+ "price": "39.99",
+ "regularPrice": "59.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/Avast-Cleanup-Premium.png",
+   "alt": "Avast Cleanup Premium 1-Year 1-PC",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [],
+ "tags": [
+  "avast-cleanup",
+  "avast-cleanup-premium",
+  "avast-cleanup-premium-1-year-1-pc",
+  "avast-optimization-tool",
+  "avast-pc-cleaner",
+  "best-pc-cleaner-software",
+  "junk-file-cleaner",
+  "pc-performance-booster",
+  "registry-cleaner",
+  "system-optimizer"
+ ],
+ "brands": [
+  "avast"
+ ]
+}

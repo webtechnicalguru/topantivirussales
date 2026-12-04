@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "norton",
+  "name": "Norton",
+  "count": 11
+ },
+ {
+  "slug": "avg",
+  "name": "AVG",
+  "count": 15
+ },
+ {
+  "slug": "malwarebytes",
+  "name": "Malwarebytes",
+  "count": 3
+ },
+ {
+  "slug": "eset",
+  "name": "ESET",
+  "count": 13
+ },
+ {
+  "slug": "iolo",
+  "name": "Iolo",
+  "count": 4
+ },
+ {
+  "slug": "mcafee",
+  "name": "Mcafee",
+  "count": 15
+ },
+ {
+  "slug": "bitdefender",
+  "name": "Bitdefender",
+  "count": 14
+ },
+ {
+  "slug": "microsoft",
+  "name": "Microsoft",
+  "count": 4
+ },
+ {
+  "slug": "trustport",
+  "name": "Trustport",
+  "count": 1
+ },
+ {
+  "slug": "vipre",
+  "name": "Vipre",
+  "count": 1
+ },
+ {
+  "slug": "webroot",
+  "name": "Webroot",
+  "count": 8
+ },
+ {
+  "slug": "avast",
+  "name": "Avast",
+  "count": 23
+ },
+ {
+  "slug": "hma-vpn",
+  "name": "HMA Vpn",
+  "count": 1
+ },
+ {
+  "slug": "trend-micro",
+  "name": "Trend Micro",
+  "count": 6
+ },
+ {
+  "slug": "panda-dome",
+  "name": "Panda Dome",
+  "count": 7
+ },
+ {
+  "slug": "watchdog",
+  "name": "Watchdog",
+  "count": 9
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "id": 15854,
+ "name": "ESET Small Business Security 1-Year / 5-Device",
+ "sku": "15854",
+ "type": "simple",
+ "description": "<h2>ESET Small Business Security 1-Year / 5-Device – USA/Canada | Advanced Protection for Growing Businesses</h2>\n<p><strong>ESET Small Business Security 1-Year / 5-Device – USA/Canada</strong> is a powerful, all-in-one cybersecurity solution designed specifically for small and medium-sized businesses. It delivers advanced protection for up to five devices — including PCs, laptops, and mobile devices — ensuring your company’s data, network, and customer information stay secure from modern cyberthreats.<br />\n Built on ESET’s advanced <strong>NOD32 technology</strong> and enhanced with <strong>LiveGuard AI</strong>, <strong>ESET Small Business Security 1-Year / 5-Device – USA/Canada</strong> combines real-time malware protection, data encryption, device management, and anti-phishing defense in one streamlined package. Whether your team works remotely or on-site, ESET provides confidence and uninterrupted productivity through intelligent, lightweight protection.</p>\n<h3> Key Features of ESET Small Business Security 1-Year / 5-Device – USA/Canada</h3>\n<ul>\n<li> <strong>Business-Grade Antivirus &amp; Antispyware:</strong> Protects against viruses, ransomware, spyware, and zero-day threats across all company devices.</li>\n<li> <strong>Advanced Network Protection:</strong> Shields your business network from hacking attempts, phishing attacks, and unauthorized intrusions.</li>\n<li> <strong>Data Encryption &amp; Privacy Tools:</strong> Encrypt sensitive business files, customer records, and removable media to ensure confidentiality and compliance.</li>\n<li> <strong>AI-Powered Threat Detection:</strong> Uses ESET’s LiveGuard AI technology to analyze unknown files in real time and block emerging threats automatically.</li>\n<li> <strong>Multi-Device Protection:</strong> Safeguards up to five endpoints — desktops, laptops, or Android devices — with one easy-to-manage subscription.</li>\n<li> <strong>Centralized Management Console:</strong> Monitor, deploy, and control all devices remotely using ESET’s intuitive cloud-based management dashboard.</li>\n<li> <strong>Lightweight &amp; Performance-Optimized:</strong> Designed to protect your business operations without slowing systems or disrupting workflows.</li>\n</ul>\n<h3> Why Choose ESET Small Business Security 1-Year / 5-Device – USA/Canada?</h3>\n<p><strong>ESET Small Business Security 1-Year / 5-Device – USA/Canada</strong> provides advanced protection that small businesses can rely on. It’s reliable by entrepreneurs, IT professionals, and business owners who value security, performance, and simplicity.<br />\n With its combination of AI-based detection, secure encryption, and centralized control, this product ensures complete digital resilience — helping you meet compliance standards and protect business continuity. From financial data to client communications, ESET shields every aspect of your operation with strong precision and reliability.</p>\n<h3> Ideal For:</h3>\n<ul>\n<li>Small businesses, startups, and remote teams</li>\n<li>Entrepreneurs managing multiple company devices</li>\n<li>Offices that need simple, scalable, and secure cybersecurity</li>\n</ul>\n<h3> System Requirements</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8.1, 8; macOS 10.10+; Android 5.0+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.2 GB free disk space</li>\n<li><strong>Internet Connection:</strong> Required for activation, cloud sync, and updates</li>\n<li><strong>Region:</strong> Valid for USA/Canada only</li>\n</ul>\n<p><em>Empower your business with <strong>ESET Small Business Security 1-Year / 5-Device – USA/Canada</strong> — advanced, lightweight protection built to secure your success.</em></p>",
+ "shortDescription": "<p><strong>ESET Small Business Security 1-Year / 5-Device – USA/Canada</strong> delivers enterprise-level protection for small offices. Protect 5 devices with AI-powered antivirus, encryption, and remote management.</p>",
+ "price": "199.99",
+ "regularPrice": "259.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "19 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/ESET-Small-Business-Security.jpg",
+   "alt": "ESET Small Business Security 1-Year / 5-Device – USA/Canada",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "eset"
+ ],
+ "tags": [
+  "ai-antivirus",
+  "business-antivirus",
+  "business-network-security",
+  "data-encryption",
+  "enterprise-security",
+  "eset-antivirus",
+  "eset-small-business",
+  "eset-small-business-security-1-year-5-device-usa-canada",
+  "eset-smart-security-premium",
+  "eset-smart-security-premium-2-years-1-device-usa",
+  "eset-usa-license",
+  "ransomware-protection"
+ ],
+ "brands": [
+  "eset"
+ ]
+}

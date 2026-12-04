@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+import categories from '../../data/categories.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('products');
+  return entries.map(e => ({
+    params: { slug: e.id },
+    props: { product: { slug: e.id, url: `/product/${e.id}/`, ...e.data } },
+  }));
+}
+
+const { product: p } = Astro.props;
+const cat = categories.find(c => p.categories.includes(c.slug));
+const img = p.images[0];
+const site = 'https://topantivirussales.com';
+const url = site + p.url;
+const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const all = (await getCollection('products')).map(e => ({ slug: e.id, ...e.data }));
+const related = all
+  .filter(x => x.slug !== p.slug && x.categories.some(c => p.categories.includes(c)))
+  .slice(0, 4);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  description: (plainDesc || p.name).slice(0, 500),
+  sku: p.sku,
+  image: img ? site + img.src : undefined,
+  brand: { '@type': 'Brand', name: cat?.name || 'Top Antivirus Sales' },
+  offers: {
+    '@type': 'Offer',
+    url,
+    priceCurrency: p.currency || 'USD',
+    price: p.price,
+    availability: p.inStock
+      ? 'https://schema.org/InStock'
+      : 'https://schema.org/OutOfStock',
+  },
+};
+---
+<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || `${p.name} — genuine digital license, instant email delivery.`).slice(0, 155)}>
+  <nav class="crumbs">
+    <a href="/">Home</a> / <a href="/shop/">Shop</a>
+    {cat && <> / <a href={cat.url}>{cat.name}</a></>}
+    / <span>{p.name}</span>
+  </nav>
+
+  <div class="product-layout">
+    <div class="product-image">
+      {img && <img src={img.src} alt={img.alt || p.name} />}
+    </div>
+    <div class="product-info">
+      <h1>{p.name}</h1>
+      <div class="product-meta">
+        {cat && <a href={cat.url}>{cat.name}</a>}
+        {p.sku && <span> &middot; SKU: {p.sku}</span>}
+      </div>
+
+      <div class="buy-box">
+        <div class="buy-price">
+          <span class="price"><span class="currency">$</span>{p.price}</span>
+          {p.regularPrice && p.regularPrice !== p.price && <del>${p.regularPrice}</del>}
+          {p.onSale && <span class="badge-sale">Sale</span>}
+        </div>
+        {p.inStock ? (
+          <div id="paypal-button" data-slug={p.slug} data-client-id={import.meta.env.PUBLIC_PAYPAL_CLIENT_ID || ''}></div>
+        ) : (
+          <span class="badge-stock" style="color:var(--sale)">Out of stock</span>
+        )}
+      </div>
+      <p class="delivery-note">
+        {p.inStock ? (p.stockText || 'In stock') : 'Currently unavailable'}
+        &middot; Digital license delivered by email after payment &middot; Secure PayPal checkout
+      </p>
+
+      <div class="content-body" style="margin-top:28px">
+        {p.shortDescription && <Fragment set:html={p.shortDescription} />}
+        <Fragment set:html={p.description} />
+      </div>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="related">
+      <h2 class="section-title">Related Products</h2>
+      <div class="prod-grid">
+        {related.map(r => <ProductCard product={{ slug: r.slug, url: `/product/${r.slug}/`, ...r }} />)}
+      </div>
+    </section>
+  )}
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  {p.inStock && (
+    <script is:inline>
+      (function () {
+        var container = document.getElementById('paypal-button');
+        if (!container) return;
+        var slug = container.dataset.slug;
+        var clientId = container.dataset.clientId;
+        if (!clientId) {
+          container.innerHTML = '<a class="btn-buy disabled" href="/contact-us/">Order via PayPal</a>';
+          return;
+        }
+        var sdk = document.createElement('script');
+        sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + clientId + '&currency=USD&intent=capture&components=buttons';
+        sdk.onload = function () {
+          paypal.Buttons({
+            style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
+            createOrder: function () {
+              return fetch('/api/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slug: slug }),
+              }).then(function (r) { return r.json(); })
+                .then(function (o) { if (!o.id) throw new Error(o.error || 'order failed'); return o.id; });
+            },
+            onApprove: function (data) {
+              return fetch('/api/capture-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ orderID: data.orderID }),
+              }).then(function (r) { return r.json(); })
+                .then(function () { window.location.href = '/order-success/'; });
+            },
+            onError: function () {
+              container.innerHTML = '<p style="color:#e02424;font-size:13px">PayPal checkout failed. Please try again or <a href="/contact-us/">contact us</a>.</p>';
+            },
+          }).render('#paypal-button');
+        };
+        document.head.appendChild(sdk);
+      })();
+    </script>
+  )}
+</Base>
