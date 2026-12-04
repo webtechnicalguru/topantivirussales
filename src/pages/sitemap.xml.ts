@@ -16,6 +16,7 @@ export const GET: APIRoute = async () => {
   const urls = [
     urlEntry('/', undefined, '1.0'),
     urlEntry('/shop/', undefined, '0.9'),
+    urlEntry('/deals/', undefined, '0.8'),
     ...categories.map(c => urlEntry(c.url, undefined, '0.8')),
     ...products.map(p => urlEntry(`/product/${p.slug}/`, undefined, '0.7')),
     ...tags.map(t => urlEntry(`/product-tag/${t.slug}/`, undefined, '0.4')),

@@ -68,7 +68,7 @@ const jsonLd = {
             <span class="price"><span class="currency">$</span>{p.price}</span>
             {p.regularPrice && p.regularPrice !== p.price && <del>${p.regularPrice}</del>}
           </div>
-          <span class="badge-stock">{p.inStock ? (p.stockText || 'In stock') : 'Out of stock'}</span>
+          <span class="stock">{p.inStock ? (p.stockText || 'In stock') : 'Out of stock'}</span>
         </div>
 
         {p.variants && p.variants.length > 0 && (
@@ -94,10 +94,12 @@ const jsonLd = {
         Secure checkout via PayPal. No subscription required.
       </p>
 
-      <div class="product-trust">
-        <div class="trust-cell"><span class="ic">⚡</span><b>Instant</b>Email delivery</div>
-        <div class="trust-cell"><span class="ic">🔒</span><b>Secure</b>PayPal checkout</div>
-        <div class="trust-cell"><span class="ic">✓</span><b>Genuine</b>License key</div>
+      <div class="spec-list">
+        <div><span>Delivery</span><span>Email — ~15 min</span></div>
+        <div><span>Payment</span><span>Secure PayPal checkout</span></div>
+        <div><span>License</span><span>Digital key, one-time purchase</span></div>
+        <div><span>Region</span><span>USA &amp; Canada</span></div>
+        {cat && <div><span>Brand</span><span><a href={cat.url}>{cat.name}</a></span></div>}
       </div>
 
       <div class="content-body" style="margin-top:30px">
@@ -109,7 +111,7 @@ const jsonLd = {
 
   {related.length > 0 && (
     <section class="related">
-      <h2 class="section-title">Related Products</h2>
+      <div class="section-head"><h2>You May Also Like</h2></div>
       <div class="prod-grid">
         {related.map(r => <ProductCard product={{ slug: r.slug, url: `/product/${r.slug}/`, ...r }} />)}
       </div>

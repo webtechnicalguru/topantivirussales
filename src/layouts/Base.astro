@@ -6,24 +6,20 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'Genuine digital antivirus & internet security licenses. Instant email delivery. Prices for customers in the USA and Canada.' } = Astro.props;
+const { title, description = 'Genuine digital antivirus & internet security licenses. Instant email delivery. Secure PayPal checkout for customers in the USA and Canada.' } = Astro.props;
 const path = Astro.url.pathname;
 const site = 'https://topantivirussales.com';
 const canonical = new URL(path, site).href;
-
-const nav = [
-  { label: 'Shop', href: '/shop/' },
-  { label: 'About Us', href: '/about-us-3/' },
-  { label: 'How Delivery Works', href: '/how-digital-delivery-works/' },
-  { label: 'FAQs', href: '/faqs/' },
-  { label: 'Contact', href: '/contact-us/' },
-];
 
 const year = new Date().getFullYear();
 const footerCols = [
   {
     title: 'Shop',
-    links: categories.map(c => ({ label: c.name, href: c.url })),
+    links: [
+      { label: 'All Products', href: '/shop/' },
+      { label: 'On Sale', href: '/deals/' },
+      ...categories.slice(0, 8).map(c => ({ label: c.name, href: c.url })),
+    ],
   },
   {
     title: 'Company',
@@ -61,24 +57,39 @@ const footerCols = [
   <link rel="icon" href="/logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
 </head>
 <body>
+  <div class="announce">
+    ⚡ <strong>Instant email delivery</strong> — licenses arrive in ~15 minutes &nbsp;•&nbsp;
+    🔒 Secure PayPal checkout &nbsp;•&nbsp; 🛡️ Genuine software licenses for USA &amp; Canada
+  </div>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Top Antivirus Sales — home">
-        <img src="/logo.png" alt="Top Antivirus Sales" style="height:40px;width:auto;display:block" />
+        <img src="/logo.png" alt="Top Antivirus Sales" />
       </a>
       <nav class="main-nav">
-        {nav.map(n => (
-          <a href={n.href} class={path === n.href ? 'active' : ''}>{n.label}</a>
-        ))}
+        <a href="/" class={path === '/' ? 'active' : ''}>Home</a>
+        <a href="/shop/" class={path.startsWith('/shop') || path.startsWith('/product') ? 'active' : ''}>Shop</a>
+        <details class="nav-drop">
+          <summary>Brands</summary>
+          <div class="drop">
+            {categories.map(c => (
+              <a href={c.url}>{c.name}<small>{c.count}</small></a>
+            ))}
+          </div>
+        </details>
+        <a href="/deals/" class={path === '/deals/' ? 'active' : ''}>Deals</a>
+        <a href="/faqs/" class={path === '/faqs/' ? 'active' : ''}>FAQ</a>
+        <a href="/contact-us/" class={path === '/contact-us/' ? 'active' : ''}>Contact</a>
       </nav>
-      <a class="header-cta" href="/shop/">Shop Now</a>
+      <a class="header-cta" href="/shop/">Shop Now →</a>
     </div>
   </header>
 
@@ -91,12 +102,12 @@ const footerCols = [
       <div class="footer-grid">
         <div>
           <div class="footer-brand">Top<span>AntiVirus</span>Sales</div>
-          <p style="font-size:14px;max-width:280px;margin-top:12px">
+          <p style="font-size:14px;max-width:300px;margin-top:14px">
             Independent online software license reseller. Genuine digital
-            antivirus and internet security products with email delivery for
-            customers in the USA and Canada.
+            antivirus and internet security products with instant email
+            delivery for customers in the USA and Canada.
           </p>
-          <p style="font-size:13px;margin-top:10px">
+          <p style="font-size:13px;margin-top:12px">
             <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a><br />
             <a href="tel:+18449667866">+1 (844) 966-7866</a>
           </p>
@@ -111,8 +122,14 @@ const footerCols = [
         ))}
       </div>
       <div class="footer-bottom">
-        <span>&copy; {year} Top Antivirus Sales. All rights reserved.</span>
-        <span>Digital products &middot; License keys delivered by email</span>
+        <span>© {year} Top Antivirus Sales. All rights reserved.</span>
+        <div class="pay-badges">
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">MASTERCARD</span>
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">PAYPAL</span>
+          <span class="pay-badge">APPLE PAY</span>
+        </div>
       </div>
     </div>
   </footer>

@@ -15,15 +15,14 @@ const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPric
 <article class="prod-card">
   <a class="thumb" href={p.url} aria-label={p.name}>
     {img && <img src={img.src} alt={img.alt || p.name} loading="lazy" />}
+    {p.onSale && <span class="badge-sale">Sale</span>}
   </a>
   <div class="body">
-    {cat && <span class="cat-tag">{cat.name}</span>}
+    {cat && <span class="brand-tag">{cat.name}</span>}
     <a class="name" href={p.url}>{p.name}</a>
-    <div class="price-row">
-      <span class="price"><span class="currency">$</span>{p.price}</span>
-      {regular && <del>{regular}</del>}
-      {p.onSale && <span class="badge-sale">Sale</span>}
+    <div class="foot">
+      <span class="price"><span class="cur">$</span>{p.price}{regular && <del>{regular}</del>}</span>
+      {p.inStock && <span class="stock">{p.stockText || 'In stock'}</span>}
     </div>
-    {p.inStock && <span class="badge-stock">{p.stockText || 'In stock'}</span>}
   </div>
 </article>

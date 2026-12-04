@@ -4,9 +4,12 @@ import ProductCard from '../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
 import categories from '../data/categories.json';
 
-const products = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
-const sorted = [...products].sort((a, b) => a.name.localeCompare(b.name));
+const products = (await getCollection('products'))
+  .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 const onSaleCount = products.filter(p => p.onSale).length;
+const catCounts = new Map<string, number>();
+for (const p of products) for (const c of p.categories) catCounts.set(c, (catCounts.get(c) || 0) + 1);
 ---
 <Base title={`Shop — ${products.length} Antivirus & Security Products | Top Antivirus Sales`}>
   <div class="page-head">
@@ -14,14 +17,68 @@ const onSaleCount = products.filter(p => p.onSale).length;
     <p class="sub">{products.length} digital software licenses — {onSaleCount} on sale. Instant email delivery.</p>
   </div>
 
+  <div class="toolbar">
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="product-search" type="search" placeholder="Search products…" autocomplete="off" />
+    </div>
+    <div class="sort-box">
+      <select id="product-sort">
+        <option value="name">Name A–Z</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="sale">On Sale First</option>
+      </select>
+    </div>
+  </div>
+
   <div class="chip-row">
-    <a class="chip" href="/shop/">All ({products.length})</a>
+    <a class="chip" href="/shop/" data-cat="">All ({products.length})</a>
     {categories.filter(c => c.count > 0).map(c => (
-      <a class="chip" href={`/product-category/${c.slug}/`}>{c.name} ({c.count})</a>
+      <a class="chip" href={`/product-category/${c.slug}/`}>{c.name} ({catCounts.get(c.slug) || c.count})</a>
     ))}
   </div>
 
-  <div class="prod-grid">
-    {sorted.map(p => <ProductCard product={p} />)}
+  <div class="prod-grid" id="product-grid">
+    {products.map(p => (
+      <div class="grid-item" data-name={p.name.toLowerCase()} data-price={p.price} data-sale={p.onSale ? '1' : '0'} data-cat={p.categories.join(' ')}>
+        <ProductCard product={p} />
+      </div>
+    ))}
   </div>
+  <div class="empty-state" id="no-results" style="display:none">No products match your search.</div>
+
+  <script is:inline>
+    (function () {
+      var grid = document.getElementById('product-grid');
+      var items = Array.prototype.slice.call(grid.querySelectorAll('.grid-item'));
+      var search = document.getElementById('product-search');
+      var sort = document.getElementById('product-sort');
+      var noResults = document.getElementById('no-results');
+      var params = new URLSearchParams(location.search);
+      var q = params.get('q');
+      if (q) { search.value = q; apply(); }
+
+      function apply() {
+        var term = search.value.trim().toLowerCase();
+        var visible = [];
+        items.forEach(function (el) {
+          var match = !term || el.dataset.name.indexOf(term) !== -1 || (el.dataset.cat || '').indexOf(term) !== -1;
+          el.style.display = match ? '' : 'none';
+          if (match) visible.push(el);
+        });
+        noResults.style.display = visible.length ? 'none' : 'block';
+        var mode = sort.value;
+        visible.sort(function (a, b) {
+          if (mode === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+          if (mode === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+          if (mode === 'sale') return (b.dataset.sale === '1' ? 1 : 0) - (a.dataset.sale === '1' ? 1 : 0);
+          return a.dataset.name.localeCompare(b.dataset.name);
+        });
+        visible.forEach(function (el) { grid.appendChild(el); });
+      }
+      search.addEventListener('input', apply);
+      sort.addEventListener('change', apply);
+    })();
+  </script>
 </Base>

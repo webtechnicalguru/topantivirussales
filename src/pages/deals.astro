@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+
+const products = (await getCollection('products'))
+  .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }))
+  .filter(p => p.onSale)
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+<Base title={`Today's Deals — Antivirus & Security Software on Sale | Top Antivirus Sales`}
+      description="Limited-time deals on genuine antivirus, VPN and security software licenses. Instant email delivery, secure PayPal checkout.">
+  <div class="page-head">
+    <h1>Today's Deals</h1>
+    <p class="sub">{products.length} products on sale right now — genuine licenses, instant email delivery, secure PayPal checkout.</p>
+  </div>
+
+  <div class="prod-grid">
+    {products.map(p => <ProductCard product={p} />)}
+  </div>
+  {products.length === 0 && <p class="empty-state">No deals right now — check back soon.</p>}
+</Base>
