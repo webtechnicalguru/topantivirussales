@@ -19,7 +19,11 @@ const items = (await getCollection('products'))
     <h1>{brand.name}</h1>
     <p class="sub">{items.length} product{items.length === 1 ? '' : 's'} — genuine digital licenses with instant email delivery.</p>
   </div>
-  <div class="prod-grid">
-    {items.map(p => <ProductCard product={p} />)}
-  </div>
+  {items.length > 0 ? (
+    <div class="prod-grid">
+      {items.map(p => <ProductCard product={p} />)}
+    </div>
+  ) : (
+    <div class="empty-state">No products found for this brand.</div>
+  )}
 </Base>

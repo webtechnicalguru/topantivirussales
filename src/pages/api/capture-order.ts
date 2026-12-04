@@ -58,7 +58,10 @@ export const POST: APIRoute = async ({ request }) => {
     const capture = unit?.payments?.captures?.[0];
     const status = order.status === 'COMPLETED' ? 'completed' : order.status;
 
-    const productName = unit?.description || unit?.custom_id || 'Digital product';
+    const orderItems: { name: string; quantity?: string }[] = unit?.items || [];
+    const productName = orderItems.length
+      ? orderItems.map(i => `${i.quantity}× ${i.name}`).join(', ').slice(0, 300)
+      : (unit?.description || unit?.custom_id || 'Digital product');
     const amount = `${capture?.amount?.value || unit?.amount?.value} ${capture?.amount?.currency_code || unit?.amount?.currency_code || 'USD'}`;
     const payerEmail = order.payer?.email_address || '';
     const payerName = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(' ');

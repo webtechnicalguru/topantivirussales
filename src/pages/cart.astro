@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Shopping Cart | Top Antivirus Sales">
+  <div class="page-head"><h1>Shopping Cart</h1></div>
+
+  <div id="cart-empty" class="empty-state" style="display:none">
+    <p style="font-size:17px;margin-bottom:18px">Your cart is empty.</p>
+    <a class="btn-buy" href="/shop/" style="display:inline-block;padding:13px 30px;border-radius:11px;background:var(--brand);color:#fff;font-weight:700">Continue Shopping</a>
+  </div>
+
+  <div id="cart-wrap" style="display:none">
+    <div class="cart-layout">
+      <div class="cart-items" id="cart-items"></div>
+      <aside class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="sum-row"><span>Subtotal</span><b id="cart-subtotal">$0.00</b></div>
+        <div class="sum-row"><span>Delivery</span><b>Email — instant</b></div>
+        <div class="sum-row total"><span>Total</span><b id="cart-total">$0.00</b></div>
+        <button id="checkout-btn" class="btn-checkout">Checkout with PayPal</button>
+        <p class="sum-note">🔒 Secure payment via PayPal. License keys are emailed after payment.</p>
+        <div id="paypal-button-cart"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline src="/cart.js"></script>
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      var wrap = document.getElementById('cart-wrap');
+      var empty = document.getElementById('cart-empty');
+      var itemsEl = document.getElementById('cart-items');
+
+      function money(n) { return '$' + n.toFixed(2); }
+
+      function render() {
+        var cart = TASCart.items();
+        if (!cart.length) {
+          wrap.style.display = 'none';
+          empty.style.display = 'block';
+          return;
+        }
+        wrap.style.display = 'block';
+        empty.style.display = 'none';
+        itemsEl.innerHTML = cart.map(function (it) {
+          return '<div class="cart-item" data-slug="' + it.slug + '">' +
+            '<a class="ci-img" href="' + it.url + '"><img src="' + it.img + '" alt="" loading="lazy" /></a>' +
+            '<div class="ci-info"><a class="ci-name" href="' + it.url + '">' + it.name + '</a>' +
+            '<span class="ci-price">' + money(parseFloat(it.price)) + ' each</span></div>' +
+            '<div class="ci-qty">' +
+              '<button data-act="dec" aria-label="Decrease">−</button>' +
+              '<span>' + it.qty + '</span>' +
+              '<button data-act="inc" aria-label="Increase">+</button>' +
+            '</div>' +
+            '<div class="ci-total">' + money(parseFloat(it.price) * it.qty) + '</div>' +
+            '<button class="ci-remove" data-act="remove" aria-label="Remove">✕</button>' +
+          '</div>';
+        }).join('');
+        var total = TASCart.total();
+        document.getElementById('cart-subtotal').textContent = money(total);
+        document.getElementById('cart-total').textContent = money(total);
+      }
+
+      itemsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var row = btn.closest('.cart-item');
+        var slug = row.dataset.slug;
+        var cart = TASCart.get();
+        var act = btn.dataset.act;
+        if (act === 'inc') TASCart.update(slug, cart[slug].qty + 1);
+        else if (act === 'dec') TASCart.update(slug, cart[slug].qty - 1);
+        else if (act === 'remove') TASCart.remove(slug);
+        render();
+      });
+
+      document.getElementById('checkout-btn').addEventListener('click', function () {
+        var items = TASCart.items().map(function (i) { return { slug: i.slug, qty: i.qty }; });
+        if (!items.length) return;
+        fetch('/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: items })
+        }).then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (!o.id) { alert(o.error || 'Could not start checkout. Please try again.'); return; }
+            window.location.href = 'https://www.paypal.com/checkoutnow?token=' + o.id;
+          })
+          .catch(function () { alert('Checkout failed. Please try again.'); });
+      });
+
+      document.addEventListener('cart:changed', render);
+      render();
+    });
+  </script>
+</Base>

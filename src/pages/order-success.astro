@@ -4,23 +4,61 @@ import Base from '../layouts/Base.astro';
 <Base title="Order Confirmed | Top Antivirus Sales">
   <div class="page-head"><h1>Thank You for Your Order</h1></div>
   <div class="content-body">
-    <p>Your payment was successful. <strong>Your license key and activation
-    instructions will be emailed to you within approximately 15 minutes.</strong></p>
+    <div id="order-status">
+      <p>Confirming your payment…</p>
+    </div>
 
-    <h3>Important — Check your inbox</h3>
-    <ul>
-      <li>Please check your <strong>spam, junk, and promotions folders</strong> if the email doesn't arrive in your inbox.</li>
-      <li>Add <strong>contact@topantivirussales.com</strong> to your contacts or safe-senders list so future delivery emails reach you.</li>
-      <li>If you still haven't received your license after 15–30 minutes, please contact us right away.</li>
-    </ul>
+    <div id="order-done" style="display:none">
+      <p>Your payment was successful. <strong>Your license key and activation
+      instructions will be emailed to you within approximately 15 minutes.</strong></p>
 
-    <h3>Need help with your order?</h3>
-    <p>Your account manager is <strong>Mr. Kevin Jensen</strong>.</p>
-    <ul>
-      <li>Email: <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a></li>
-      <li>Phone: <a href="tel:+18449667866">+1 (844) 966-7866</a> (Mon–Sat, 9:00 AM–6:00 PM PST)</li>
-    </ul>
+      <h3>Important — Check your inbox</h3>
+      <ul>
+        <li>Please check your <strong>spam, junk, and promotions folders</strong> if the email doesn't arrive in your inbox.</li>
+        <li>Add <strong>contact@topantivirussales.com</strong> to your contacts or safe-senders list so future delivery emails reach you.</li>
+        <li>If you still haven't received your license after 15–30 minutes, please contact us right away.</li>
+      </ul>
 
-    <p><a class="btn" href="/shop/">Continue Shopping</a></p>
+      <h3>Need help with your order?</h3>
+      <p>Your account manager is <strong>Mr. Kevin Jensen</strong>.</p>
+      <ul>
+        <li>Email: <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a></li>
+        <li>Phone: <a href="tel:+18449667866">+1 (844) 966-7866</a> (Mon–Sat, 9:00 AM–6:00 PM PST)</li>
+      </ul>
+
+      <p><a class="btn" href="/shop/">Continue Shopping</a></p>
+    </div>
   </div>
+
+  <script is:inline src="/cart.js"></script>
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var token = params.get('token');
+      var statusEl = document.getElementById('order-status');
+      var doneEl = document.getElementById('order-done');
+
+      function showDone() {
+        statusEl.style.display = 'none';
+        doneEl.style.display = 'block';
+        if (window.TASCart) TASCart.clear();
+      }
+
+      // PayPal redirect return: capture the order, then show confirmation.
+      if (token) {
+        fetch('/api/capture-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderID: token })
+        }).then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (o.status === 'completed' || o.status === 'COMPLETED' || o.captureId) showDone();
+            else { statusEl.innerHTML = '<p>Payment status: ' + (o.status || 'pending') + '. If you completed payment, your license will arrive by email shortly.</p>'; doneEl.style.display = 'block'; statusEl.style.display = 'none'; }
+          })
+          .catch(function () { showDone(); });
+      } else {
+        showDone();
+      }
+    })();
+  </script>
 </Base>

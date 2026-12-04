@@ -89,6 +89,9 @@ const footerCols = [
         <a href="/faqs/" class={path === '/faqs/' ? 'active' : ''}>FAQ</a>
         <a href="/contact-us/" class={path === '/contact-us/' ? 'active' : ''}>Contact</a>
       </nav>
+      <a class="cart-link" href="/cart/" aria-label="Shopping cart">
+        🛒<span class="cart-count" data-cart-count style="display:none">0</span>
+      </a>
       <a class="header-cta" href="/shop/">Shop Now →</a>
     </div>
   </header>
@@ -133,5 +136,6 @@ const footerCols = [
       </div>
     </div>
   </footer>
+  <script src="/cart.js" defer></script>
 </body>
 </html>

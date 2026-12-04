@@ -29,7 +29,11 @@ const others = categories.filter(c => c.slug !== cat.slug && c.count > 0);
     {others.map(c => <a class="chip" href={c.url}>{c.name} ({c.count})</a>)}
   </div>
 
-  <div class="prod-grid">
-    {items.map(p => <ProductCard product={p} />)}
-  </div>
+  {items.length > 0 ? (
+    <div class="prod-grid">
+      {items.map(p => <ProductCard product={p} />)}
+    </div>
+  ) : (
+    <div class="empty-state">No products found in this category.</div>
+  )}
 </Base>

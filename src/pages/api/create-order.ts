@@ -7,6 +7,8 @@ const PAYPAL_API = import.meta.env.PAYPAL_ENV === 'live'
   ? 'https://api-m.paypal.com'
   : 'https://api-m.sandbox.paypal.com';
 
+const SITE = 'https://topantivirussales.com';
+
 async function getAccessToken() {
   const id = import.meta.env.PAYPAL_CLIENT_ID;
   const secret = import.meta.env.PAYPAL_CLIENT_SECRET;
@@ -27,40 +29,69 @@ async function getAccessToken() {
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const { slug } = await request.json();
+    const body = await request.json();
+    // Accept { slug } for single-product checkout or { items: [{slug, qty}] } for cart
+    let requested: { slug: string; qty: number }[] = [];
+    if (body?.slug) requested = [{ slug: body.slug, qty: 1 }];
+    else if (Array.isArray(body?.items)) {
+      requested = body.items
+        .filter((i: any) => i?.slug)
+        .map((i: any) => ({ slug: String(i.slug), qty: Math.min(Math.max(parseInt(i.qty, 10) || 1, 1), 10) }));
+    }
+    if (!requested.length) return new Response(JSON.stringify({ error: 'No items' }), { status: 400 });
+
     const entries = await getCollection('products');
-    const entry = entries.find(e => e.id === slug);
-    if (!entry) return new Response(JSON.stringify({ error: 'Product not found' }), { status: 404 });
-    const p = entry.data;
-    if (!p.inStock) return new Response(JSON.stringify({ error: 'Out of stock' }), { status: 400 });
+    const lines: { name: string; sku: string; price: string; qty: number; slug: string }[] = [];
+    for (const r of requested) {
+      const entry = entries.find(e => e.id === r.slug);
+      if (!entry) return new Response(JSON.stringify({ error: `Product not found: ${r.slug}` }), { status: 404 });
+      const p = entry.data;
+      if (!p.inStock) return new Response(JSON.stringify({ error: `Out of stock: ${p.name}` }), { status: 400 });
+      lines.push({ name: p.name, sku: p.sku || r.slug, price: String(p.price), qty: r.qty, slug: r.slug });
+    }
+
+    const currency = 'USD';
+    const total = lines.reduce((s, l) => s + parseFloat(l.price) * l.qty, 0);
+    const totalStr = total.toFixed(2);
+    const summary = lines.length === 1
+      ? lines[0].name.slice(0, 127)
+      : `${lines.length} items: ${lines.map(l => l.name).join(', ').slice(0, 100)}`;
 
     const token = await getAccessToken();
+    const origin = request.headers.get('origin') || SITE;
     const res = await fetch(`${PAYPAL_API}/v2/checkout/orders`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         intent: 'CAPTURE',
         purchase_units: [{
-          custom_id: p.sku || slug,
-          description: p.name.slice(0, 127),
+          custom_id: lines.map(l => l.slug).join(',').slice(0, 127),
+          description: summary,
           amount: {
-            currency_code: p.currency || 'USD',
-            value: p.price,
+            currency_code: currency,
+            value: totalStr,
             breakdown: {
-              item_total: { currency_code: p.currency || 'USD', value: p.price },
+              item_total: { currency_code: currency, value: totalStr },
             },
           },
-          items: [{
-            name: p.name.slice(0, 127),
-            quantity: '1',
-            unit_amount: { currency_code: p.currency || 'USD', value: p.price },
-          }],
+          items: lines.map(l => ({
+            name: l.name.slice(0, 127),
+            quantity: String(l.qty),
+            unit_amount: { currency_code: currency, value: l.price },
+            sku: l.sku.slice(0, 127),
+          })),
         }],
+        application_context: {
+          brand_name: 'Top Antivirus Sales',
+          return_url: `${origin}/order-success/`,
+          cancel_url: `${origin}/cart/`,
+          user_action: 'PAY_NOW',
+        },
       }),
     });
     const order = await res.json();
     if (!res.ok) return new Response(JSON.stringify({ error: order }), { status: 502 });
-    return new Response(JSON.stringify({ id: order.id }), { headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ id: order.id, approveUrl: `https://www.paypal.com/checkoutnow?token=${order.id}` }), { headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500 });
   }

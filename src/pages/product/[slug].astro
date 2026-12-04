@@ -18,17 +18,18 @@ const img = p.images[0];
 const site = 'https://topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const plainLong = (p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 const all = (await getCollection('products')).map(e => ({ slug: e.id, ...e.data }));
 const related = all
   .filter(x => x.slug !== p.slug && x.categories.some(c => p.categories.includes(c)))
-  .slice(0, 4);
+  .slice(0, 8);
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: p.name,
-  description: (plainDesc || p.name).slice(0, 500),
+  description: (plainDesc || plainLong || p.name).slice(0, 500),
   sku: p.sku,
   image: img ? site + img.src : undefined,
   brand: { '@type': 'Brand', name: cat?.name || 'Top Antivirus Sales' },
@@ -43,7 +44,7 @@ const jsonLd = {
   },
 };
 ---
-<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || `${p.name} — genuine digital license, instant email delivery.`).slice(0, 155)}>
+<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || plainLong || `${p.name} — genuine digital license, instant email delivery.`).slice(0, 155)}>
   <nav class="crumbs">
     <a href="/">Home</a> / <a href="/shop/">Shop</a>
     {cat && <> / <a href={cat.url}>{cat.name}</a></>}
@@ -54,45 +55,53 @@ const jsonLd = {
     <div class="product-media">
       {img && <img src={img.src} alt={img.alt || p.name} />}
     </div>
+
     <div class="product-info">
-      {p.onSale && <span class="sale-banner">On Sale</span>}
       <h1>{p.name}</h1>
       <div class="product-meta">
         {cat && <a href={cat.url}>{cat.name}</a>}
-        {p.sku && <span> &middot; SKU: {p.sku}</span>}
+        {p.sku && <span>SKU: {p.sku}</span>}
+        <span class={`pdp-stock ${p.inStock ? 'in' : 'out'}`}>{p.inStock ? '✓ ' + (p.stockText || 'In stock') : 'Out of stock'}</span>
       </div>
 
-      <div class="buy-panel">
-        <div class="buy-row">
-          <div class="buy-price">
-            <span class="price"><span class="currency">$</span>{p.price}</span>
-            {p.regularPrice && p.regularPrice !== p.price && <del>${p.regularPrice}</del>}
-          </div>
-          <span class="stock">{p.inStock ? (p.stockText || 'In stock') : 'Out of stock'}</span>
+      <div class="pdp-price-row">
+        <span class="pdp-price"><span class="cur">$</span>{p.price}</span>
+        {p.regularPrice && p.regularPrice !== p.price && <del class="pdp-was">${p.regularPrice}</del>}
+        {p.onSale && <span class="sale-banner">Sale</span>}
+      </div>
+
+      {p.shortDescription && (
+        <div class="pdp-short content-body" set:html={p.shortDescription} />
+      )}
+
+      {p.variants && p.variants.length > 0 && (
+        <div class="variant-select">
+          <label for="variant">Options</label>
+          <select id="variant">
+            <option value={p.url} selected>{p.name.replace(/\s*\(Digital License\)\s*/i, '')}</option>
+            {p.variants.map(v => (
+              <option value={v.url}>{v.price ? '$' + v.price + ' — ' : ''}{v.label}</option>
+            ))}
+          </select>
         </div>
+      )}
 
-        {p.variants && p.variants.length > 0 && (
-          <div class="variant-select">
-            <label for="variant">Choose option</label>
-            <select id="variant">
-              <option value={p.url} selected>{p.name.replace(/\s*\(Digital License\)\s*/i, '')}</option>
-              {p.variants.map(v => (
-                <option value={v.url}>{v.price ? '$' + v.price + ' — ' : ''}{v.label}</option>
-              ))}
-            </select>
+      {p.inStock && (
+        <div class="pdp-actions">
+          <div class="pdp-qty">
+            <label for="qty">Qty</label>
+            <input id="qty" type="number" min="1" max="10" value="1" />
           </div>
-        )}
+          <button id="add-cart" class="btn-add-cart">Add to Cart</button>
+          <button id="buy-now" class="btn-buy-now">Buy Now</button>
+        </div>
+      )}
 
-        {p.inStock && (
-          <div class="paypal-slot">
-            <div id="paypal-button" data-slug={p.slug} data-client-id={import.meta.env.PUBLIC_PAYPAL_CLIENT_ID || ''}></div>
-          </div>
-        )}
+      <div class="product-trust">
+        <div><span>⚡</span>Instant email delivery (~15 min)</div>
+        <div><span>🔒</span>Secure PayPal checkout</div>
+        <div><span>✅</span>Genuine licensed software</div>
       </div>
-      <p class="delivery-note">
-        <strong>Digital license</strong> — delivered by email within ~15 minutes of payment.
-        Secure checkout via PayPal. No subscription required.
-      </p>
 
       <div class="spec-list">
         <div><span>Delivery</span><span>Email — ~15 min</span></div>
@@ -101,17 +110,38 @@ const jsonLd = {
         <div><span>Region</span><span>USA &amp; Canada</span></div>
         {cat && <div><span>Brand</span><span><a href={cat.url}>{cat.name}</a></span></div>}
       </div>
+    </div>
+  </div>
 
-      <div class="content-body" style="margin-top:30px">
+  <!-- Details tabs (WooCommerce-style) -->
+  <div class="pdp-tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="desc">Description</button>
+      <button class="tab-btn" data-tab="details">Additional Information</button>
+    </div>
+    <div class="tab-panel active" id="tab-desc">
+      <div class="content-body">
         {p.shortDescription && <Fragment set:html={p.shortDescription} />}
         <Fragment set:html={p.description} />
       </div>
+    </div>
+    <div class="tab-panel" id="tab-details">
+      <table class="spec-table">
+        <tbody>
+          {p.sku && <tr><th>SKU</th><td>{p.sku}</td></tr>}
+          {cat && <tr><th>Brand</th><td><a href={cat.url}>{cat.name}</a></td></tr>}
+          <tr><th>Price</th><td>${p.price}{p.regularPrice && p.regularPrice !== p.price ? ` (was $${p.regularPrice})` : ''}</td></tr>
+          <tr><th>Availability</th><td>{p.inStock ? 'In stock' : 'Out of stock'}</td></tr>
+          <tr><th>Delivery</th><td>Digital license by email, ~15 minutes</td></tr>
+          <tr><th>Region</th><td>USA &amp; Canada</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
   {related.length > 0 && (
     <section class="related">
-      <div class="section-head"><h2>You May Also Like</h2></div>
+      <div class="section-head"><h2>Related Products</h2></div>
       <div class="prod-grid">
         {related.map(r => <ProductCard product={{ slug: r.slug, url: `/product/${r.slug}/`, ...r }} />)}
       </div>
@@ -120,52 +150,55 @@ const jsonLd = {
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <script is:inline>
+  <script define:vars={{
+    slug: p.slug,
+    name: p.name,
+    price: p.price,
+    img: img ? img.src : '',
+    url: p.url,
+    inStock: p.inStock,
+  }}>
     (function () {
       var sel = document.getElementById('variant');
       if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (pnl) { pnl.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      var item = { slug: slug, name: name, price: price, img: img, url: url };
+
+      var addBtn = document.getElementById('add-cart');
+      if (addBtn) addBtn.addEventListener('click', function () {
+        var qty = parseInt(document.getElementById('qty').value, 10) || 1;
+        TASCart.add({ slug: item.slug, name: item.name, price: item.price, img: item.img, url: item.url, qty: qty });
+        var orig = addBtn.textContent;
+        addBtn.textContent = '✓ Added to Cart';
+        setTimeout(function () { addBtn.textContent = orig; }, 1600);
+      });
+
+      var buyBtn = document.getElementById('buy-now');
+      if (buyBtn) buyBtn.addEventListener('click', function () {
+        var qty = parseInt(document.getElementById('qty').value, 10) || 1;
+        buyBtn.disabled = true;
+        buyBtn.textContent = 'Redirecting…';
+        fetch('/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: [{ slug: slug, qty: qty }] })
+        }).then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (o.approveUrl || o.id) window.location.href = o.approveUrl || ('https://www.paypal.com/checkoutnow?token=' + o.id);
+            else { alert(o.error || 'Checkout failed'); buyBtn.disabled = false; buyBtn.textContent = 'Buy Now'; }
+          })
+          .catch(function () { alert('Checkout failed. Please try again.'); buyBtn.disabled = false; buyBtn.textContent = 'Buy Now'; });
+      });
     })();
   </script>
-
-  {p.inStock && (
-    <script is:inline>
-      (function () {
-        var container = document.getElementById('paypal-button');
-        if (!container) return;
-        var slug = container.dataset.slug;
-        var clientId = container.dataset.clientId;
-        if (!clientId) {
-          container.innerHTML = '<a class="btn-buy disabled" href="/contact-us/">Order via PayPal</a>';
-          return;
-        }
-        var sdk = document.createElement('script');
-        sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + clientId + '&currency=USD&intent=capture&components=buttons';
-        sdk.onload = function () {
-          paypal.Buttons({
-            style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
-            createOrder: function () {
-              return fetch('/api/create-order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ slug: slug }),
-              }).then(function (r) { return r.json(); })
-                .then(function (o) { if (!o.id) throw new Error(o.error || 'order failed'); return o.id; });
-            },
-            onApprove: function (data) {
-              return fetch('/api/capture-order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ orderID: data.orderID }),
-              }).then(function (r) { return r.json(); })
-                .then(function () { window.location.href = '/order-success/'; });
-            },
-            onError: function () {
-              container.innerHTML = '<p style="color:#e02424;font-size:13px">PayPal checkout failed. Please try again or <a href="/contact-us/">contact us</a>.</p>';
-            },
-          }).render('#paypal-button');
-        };
-        document.head.appendChild(sdk);
-      })();
-    </script>
-  )}
 </Base>
