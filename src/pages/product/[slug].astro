@@ -51,18 +51,18 @@ const jsonLd = {
     / <span>{p.name}</span>
   </nav>
 
-  <div class="product-layout">
-    <div class="product-media">
-      {img && <img src={img.src} alt={img.alt || p.name} />}
+  <div class="pdp">
+    <!-- LEFT: image -->
+    <div class="pdp-media">
+      <div class="pdp-media-frame">
+        {img && <img src={img.src} alt={img.alt || p.name} />}
+      </div>
     </div>
 
-    <div class="product-info">
+    <!-- RIGHT: buy box -->
+    <div class="pdp-buy">
+      {cat && <a class="pdp-vendor" href={cat.url}>{cat.name}</a>}
       <h1>{p.name}</h1>
-      <div class="product-meta">
-        {cat && <a href={cat.url}>{cat.name}</a>}
-        {p.sku && <span>SKU: {p.sku}</span>}
-        <span class={`pdp-stock ${p.inStock ? 'in' : 'out'}`}>{p.inStock ? '✓ ' + (p.stockText || 'In stock') : 'Out of stock'}</span>
-      </div>
 
       <div class="pdp-price-row">
         <span class="pdp-price"><span class="cur">$</span>{p.price}</span>
@@ -70,27 +70,33 @@ const jsonLd = {
         {p.onSale && <span class="sale-banner">Sale</span>}
       </div>
 
+      <div class="pdp-stockline">
+        <span class={`pdp-stock ${p.inStock ? 'in' : 'out'}`}>{p.inStock ? '✓ ' + (p.stockText || 'In stock') : 'Out of stock'}</span>
+        <span class="pdp-delivery">⚡ Digital delivery by email</span>
+      </div>
+
       {p.shortDescription && (
         <div class="pdp-short content-body" set:html={p.shortDescription} />
       )}
 
       {p.variants && p.variants.length > 0 && (
-        <div class="variant-select">
-          <label for="variant">Options</label>
-          <select id="variant">
-            <option value={p.url} selected>{p.name.replace(/\s*\(Digital License\)\s*/i, '')}</option>
+        <div class="variant-block">
+          <span class="variant-label">Options</span>
+          <div class="variant-pills">
+            <a class="vpill current" href={p.url}>{((p.name.match(/(\d+\s*[-\s]?(?:years?|yrs?|months?)[^([]*|\d+\s*[-\s]?(?:devices?|pcs?|macs?)[^([]*)/i)?.[0] || 'Current').trim().replace(/\s*-\s*$/, ''))}{p.price ? <small> ${p.price}</small> : ''}</a>
             {p.variants.map(v => (
-              <option value={v.url}>{v.price ? '$' + v.price + ' — ' : ''}{v.label}</option>
+              <a class="vpill" href={v.url}>{v.label}{v.price ? <small> ${v.price}</small> : ''}</a>
             ))}
-          </select>
+          </div>
         </div>
       )}
 
       {p.inStock && (
         <div class="pdp-actions">
           <div class="pdp-qty">
-            <label for="qty">Qty</label>
-            <input id="qty" type="number" min="1" max="10" value="1" />
+            <button type="button" data-qty="-1" aria-label="Decrease">−</button>
+            <input id="qty" type="number" min="1" max="10" value="1" readonly />
+            <button type="button" data-qty="1" aria-label="Increase">+</button>
           </div>
           <button id="add-cart" class="btn-add-cart">Add to Cart</button>
           <button id="buy-now" class="btn-buy-now">Buy Now</button>
@@ -103,29 +109,27 @@ const jsonLd = {
         <div><span>✅</span>Genuine licensed software</div>
       </div>
 
-      <div class="spec-list">
-        <div><span>Delivery</span><span>Email — ~15 min</span></div>
-        <div><span>Payment</span><span>Secure PayPal checkout</span></div>
-        <div><span>License</span><span>Digital key, one-time purchase</span></div>
-        <div><span>Region</span><span>USA &amp; Canada</span></div>
-        {cat && <div><span>Brand</span><span><a href={cat.url}>{cat.name}</a></span></div>}
-      </div>
+      <ul class="pdp-meta-list">
+        {p.sku && <li><span>SKU</span><span>{p.sku}</span></li>}
+        {cat && <li><span>Brand</span><a href={cat.url}>{cat.name}</a></li>}
+        <li><span>Delivery</span><span>Email — ~15 min</span></li>
+        <li><span>Payment</span><span>Secure PayPal</span></li>
+        <li><span>Region</span><span>USA &amp; Canada</span></li>
+      </ul>
     </div>
   </div>
 
-  <!-- Details tabs (WooCommerce-style) -->
-  <div class="pdp-tabs">
-    <div class="tab-nav">
-      <button class="tab-btn active" data-tab="desc">Description</button>
-      <button class="tab-btn" data-tab="details">Additional Information</button>
-    </div>
-    <div class="tab-panel active" id="tab-desc">
+  <!-- DETAILS: split sections -->
+  <div class="pdp-details">
+    <section class="pdd-section">
+      <h2>Description</h2>
       <div class="content-body">
         {p.shortDescription && <Fragment set:html={p.shortDescription} />}
         <Fragment set:html={p.description} />
       </div>
-    </div>
-    <div class="tab-panel" id="tab-details">
+    </section>
+    <section class="pdd-section">
+      <h2>Additional Information</h2>
       <table class="spec-table">
         <tbody>
           {p.sku && <tr><th>SKU</th><td>{p.sku}</td></tr>}
@@ -136,7 +140,7 @@ const jsonLd = {
           <tr><th>Region</th><td>USA &amp; Canada</td></tr>
         </tbody>
       </table>
-    </div>
+    </section>
   </div>
 
   {related.length > 0 && (
@@ -156,19 +160,14 @@ const jsonLd = {
     price: p.price,
     img: img ? img.src : '',
     url: p.url,
-    inStock: p.inStock,
   }}>
     (function () {
-      var sel = document.getElementById('variant');
-      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
-
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
-          document.querySelectorAll('.tab-panel').forEach(function (pnl) { pnl.classList.remove('active'); });
-          btn.classList.add('active');
-          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      // Qty stepper
+      var qty = document.getElementById('qty');
+      document.querySelectorAll('[data-qty]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = Math.min(10, Math.max(1, (parseInt(qty.value, 10) || 1) + parseInt(b.dataset.qty, 10)));
+          qty.value = v;
         });
       });
 
@@ -176,22 +175,22 @@ const jsonLd = {
 
       var addBtn = document.getElementById('add-cart');
       if (addBtn) addBtn.addEventListener('click', function () {
-        var qty = parseInt(document.getElementById('qty').value, 10) || 1;
-        TASCart.add({ slug: item.slug, name: item.name, price: item.price, img: item.img, url: item.url, qty: qty });
+        var q = parseInt(qty.value, 10) || 1;
+        TASCart.add({ slug: item.slug, name: item.name, price: item.price, img: item.img, url: item.url, qty: q });
         var orig = addBtn.textContent;
-        addBtn.textContent = '✓ Added to Cart';
+        addBtn.textContent = '✓ Added';
         setTimeout(function () { addBtn.textContent = orig; }, 1600);
       });
 
       var buyBtn = document.getElementById('buy-now');
       if (buyBtn) buyBtn.addEventListener('click', function () {
-        var qty = parseInt(document.getElementById('qty').value, 10) || 1;
+        var q = parseInt(qty.value, 10) || 1;
         buyBtn.disabled = true;
         buyBtn.textContent = 'Redirecting…';
         fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: [{ slug: slug, qty: qty }] })
+          body: JSON.stringify({ items: [{ slug: slug, qty: q }] })
         }).then(function (r) { return r.json(); })
           .then(function (o) {
             if (o.approveUrl || o.id) window.location.href = o.approveUrl || ('https://www.paypal.com/checkoutnow?token=' + o.id);
