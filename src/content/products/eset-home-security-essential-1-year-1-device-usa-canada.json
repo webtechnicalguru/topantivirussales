@@ -4,7 +4,7 @@
  "sku": "15838",
  "type": "simple",
  "description": "<h2>ESET Home Security Essential 1-Year / 1-Device – USA/Canada | Smart, Lightweight, and Reliable Protection</h2>\n<p><strong>ESET Home Security Essential 1-Year / 1-Device – USA/Canada</strong> delivers modern, intelligent protection for your personal computer. Built on ESET’s advanced antivirus engine, this advanced solution shields you from viruses, malware, spyware, ransomware, and phishing attempts — all while keeping your device fast and responsive.<br />\n Ideal for individual users, <strong>ESET Home Security Essential 1-Year / 1-Device – USA/Canada</strong> offers real-time threat detection powered by ESET’s advanced AI technology and cloud-based protection. It ensures that your digital world stays secure — whether you’re working, browsing, gaming, or shopping online. This lightweight antivirus is specifically optimized for low system impact and maximum defense, making it one of the most efficient cybersecurity solutions in its class.</p>\n<h3> Key Features of ESET Home Security Essential 1-Year / 1-Device – USA/Canada</h3>\n<ul>\n<li> <strong>Real-Time Threat Protection:</strong> Automatically detects and neutralizes malware, ransomware, spyware, and rootkits without slowing your system.</li>\n<li> <strong>Anti-Phishing &amp; Fraud Protection:</strong> Blocks fake or fraudulent websites designed to steal passwords and financial data.</li>\n<li> <strong>Lightweight Performance:</strong> ESET’s optimized engine ensures smooth operation, even on older or low-spec systems.</li>\n<li> <strong>Advanced Ransomware Shield:</strong> Prevents unauthorized encryption of your files, keeping your personal data safe.</li>\n<li> <strong>AI-Powered Defense:</strong> Uses artificial intelligence and machine learning to proactively detect emerging threats.</li>\n<li> <strong>Automatic Updates:</strong> Continuous cloud-based updates ensure you always have the latest protection.</li>\n<li> <strong>1-Year / 1-Device License:</strong> Protect one Windows PC or laptop with a full year of uninterrupted protection.</li>\n</ul>\n<h3> Why Choose ESET Home Security Essential 1-Year / 1-Device – USA/Canada?</h3>\n<p><strong>ESET Home Security Essential 1-Year / 1-Device – USA/Canada</strong> is suitable for users who need reliable, no-nonsense protection from one of the world’s most respected cybersecurity brands. With over 30 years of experience and billions of threats stopped daily, ESET combines advanced malware detection with a clean, easy-to-use interface. It’s ideal for anyone who values both speed and safety without the unnecessary bulk of larger security suites.</p>\n<h3> System Requirements</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 11, 10, 8.1, 8, 7 SP1</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.2 GB free disk space</li>\n<li><strong>Internet Connection:</strong> Required for activation and updates</li>\n<li><strong>Region:</strong> USA/Canada license only</li>\n</ul>\n<p><em>Defend your digital life with <strong>ESET Home Security Essential 1-Year / 1-Device – USA/Canada</strong> — the balance of simplicity, performance, and powerful security.</em></p>",
- "shortDescription": "<p><strong>ESET Home Security Essential 1-Year / 1-Device – USA/Canada</strong> provides intelligent, real-time protection from viruses, ransomware, and phishing. Lightweight, fast, and built for everyday security on one device.</p>",
+ "shortDescription": "<p><strong>ESET Home Security Essential 1-Year / 1-Device</strong> — genuine Eset digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>ESET Home Security Essential 1-Year / 1-Device – USA/Canada</strong> provides intelligent, real-time protection from viruses, ransomware, and phishing. Lightweight, fast, and built for everyday security on one device.</p>",
  "price": "49.99",
  "regularPrice": "69.99",
  "salePrice": null,
@@ -37,5 +37,17 @@
  ],
  "brands": [
   "eset"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/eset-home-security-essential-1-year-3-device-usa-canada/",
+   "price": "79.99"
+  },
+  {
+   "label": "1 Year 5 Device",
+   "url": "/product/eset-home-security-essential-1-year-5-device-usa-canada/",
+   "price": "89.99"
+  }
  ]
 }

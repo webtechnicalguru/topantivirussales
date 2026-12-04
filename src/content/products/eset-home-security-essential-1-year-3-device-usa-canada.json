@@ -4,7 +4,7 @@
  "sku": "15841",
  "type": "simple",
  "description": "<h2>eset home security essential 1-year / 3-device – usa/canada | smart multi-device protection you can trust</h2>\n<p><strong>eset home security essential 1-year / 3-device – usa/canada</strong> is the ultimate lightweight antivirus solution built for families and professionals who need reliable, multi-device protection. it offers advanced security for up to three devices — whether it’s your pc, laptop, or tablet — with advanced defense against viruses, ransomware, spyware, and phishing attacks.<br />\n powered by eset’s advanced <strong>liveguard ai technology</strong> and cloud-based threat detection, <strong>eset home security essential 1-year / 3-device – usa/canada</strong> keeps your systems running smoothly without slowdowns. it proactively identifies and blocks the latest cyberthreats before they can harm your devices. with real-time scanning, automatic updates, and multi-layered security, you can safely browse, shop, and work online every day.</p>\n<h3> key features of eset home security essential 1-year / 3-device – usa/canada</h3>\n<ul>\n<li> <strong>advanced real-time protection:</strong> stops malware, viruses, ransomware, and spyware instantly using ai-powered threat detection.</li>\n<li> <strong>lightweight and fast:</strong> eset’s ultra-efficient design ensures advanced protection without affecting system speed or battery life.</li>\n<li> <strong>anti-phishing &amp; online fraud shield:</strong> blocks fake or malicious websites that attempt to steal your data or banking credentials.</li>\n<li> <strong>ransomware defense:</strong> prevents unauthorized encryption of files and keeps your important data safe.</li>\n<li> <strong>multi-device license:</strong> protect up to 3 windows pcs, macos, or android devices with one subscription for a full year.</li>\n<li> <strong>automatic cloud updates:</strong> always stay ahead of new and evolving cyberthreats with continuous cloud-based intelligence.</li>\n</ul>\n<h3> why choose eset home security essential 1-year / 3-device – usa/canada?</h3>\n<p><strong>eset home security essential 1-year / 3-device – usa/canada</strong> delivers the balance of simplicity, power, and speed. designed for households or small offices, it provides real-time protection that you can rely on without complex settings or annoying pop-ups. its smart detection technology ensures that you stay safe from emerging online threats while keeping your system performing at its best.<br />\n eset’s antivirus engine is globally recognized for its accuracy and reliability — consistently ranking among the top performers in independent security tests. it’s the ideal choice for users who want reliable protection and efficient, uninterrupted protection across multiple devices.</p>\n<h3> ideal for:</h3>\n<ul>\n<li>families needing protection for multiple devices</li>\n<li>home offices or professionals managing work pcs and laptops</li>\n<li>users who value lightweight, powerful, and non-intrusive protection</li>\n</ul>\n<h3> system requirements</h3>\n<ul>\n<li><strong>operating systems:</strong> windows 11, 10, 8.1, 8, macos 10.10+, android 5.0+</li>\n<li><strong>ram:</strong> minimum 2 gb</li>\n<li><strong>storage:</strong> 1.2 gb free disk space</li>\n<li><strong>internet connection:</strong> required for activation and automatic updates</li>\n<li><strong>region:</strong> valid for usa/canada users only</li>\n</ul>\n<p><em>protect your digital life with <strong>eset home security essential 1-year / 3-device – usa/canada</strong> — advanced antivirus protection that keeps your devices safe, fast, and secure all year round.</em></p>",
- "shortDescription": "<p><strong>ESET Home Security Essential 1-Year / 3-Device – USA/Canada</strong> provides powerful, real-time protection for up to three devices. Block viruses, ransomware, and phishing with ultra-light, AI-powered security built for performance.</p>",
+ "shortDescription": "<p><strong>ESET Home Security Essential 1-Year / 3-Device</strong> — genuine Eset digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>ESET Home Security Essential 1-Year / 3-Device – USA/Canada</strong> provides powerful, real-time protection for up to three devices. Block viruses, ransomware, and phishing with ultra-light, AI-powered security built for performance.</p>",
  "price": "79.99",
  "regularPrice": "99.99",
  "salePrice": null,
@@ -38,5 +38,17 @@
  ],
  "brands": [
   "eset"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device",
+   "url": "/product/eset-home-security-essential-1-year-1-device-usa-canada/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 5 Device",
+   "url": "/product/eset-home-security-essential-1-year-5-device-usa-canada/",
+   "price": "89.99"
+  }
  ]
 }

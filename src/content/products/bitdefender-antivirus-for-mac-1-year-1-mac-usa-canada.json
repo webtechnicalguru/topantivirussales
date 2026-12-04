@@ -4,7 +4,7 @@
  "sku": "15801",
  "type": "simple",
  "description": "<h2>Bitdefender Antivirus for Mac 1-Year / 1-Mac &#8211; USA/Canada | Advanced Protection for Your Mac</h2>\n<p><strong>Bitdefender Antivirus for Mac 1-Year / 1-Mac &#8211; USA/Canada</strong> offers powerful, real-time protection crafted exclusively for macOS users. Stay safe from viruses, ransomware, adware, and phishing attacks without compromising your Mac’s speed and performance.<br />\n Bitdefender’s advanced technology ensures your Mac stays protected with automatic updates, AI-driven threat detection, and advanced security features — so you can browse, shop, and work online with confidence.</p>\n<h3>Key Features of Bitdefender Antivirus for Mac 1-Year / 1-Mac:</h3>\n<ul>\n<li> <strong>Real-Time Protection:</strong> Detects and removes malware, spyware, and adware instantly.</li>\n<li> <strong>Multi-Layer Ransomware Defense:</strong> Secures your photos, documents, and backups from encryption-based attacks.</li>\n<li> <strong>Web Protection:</strong> Blocks phishing sites and malicious downloads before they reach your Mac.</li>\n<li> <strong>Optimized for macOS:</strong> Runs smoothly with minimal system impact, ensuring top performance.</li>\n<li> <strong>Cross-Platform Protection:</strong> Stops malware that could spread to Windows users through your network or USB devices.</li>\n<li> <strong>Automatic Updates:</strong> Stay protected with the latest security patches and definitions in real time.</li>\n</ul>\n<h3>Why Choose Bitdefender Antivirus for Mac 1-Year / 1-Mac &#8211; USA/Canada?</h3>\n<p><strong>Bitdefender Antivirus for Mac 1-Year / 1-Mac</strong> combines smart technology and strong performance to deliver maximum protection without slowing down your system. Whether you’re browsing, shopping, or banking online, Bitdefender keeps your personal and financial data completely secure.</p>\n<h3>Plan Includes:</h3>\n<ul>\n<li>1-year license for 1 Mac device</li>\n<li>Comprehensive malware and ransomware protection</li>\n<li>Safe web browsing and anti-tracking technology</li>\n<li>product documentation</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating System:</strong> macOS 10.10 or later</li>\n<li><strong>Region:</strong> USA/Canada</li>\n<li><strong>Internet Connection:</strong> Required for activation and updates</li>\n</ul>\n<p><em>Protect your Mac with <strong>Bitdefender Antivirus for Mac 1-Year / 1-Mac &#8211; USA/Canada</strong> — the security solution for a smooth and safe macOS experience.</em></p>",
- "shortDescription": "<p><strong>Bitdefender Antivirus for Mac 1-Year / 1-Mac &#8211; USA/Canada</strong> delivers next-generation protection against malware, ransomware, and online threats — designed specifically for macOS.</p>",
+ "shortDescription": "<p><strong>Bitdefender Antivirus for Mac 1-Year / 1-Mac</strong> — genuine Bitdefender digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Bitdefender Antivirus for Mac 1-Year / 1-Mac &#8211; USA/Canada</strong> delivers next-generation protection against malware, ransomware, and online threats — designed specifically for macOS.</p>",
  "price": "69.99",
  "regularPrice": "99.99",
  "salePrice": null,
@@ -29,5 +29,12 @@
  ],
  "brands": [
   "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 3 Mac",
+   "url": "/product/bitdefender-antivirus-for-mac-1-year-3-mac-usa-canada/",
+   "price": "69.99"
+  }
  ]
 }

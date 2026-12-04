@@ -4,7 +4,7 @@
  "sku": "15788",
  "type": "simple",
  "description": "<h2>AVG Internet Security 3-Year / 3-Devices | Long-Term Multi-Device Protection You Can Trust</h2>\n<p><strong>AVG Internet Security 3-Year / 3-Devices</strong> offers premium, long-term protection for up to three of your devices — including Windows PCs, Macs, and Android phones. With a 3-year license, it delivers advanced antivirus protection, enhanced privacy features, and powerful ransomware defense, ensuring your digital world remains safe, private, and uninterrupted.</p>\n<p>With <strong>AVG Internet Security 3-Year / 3-Devices</strong>, you get advanced protection powered by <strong>AI-based real-time threat detection</strong> and <strong>cloud-based security updates</strong>. Whether you’re browsing, banking, shopping, or streaming online, AVG ensures every activity is shielded from malware, phishing, and hackers for three full years — all with one license.</p>\n<h3> Key Features of AVG Internet Security 3-Year / 3-Devices</h3>\n<ul>\n<li> <strong>Multi-Device Protection:</strong> Covers up to 3 devices — PCs, Macs, and Android phones — under one 3-year subscription.</li>\n<li> <strong>Advanced Antivirus Engine:</strong> Detects and removes viruses, spyware, ransomware, and phishing threats instantly.</li>\n<li> <strong>Ransomware &amp; Webcam Shield:</strong> Protects your personal files and webcam from unauthorized access and encryption attacks.</li>\n<li> <strong>Web &amp; Email Shield:</strong> Blocks unsafe downloads, malicious websites, and phishing emails before they cause damage.</li>\n<li> <strong>Payment Protection:</strong> Secures online banking and shopping sessions with encrypted, real-time monitoring.</li>\n<li> <strong>AI-Powered Detection:</strong> Uses artificial intelligence to predict and block emerging threats before they can harm your system.</li>\n<li> <strong>Automatic Updates:</strong> Keeps your devices protected with continuous, real-time security and virus definition updates.</li>\n<li> <strong>3-Year License:</strong> Long-term confidence — enjoy powerful protection and privacy for three full years.</li>\n</ul>\n<h3> Why Choose AVG Internet Security 3-Year / 3-Devices?</h3>\n<p><strong>AVG Internet Security 3-Year / 3-Devices</strong> is ideal for users who want comprehensive, long-term protection without constant renewals. It combines advanced antivirus technology with privacy-focused tools to give you a safer online experience. AVG’s multi-layered defense ensures you stay protected from malware, ransomware, and hacking attempts — whether at home, work, or on the go. It’s lightweight, reliable, and designed to protect multiple devices seamlessly — making it suitable for families, professionals, and small businesses.</p>\n<h3> Ideal For:</h3>\n<ul>\n<li>Users who need long-term, multi-device protection</li>\n<li>Families or professionals using multiple computers and smartphones</li>\n<li>Businesses and home offices seeking 3-year reliability without renewals</li>\n</ul>\n<h3> System Requirements</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8.1, 8, 7 SP1; macOS 10.11+; Android 6.0+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.5 GB of free disk space</li>\n<li><strong>Internet Connection:</strong> Required for activation and updates</li>\n</ul>\n<p><em>Protect your devices for three years straight with <strong>AVG Internet Security 3-Year / 3-Devices</strong> — smart, reliable, and comprehensive security built for today’s connected world.</em></p>",
- "shortDescription": "<div><strong>AVG AntiTrack</strong></div>\n<div></div>\n<div><strong>Features</strong></div>\n<ul>\n<li>Warns you of tracking attempts</li>\n</ul>\n<ul>\n<li>Reveals who’s trying to track you</li>\n</ul>\n<ul>\n<li>Uses anti-fingerprinting technology</li>\n</ul>\n<ul>\n<li>Evaluates how private you are</li>\n</ul>\n<ul>\n<li>Keeps your operating system private (PC only)</li>\n</ul>\n<ul>\n<li>Doesn’t break websites</li>\n</ul>\n<ul>\n<li>Clears your browsing history and cookies</li>\n</ul>\n<ul>\n<li>Stops targeted ads</li>\n</ul>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows Vista, Windows 7, Windows 8, Windows 10, Windows 11</p>",
+ "shortDescription": "<p><strong>AVG Internet Security 3-Year / 3-Devices</strong> — genuine AVG digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<div><strong>AVG AntiTrack</strong></div>\n\n<div><strong>Features</strong></div>\n<ul>\n<li>Warns you of tracking attempts</li>\n</ul>\n<ul>\n<li>Reveals who’s trying to track you</li>\n</ul>\n<ul>\n<li>Uses anti-fingerprinting technology</li>\n</ul>\n<ul>\n<li>Evaluates how private you are</li>\n</ul>\n<ul>\n<li>Keeps your operating system private (PC only)</li>\n</ul>\n<ul>\n<li>Doesn’t break websites</li>\n</ul>\n<ul>\n<li>Clears your browsing history and cookies</li>\n</ul>\n<ul>\n<li>Stops targeted ads</li>\n</ul>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows Vista, Windows 7, Windows 8, Windows 10, Windows 11</p>",
  "price": "99.99",
  "regularPrice": "179.99",
  "salePrice": null,
@@ -37,5 +37,22 @@
  ],
  "brands": [
   "avg"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avg-internet-security-1-year-1-pc/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/avg-internet-security-1-year-10-devices/",
+   "price": "79.99"
+  },
+  {
+   "label": "2 Year 1 PC",
+   "url": "/product/avg-internet-security-2-year-1-pc/",
+   "price": "79.99"
+  }
  ]
 }

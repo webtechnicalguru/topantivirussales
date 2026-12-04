@@ -4,7 +4,7 @@
  "sku": "16053",
  "type": "simple",
  "description": "<h2>Panda Dome Complete 1-Year / 3-Device | Premium Security &amp; Privacy Suite</h2>\n<p><strong>Panda Dome Complete 1-Year / 3-Device</strong> delivers all-around protection for your digital life. Cover up to three devices with advanced antivirus, identity protection, firewall, and VPN services. Whether you’re browsing, shopping, or banking online, Panda Dome keeps your data safe and your devices running smoothly.<br />\n With <strong>Panda Dome Complete 1-Year / 3-Device</strong>, you get the balance of security, privacy, and performance. It combines real-time malware detection, ransomware defense, and cloud-based scanning with built-in system optimization tools — so your devices stay fast, clean, and fully protected.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Advanced Antivirus &amp; Firewall:</strong> Blocks malware, ransomware, spyware, and phishing attacks instantly.</li>\n<li> <strong>Identity Protection:</strong> Protects your personal and financial data from theft and fraud.</li>\n<li> <strong>Unlimited VPN:</strong> Browse the web securely and privately with Panda’s integrated VPN.</li>\n<li> <strong>Device Optimization Tools:</strong> Clean junk files and improve your PC’s speed and performance.</li>\n<li> <strong>Multi-Device Security:</strong> Protects up to 3 devices — Windows, macOS, or Android.</li>\n<li> <strong>Automatic Updates:</strong> Ensures your security suite stays current with the latest threat intelligence.</li>\n</ul>\n<h3>Why Choose Panda Dome Complete 1-Year / 3-Device?</h3>\n<p><strong>Panda Dome Complete 1-Year / 3-Device</strong> is ideal for users seeking advanced protection, privacy control, and system performance in one solution. It’s simple to use, efficient, and widely used for complete online safety.</p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8, 7; macOS 10.10+; Android 5.0+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.5 GB free disk space</li>\n<li><strong>Internet:</strong> Required for installation and updates</li>\n</ul>\n<p><em>Secure your digital world with <strong>Panda Dome Complete 1-Year 3-Device</strong> — the great combination of antivirus, VPN, and identity protection for reliable protection.</em></p>",
- "shortDescription": "<p><strong>Panda Dome Complete 1-Year / 3-Device</strong> gives you advanced security and privacy protection for up to 3 devices. Stay safe online with antivirus, VPN, and identity protection.</p>",
+ "shortDescription": "<p><strong>Panda Dome Complete 1-Year / 3-Device</strong> — genuine Panda Dom digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Panda Dome Complete 1-Year / 3-Device</strong> gives you advanced security and privacy protection for up to 3 devices. Stay safe online with antivirus, VPN, and identity protection.</p>",
  "price": "49.99",
  "regularPrice": "82.99",
  "salePrice": null,
@@ -34,5 +34,12 @@
  ],
  "brands": [
   "panda-dome"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device",
+   "url": "/product/panda-dome-complete-1-year-1-device/",
+   "price": "69.99"
+  }
  ]
 }

@@ -26,6 +26,11 @@ const products = defineCollection({
     categories: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     brands: z.array(z.string()).default([]),
+    variants: z.array(z.object({
+      label: z.string(),
+      url: z.string(),
+      price: z.string().optional(),
+    })).default([]),
   }),
 });
 

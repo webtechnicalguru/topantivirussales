@@ -4,7 +4,7 @@
  "sku": "16040",
  "type": "simple",
  "description": "<h2>Panda Dome Advanced 1-Year / 1-Device | Smart Security for Everyday Protection</h2>\n<p><strong>Panda Dome Advanced 1-Year / 1-Device</strong> delivers complete, next-generation protection for your digital life. It keeps your computer or mobile device safe from viruses, ransomware, spyware, and phishing threats — while ensuring your data and privacy remain secure.<br />\n With <strong>Panda Dome Advanced 1-Year / 1-Device</strong>, you’ll enjoy built-in parental controls, a personal firewall, and a secure VPN for private browsing. Its lightweight, cloud-based scanning keeps your system fast and protected without interruptions.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Real-Time Antivirus Protection:</strong> Blocks malware, ransomware, and zero-day threats instantly.</li>\n<li> <strong>Smart Firewall:</strong> Prevents unauthorized access and protects your Wi-Fi network.</li>\n<li> <strong>VPN (150MB/day):</strong> Browse privately and protect your online identity on any network.</li>\n<li> <strong>Parental Controls:</strong> Manage online activity and block inappropriate websites.</li>\n<li> <strong>1-Device License:</strong> One subscription covers a PC, Mac, or Android device for 12 months.</li>\n<li> <strong>Automatic Updates:</strong> Ensures your security stays current with the latest protection features.</li>\n</ul>\n<h3>Why Choose Panda Dome Advanced 1-Year / 1-Device?</h3>\n<p><strong>Panda Dome Advanced 1-Year / 1-Device</strong> is ideal for users who want advanced protection without complexity. It combines antivirus, VPN, and parental control features into one easy-to-use suite for reliable, all-in-one online security.</p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8, 7; macOS 10.10+; Android 5.0+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.5 GB free disk space</li>\n<li><strong>Internet:</strong> Required for installation and updates</li>\n</ul>\n<p><em>Get confidence with <strong>Panda Dome Advanced 1-Year 1-Device</strong> — complete antivirus, privacy, and family protection for one device.</em></p>",
- "shortDescription": "<p><strong>Panda Dome Advanced 1-Year / 1-Device</strong> offers powerful antivirus, ransomware, and privacy protection for your PC or mobile device. Stay safe online for a full year.</p>",
+ "shortDescription": "<p><strong>Panda Dome Advanced 1-Year / 1-Device</strong> — genuine Panda Dom digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Panda Dome Advanced 1-Year / 1-Device</strong> offers powerful antivirus, ransomware, and privacy protection for your PC or mobile device. Stay safe online for a full year.</p>",
  "price": "49.99",
  "regularPrice": "79.99",
  "salePrice": null,
@@ -37,5 +37,12 @@
  ],
  "brands": [
   "panda-dome"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/panda-dome-advanced-1-year-3-device/",
+   "price": "69.99"
+  }
  ]
 }

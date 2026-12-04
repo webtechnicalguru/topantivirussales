@@ -4,7 +4,7 @@
  "sku": "17007",
  "type": "simple",
  "description": "<h2>Bitdefender Total Security 2-Years / 5-Device – USA/Canada | Premium Protection for All Your Devices</h2>\n<p><strong>Bitdefender Total Security 2-Years / 5-Device – USA/Canada</strong> offers two full years of advanced protection for up to five devices across Windows, macOS, Android, and iOS. Safeguard your privacy, identity, and data with an established security suite.<br />\n This comprehensive solution defends against viruses, ransomware, phishing, and spyware in real-time, while maintaining smooth system performance. With <strong>Bitdefender Total Security 2-Years / 5-Device – USA/Canada</strong>, you enjoy extended confidence and strong online safety.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Multi-Layer Protection:</strong> Defends against viruses, malware, spyware, and zero-day attacks.</li>\n<li> <strong>Advanced Ransomware Defense:</strong> Keeps your files safe from encryption-based threats.</li>\n<li> <strong>Web Protection &amp; Anti-Phishing:</strong> Blocks unsafe websites and fraudulent links instantly.</li>\n<li> <strong>Privacy Firewall &amp; Parental Controls:</strong> Secure your identity and protect your family online.</li>\n<li> <strong>Multi-Platform Support:</strong> Works seamlessly on Windows, macOS, Android, and iOS.</li>\n<li> <strong>Performance Optimizer:</strong> Boosts system speed by cleaning junk files and improving efficiency.</li>\n<li> <strong>2-Year Subscription:</strong> Enjoy uninterrupted security for two years on up to 5 devices.</li>\n</ul>\n<h3>Why Choose Bitdefender Total Security 2-Years / 5-Device – USA/Canada?</h3>\n<p><strong>Bitdefender Total Security 2-Years / 5-Device</strong> combines powerful cybersecurity with intelligent optimization. It ensures that all your devices remain fast, private, and secure while offering good value with a 2-year license.</p>\n<h3>Plan Includes:</h3>\n<ul>\n<li>2-year license for up to 5 devices</li>\n<li>Protection against all types of malware and ransomware</li>\n<li>Parental controls and privacy management tools</li>\n<li>Device optimization and anti-theft features</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8.1, macOS 10.10+, Android 5.0+, iOS 12+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 2.5 GB free space</li>\n<li><strong>Internet:</strong> Required for activation and updates</li>\n<li><strong>Region:</strong> USA/Canada</li>\n</ul>\n<p><em>Experience two years of complete digital safety with <strong>Bitdefender Total Security 2-Years / 5-Device – USA/Canada</strong> — your advanced defense for every device.</em></p>",
- "shortDescription": "<p><strong>Bitdefender Total Security 2-Years / 5-Device – USA/Canada</strong> provides complete multi-device protection for 2 years. Secure up to 5 devices with powerful antivirus, privacy tools, and performance optimization.</p>",
+ "shortDescription": "<p><strong>Bitdefender Total Security 2-Year / 5-Device</strong> — genuine Bitdefender digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Bitdefender Total Security 2-Years / 5-Device – USA/Canada</strong> provides complete multi-device protection for 2 years. Secure up to 5 devices with powerful antivirus, privacy tools, and performance optimization.</p>",
  "price": "99.99",
  "regularPrice": "149.99",
  "salePrice": null,
@@ -36,5 +36,12 @@
  ],
  "brands": [
   "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 5 Device",
+   "url": "/product/bitdefender-total-security-1-year-5-device-usa-canada/",
+   "price": "79.99"
+  }
  ]
 }

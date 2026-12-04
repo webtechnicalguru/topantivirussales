@@ -4,7 +4,7 @@
  "sku": "15927",
  "type": "simple",
  "description": "<h2><strong>McAfee Total Protection 3-Year / 1-Device</strong></h2>\n<p>Get long-term confidence with <strong>McAfee Total Protection 3-Year / 1-Device</strong>. This extended antivirus solution delivers advanced protection from viruses, malware, ransomware, and phishing for one device — ensuring your digital security for three full years.</p>\n<h3><strong>Why Choose McAfee Total Protection 3-Year / 1-Device?</strong></h3>\n<p><strong>McAfee Total Protection 3-Year / 1-Device</strong> offers continuous, real-time protection with advanced identity and privacy tools. Whether you browse, shop, or bank online, McAfee keeps your device secure while maintaining top performance throughout your 3-year subscription.</p>\n<h3><strong>Key Features:</strong></h3>\n<ul>\n<li>Protects <strong>1 device</strong> for <strong>3 years</strong></li>\n<li><strong>Real-time antivirus protection</strong> from malware and ransomware</li>\n<li><strong>Two-way firewall</strong> to block unauthorized network access</li>\n<li><strong>Web protection</strong> for safe browsing and phishing defense</li>\n<li><strong>Identity monitoring</strong> to protect personal data online</li>\n<li><strong>Password manager</strong> for secure, easy login management</li>\n<li>Automatic updates to stay ahead of evolving threats</li>\n</ul>\n<h3><strong>Benefits of McAfee Total Protection 3-Year / 1-Device:</strong></h3>\n<ul>\n<li>Three full years of uninterrupted security</li>\n<li>Lightweight antivirus protection with minimal system impact</li>\n<li>Secure online transactions and browsing</li>\n<li>Quick setup and user-friendly dashboard</li>\n<li>reliable antivirus brand with proven performance</li>\n</ul>\n<p>With <strong>McAfee Total Protection 3-Year / 1-Device</strong>, you get comprehensive, long-term protection for your digital life — combining powerful security, privacy, and identity safeguards in one easy-to-manage plan.</p></p>",
- "shortDescription": "<p>Enjoy 3 years of premium antivirus with <strong>McAfee Total Protection 3-Year / 1-Device</strong>. Get real-time protection, firewall security, and identity protection — all in one plan.</p>",
+ "shortDescription": "<p><strong>McAfee Total Protection 3-Year / 1-Device</strong> — genuine Mcafee digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Enjoy 3 years of premium antivirus with <strong>McAfee Total Protection 3-Year / 1-Device</strong>. Get real-time protection, firewall security, and identity protection — all in one plan.</p>",
  "price": "99.99",
  "regularPrice": "149.99",
  "salePrice": null,
@@ -31,5 +31,22 @@
  ],
  "brands": [
   "mcafee"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device – USA",
+   "url": "/product/mcafee-total-protection-1-year-1-device-usa/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/mcafee-total-protection-1-year-10-devices/",
+   "price": "59.99"
+  },
+  {
+   "label": "1 Year 5 Devices – USA",
+   "url": "/product/mcafee-total-protection-1-year-5-devices-usa/",
+   "price": "49.99"
+  }
  ]
 }

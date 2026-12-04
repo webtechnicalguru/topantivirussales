@@ -4,7 +4,7 @@
  "sku": "15655",
  "type": "simple",
  "description": "<h2>Avast Ultimate 1-Year 1-PC | Complete Protection Suite</h2>\n<p>Get the ultimate Avast experience with <strong>Avast Ultimate 1-Year 1-PC</strong>, a premium all-in-one package that combines Avast&#8217;s premium security, privacy, and performance tools. With one subscription, you get comprehensive protection against viruses, hackers, and online threats — plus powerful cleanup and VPN tools to enhance your privacy and PC speed.</p>\n<h3>Includes 4 Premium Avast Products:</h3>\n<ul>\n<li> <strong>Avast Premium Security</strong> – Advanced antivirus protection against viruses, ransomware, and phishing.</li>\n<li> <strong>Avast SecureLine VPN</strong> – Browse privately and securely on any network.</li>\n<li> <strong>Avast Cleanup Premium</strong> – Clean junk files and boost your PC’s performance.</li>\n<li> <strong>Avast AntiTrack</strong> – Hide your digital identity and stop online tracking.</li>\n</ul>\n<h3>Key Benefits:</h3>\n<ul>\n<li> All-in-one solution for security, privacy, and performance</li>\n<li> Speeds up your PC and improves system stability</li>\n<li> Protects your data and privacy across the web</li>\n<li> Automatic updates for the latest protection</li>\n<li> One license covers one Windows PC for a full year</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 10, 8.1, 8, or 7 (SP2)</li>\n<li><strong>RAM:</strong> 1 GB minimum (2 GB recommended)</li>\n<li><strong>Disk Space:</strong> 2 GB free</li>\n<li><strong>Internet Connection:</strong> Required for activation and updates</li>\n</ul>\n<h3>Why Choose Avast Ultimate 1-Year 1-PC?</h3>\n<p>Avast Ultimate gives you everything you need to protect, optimize, and secure your digital life. It combines advanced antivirus, VPN, and cleanup tools in one license.</p>",
- "shortDescription": "<p>Protect, optimize, and secure your PC with <strong>Avast Ultimate 1-Year 1-PC</strong>. Enjoy complete protection including antivirus, VPN, and cleanup tools — all in one powerful suite for top-notch performance and security.</p>",
+ "shortDescription": "<p><strong>Avast Ultimate 1-Year 1-PC</strong> — genuine software digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Protect, optimize, and secure your PC with <strong>Avast Ultimate 1-Year 1-PC</strong>. Enjoy complete protection including antivirus, VPN, and cleanup tools — all in one powerful suite for top-notch performance and security.</p>",
  "price": "49.99",
  "regularPrice": "99.99",
  "salePrice": null,
@@ -35,5 +35,27 @@
  ],
  "brands": [
   "avast"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/avast-ultimate-1-year-3-device/",
+   "price": "84.79"
+  },
+  {
+   "label": "1 Year 5 Device",
+   "url": "/product/avast-ultimate-1-year-5-device/",
+   "price": "87.99"
+  },
+  {
+   "label": "2 Year 1 PC",
+   "url": "/product/avast-ultimate-2-year-1-pc/",
+   "price": "59.99"
+  },
+  {
+   "label": "3 Year 1 PC",
+   "url": "/product/avast-ultimate-3-year-1-pc/",
+   "price": "79.99"
+  }
  ]
 }

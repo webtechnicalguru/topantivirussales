@@ -4,7 +4,7 @@
  "sku": "15851",
  "type": "simple",
  "description": "<h2>ESET Home Security Premium 1-Year / 5-Device – USA/Canada | Complete Multi-Device Protection with Maximum Privacy</h2>\n<p><strong>ESET Home Security Premium 1-Year / 5-Device – USA/Canada</strong> delivers advanced protection, privacy, and performance for your digital world. This advanced security suite safeguards up to five devices — including PCs, laptops, and Android devices — using next-generation antivirus technology, AI-powered malware detection, and real-time threat prevention.<br />\n Built on ESET’s advanced <strong>NOD32 engine</strong> and enhanced with <strong>LiveGuard AI</strong>, <strong>ESET Home Security Premium 1-Year / 5-Device – USA/Canada</strong> offers multi-layered defense against viruses, ransomware, spyware, phishing, and zero-day exploits. Whether you’re working, streaming, gaming, or banking online, ESET ensures your data and identity stay safe without compromising speed or system performance.</p>\n<h3> Key Features of ESET Home Security Premium 1-Year / 5-Device – USA/Canada</h3>\n<ul>\n<li> <strong>Comprehensive Multi-Layered Protection:</strong> Detects, isolates, and removes all forms of malware, ransomware, and online threats in real time.</li>\n<li> <strong>Secure File Encryption:</strong> Encrypt sensitive files, folders, and USB drives with military-grade encryption for maximum privacy.</li>\n<li> <strong>Password Manager:</strong> Store and auto-fill your passwords securely, simplifying logins while enhancing identity protection.</li>\n<li> <strong>Anti-Phishing &amp; Web Protection:</strong> Blocks fraudulent and malicious websites that attempt to steal your personal or financial data.</li>\n<li> <strong>Lightweight Performance:</strong> Optimized for speed and efficiency — works silently in the background without slowing your system.</li>\n<li> <strong>LiveGuard AI Threat Detection:</strong> Utilizes artificial intelligence to proactively analyze new files and identify zero-day threats before they spread.</li>\n<li> <strong>5-Device License:</strong> One license protects up to five PCs, laptops, or Android devices for a full year — suitable for families or small offices.</li>\n<li> <strong>Automatic Cloud Updates:</strong> Always stay protected with continuous, real-time updates from ESET’s global threat intelligence network.</li>\n</ul>\n<h3> Why Choose ESET Home Security Premium 1-Year / 5-Device – USA/Canada?</h3>\n<p><strong>ESET Home Security Premium 1-Year / 5-Device – USA/Canada</strong> is designed for users who demand advanced protection and privacy across multiple devices. It provides comprehensive security with minimal system impact, combining advanced malware defense, encryption, and identity protection under one intuitive interface. Its password manager and file encryption tools further protect your sensitive data, giving you confidence whether you’re at home, traveling, or working remotely.</p>\n<h3> Ideal For:</h3>\n<ul>\n<li>Families needing multi-device coverage under one license</li>\n<li>Home office users and small business owners</li>\n<li>Gamers and professionals who want premium protection with zero lag</li>\n</ul>\n<h3> System Requirements</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8.1, 8; macOS 10.10+; Android 5.0+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.2 GB free disk space</li>\n<li><strong>Internet Connection:</strong> Required for installation and updates</li>\n<li><strong>Region:</strong> Valid for USA/Canada only</li>\n</ul>\n<p><em>Protect your family, data, and privacy with <strong>ESET Home Security Premium 1-Year / 5-Device – USA/Canada</strong> — the balance of performance, innovation, and total online safety.</em></p>",
- "shortDescription": "<p><strong>ESET Home Security Premium 1-Year / 5-Device – USA/Canada</strong> protects up to five devices with AI-powered antivirus, password manager, and file encryption. Experience total security with zero slowdowns.</p>",
+ "shortDescription": "<p><strong>ESET Home Security Premium 1-Year / 5-Device</strong> — genuine Eset digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>ESET Home Security Premium 1-Year / 5-Device – USA/Canada</strong> protects up to five devices with AI-powered antivirus, password manager, and file encryption. Experience total security with zero slowdowns.</p>",
  "price": "99.99",
  "regularPrice": "149.99",
  "salePrice": null,
@@ -39,5 +39,17 @@
  ],
  "brands": [
   "eset"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device",
+   "url": "/product/eset-home-security-premium-1-year-1-device-usa-canada/",
+   "price": "59.99"
+  },
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/eset-home-security-premium-1-year-3-device-usa-canada/",
+   "price": "79.99"
+  }
  ]
 }

@@ -4,7 +4,7 @@
  "sku": "16102",
  "type": "simple",
  "description": "<h2><strong>Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices</strong></h2>\n<p>Experience complete protection with <strong>Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices</strong> — the ultimate antivirus and online security suite for your PC, Mac, and mobile devices. Stay safe from viruses, malware, ransomware, phishing, and identity theft with advanced, cloud-based technology.</p>\n<h3><strong>Why Choose Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices?</strong></h3>\n<p><strong>Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices</strong> provides fast, lightweight, and reliable protection without slowing your devices. Powered by real-time cloud intelligence, it ensures instant threat detection and secure browsing for all your connected devices.</p>\n<h3><strong>Key Features:</strong></h3>\n<ul>\n<li>Protects <strong>3 devices</strong> for <strong>1 full year</strong> (PC, Mac, or mobile)</li>\n<li>Defends against <strong>viruses, malware, ransomware, and phishing attacks</strong></li>\n<li>Includes <strong>password manager</strong> and <strong>identity protection</strong></li>\n<li><strong>Cloud-based scanning</strong> ensures speed and efficiency</li>\n<li>Lightweight software with <strong>no system slowdowns</strong></li>\n<li>Secure online shopping and banking experience</li>\n</ul>\n<h3><strong>Benefits of Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices:</strong></h3>\n<ul>\n<li>Fast installation and automatic updates</li>\n<li>Comprehensive multi-device protection</li>\n<li>Minimal system resource usage</li>\n<li>widely used</li>\n</ul>\n<p>With <strong>Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices</strong>, you get strong digital protection that’s light on your system but tough on threats.</p>\n<p>Learn more about Webroot’s advanced technology on their .</p>",
- "shortDescription": "<p>Protect up to 3 devices for 1 year with <strong>Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices</strong>. Enjoy cloud-based, real-time protection from viruses, malware, ransomware, and identity theft — all without slowing your system.</p>",
+ "shortDescription": "<p><strong>Webroot SecureAnywhere Internet Security Plus 1-Year / 3-Device</strong> — genuine Webroot digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Protect up to 3 devices for 1 year with <strong>Webroot SecureAnywhere Internet Security Plus 1-Year 3-Devices</strong>. Enjoy cloud-based, real-time protection from viruses, malware, ransomware, and identity theft — all without slowing your system.</p>",
  "price": "79.99",
  "regularPrice": "129.99",
  "salePrice": null,
@@ -40,5 +40,12 @@
  ],
  "brands": [
   "webroot"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device",
+   "url": "/product/webroot-secureanywhere-internet-security-plus-1-year-1-device/",
+   "price": "69.99"
+  }
  ]
 }

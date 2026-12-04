@@ -51,34 +51,56 @@ const jsonLd = {
   </nav>
 
   <div class="product-layout">
-    <div class="product-image">
+    <div class="product-media">
       {img && <img src={img.src} alt={img.alt || p.name} />}
     </div>
     <div class="product-info">
+      {p.onSale && <span class="sale-banner">On Sale</span>}
       <h1>{p.name}</h1>
       <div class="product-meta">
         {cat && <a href={cat.url}>{cat.name}</a>}
         {p.sku && <span> &middot; SKU: {p.sku}</span>}
       </div>
 
-      <div class="buy-box">
-        <div class="buy-price">
-          <span class="price"><span class="currency">$</span>{p.price}</span>
-          {p.regularPrice && p.regularPrice !== p.price && <del>${p.regularPrice}</del>}
-          {p.onSale && <span class="badge-sale">Sale</span>}
+      <div class="buy-panel">
+        <div class="buy-row">
+          <div class="buy-price">
+            <span class="price"><span class="currency">$</span>{p.price}</span>
+            {p.regularPrice && p.regularPrice !== p.price && <del>${p.regularPrice}</del>}
+          </div>
+          <span class="badge-stock">{p.inStock ? (p.stockText || 'In stock') : 'Out of stock'}</span>
         </div>
-        {p.inStock ? (
-          <div id="paypal-button" data-slug={p.slug} data-client-id={import.meta.env.PUBLIC_PAYPAL_CLIENT_ID || ''}></div>
-        ) : (
-          <span class="badge-stock" style="color:var(--sale)">Out of stock</span>
+
+        {p.variants && p.variants.length > 0 && (
+          <div class="variant-select">
+            <label for="variant">Choose option</label>
+            <select id="variant">
+              <option value={p.url} selected>{p.name.replace(/\s*\(Digital License\)\s*/i, '')}</option>
+              {p.variants.map(v => (
+                <option value={v.url}>{v.price ? '$' + v.price + ' — ' : ''}{v.label}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {p.inStock && (
+          <div class="paypal-slot">
+            <div id="paypal-button" data-slug={p.slug} data-client-id={import.meta.env.PUBLIC_PAYPAL_CLIENT_ID || ''}></div>
+          </div>
         )}
       </div>
       <p class="delivery-note">
-        {p.inStock ? (p.stockText || 'In stock') : 'Currently unavailable'}
-        &middot; Digital license delivered by email after payment &middot; Secure PayPal checkout
+        <strong>Digital license</strong> — delivered by email within ~15 minutes of payment.
+        Secure checkout via PayPal. No subscription required.
       </p>
 
-      <div class="content-body" style="margin-top:28px">
+      <div class="product-trust">
+        <div class="trust-cell"><span class="ic">⚡</span><b>Instant</b>Email delivery</div>
+        <div class="trust-cell"><span class="ic">🔒</span><b>Secure</b>PayPal checkout</div>
+        <div class="trust-cell"><span class="ic">✓</span><b>Genuine</b>License key</div>
+      </div>
+
+      <div class="content-body" style="margin-top:30px">
         {p.shortDescription && <Fragment set:html={p.shortDescription} />}
         <Fragment set:html={p.description} />
       </div>
@@ -95,6 +117,13 @@ const jsonLd = {
   )}
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <script is:inline>
+    (function () {
+      var sel = document.getElementById('variant');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+    })();
+  </script>
 
   {p.inStock && (
     <script is:inline>

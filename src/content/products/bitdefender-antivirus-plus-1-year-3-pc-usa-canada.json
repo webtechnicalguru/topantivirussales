@@ -4,7 +4,7 @@
  "sku": "15798",
  "type": "simple",
  "description": "<h2>Bitdefender Antivirus Plus 1-Year / 3-PC &#8211; USA/Canada | Smart, Fast &amp; Reliable Protection</h2>\n<p><strong>Bitdefender Antivirus Plus 1-Year / 3-PC &#8211; USA/Canada</strong> provides advanced security to protect your Windows devices from all kinds of digital threats. Designed for speed and simplicity, it safeguards your privacy, data, and online transactions while keeping your PC running smoothly.<br />\n With <strong>Bitdefender Antivirus Plus 1-Year / 3-PC</strong>, you get multi-layered protection, advanced ransomware defense, and real-time threat detection — widely used for uncompromising security.</p>\n<h3>Key Features of Bitdefender Antivirus Plus 1-Year / 3-PC:</h3>\n<ul>\n<li> <strong>Real-Time Threat Detection:</strong> Blocks viruses, spyware, and ransomware instantly.</li>\n<li> <strong>Web Attack Prevention:</strong> Stops malicious links and phishing websites before they can harm your system.</li>\n<li> <strong>Safe Online Banking:</strong> Protects your financial data with Bitdefender Safepay™ for secure transactions.</li>\n<li> <strong>Multi-Layer Ransomware Protection:</strong> Keeps your important files and photos safe from encryption attacks.</li>\n<li> <strong>Performance Optimized:</strong> Runs silently in the background with minimal impact on speed.</li>\n<li> <strong>Automatic Updates:</strong> Keeps your system protected with the latest threat definitions.</li>\n<li> <strong>Rescue Mode:</strong> Cleans up advanced threats before Windows starts.</li>\n</ul>\n<h3>Why Choose Bitdefender Antivirus Plus 1-Year / 3-PC &#8211; USA/Canada?</h3>\n<p><strong>Bitdefender Antivirus Plus 1-Year / 3-PC &#8211; USA/Canada</strong> is suitable for home and business users seeking lightweight yet powerful protection. It provides complete online safety, ensuring your identity and data remain secure while browsing or shopping online.</p>\n<h3>Plan Includes:</h3>\n<ul>\n<li>1-year license for 3 PCs</li>\n<li>Comprehensive malware and ransomware protection</li>\n<li>Secure online payments and web filtering</li>\n<li>product documentation</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 10 or Windows 11</li>\n<li><strong>Region:</strong> USA/Canada</li>\n<li><strong>Internet:</strong> Required for activation and updates</li>\n</ul>\n<p><em>Stay protected with <strong>Bitdefender Antivirus Plus 1-Year / 3-PC &#8211; USA/Canada</strong> — simple, fast, and powerful antivirus protection for your digital life.</em></p>",
- "shortDescription": "<p><strong>Bitdefender Antivirus Plus 1-Year / 3-PC &#8211; USA/Canada</strong> offers essential real-time protection against malware, ransomware, and phishing with top performance.</p>",
+ "shortDescription": "<p><strong>Bitdefender Antivirus Plus 1-Year / 3-PC</strong> — genuine Bitdefender digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Bitdefender Antivirus Plus 1-Year / 3-PC &#8211; USA/Canada</strong> offers essential real-time protection against malware, ransomware, and phishing with top performance.</p>",
  "price": "69.99",
  "regularPrice": "99.99",
  "salePrice": null,
@@ -36,5 +36,12 @@
  ],
  "brands": [
   "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/bitdefender-antivirus-plus-1-year-1-pc-usa-canada/",
+   "price": "49.99"
+  }
  ]
 }

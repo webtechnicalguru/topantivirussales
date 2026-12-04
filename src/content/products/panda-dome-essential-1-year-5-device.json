@@ -4,7 +4,7 @@
  "sku": "16060",
  "type": "simple",
  "description": "<h2>Panda Dome Essential 1-Year / 5-Device | Smart Multi-Device Protection</h2>\n<p><strong>Panda Dome Essential 1-Year / 5-Device</strong> provides complete antivirus and internet security for up to five devices. Protect your Windows, macOS, and Android devices from malware, ransomware, and phishing while enjoying a fast, secure online experience.<br />\n With its intuitive design and cloud-based scanning, <strong>Panda Dome Essential 1-Year / 5-Devices</strong> ensures your devices stay protected without slowing down performance. It includes a built-in VPN, USB protection, and real-time updates to safeguard your data wherever you go.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Real-Time Protection:</strong> Detects and eliminates viruses, spyware, and ransomware instantly.</li>\n<li> <strong>Safe Browsing &amp; Wi-Fi Protection:</strong> Protects your network and prevents unauthorized access.</li>\n<li> <strong>Firewall for Windows:</strong> Blocks intrusions and keeps your PC safe from hackers.</li>\n<li> <strong>Multi-Device Coverage:</strong> Protects up to 5 devices including PCs, Macs, and Android phones.</li>\n<li> <strong>Lightweight &amp; Cloud-Based:</strong> Ensures top performance with minimal system impact.</li>\n<li> <strong>Free VPN (150MB/day):</strong> Browse privately and securely from any location.</li>\n</ul>\n<h3>Why Choose Panda Dome Essential 1-Year 5-Device ?</h3>\n<p><strong>Panda Dome Essential 1-Year / 5-Device</strong> is designed for families and professionals who want strong, easy-to-use protection for all their devices. With its smart features and cloud-driven updates, Panda keeps your data, privacy, and devices secure at all times.</p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8, 7; macOS 10.10+; Android 5.0+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.5 GB free disk space</li>\n<li><strong>Internet:</strong> Required for activation and updates</li>\n</ul>\n<p><em>Protect what matters most with <strong>Panda Dome Essential 1-Year / 5-Devices</strong> — intelligent security for your PC, Mac, and mobile devices.</em></p>",
- "shortDescription": "<p><strong>Panda Dome Essential 1-Year / 5-Device</strong> offers powerful real-time protection for your digital life. Safeguard up to 5 devices against viruses, ransomware, and online threats.</p>",
+ "shortDescription": "<p><strong>Panda Dome Essential 1-Year / 5-Device</strong> — genuine Panda Dom digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Panda Dome Essential 1-Year / 5-Device</strong> offers powerful real-time protection for your digital life. Safeguard up to 5 devices against viruses, ransomware, and online threats.</p>",
  "price": "89.99",
  "regularPrice": "119.99",
  "salePrice": null,
@@ -37,5 +37,17 @@
  ],
  "brands": [
   "panda-dome"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device",
+   "url": "/product/panda-dome-essential-1-year-1-device/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/panda-dome-essential-1-year-3-device/",
+   "price": "69.99"
+  }
  ]
 }

@@ -3,8 +3,8 @@
  "name": "Avast AntiTrack Premium 1-Year / 3-PC (Digital License)",
  "sku": "15682",
  "type": "simple",
- "description": "<div><strong>Avast AntiTrack Premium</strong></div>\n<div></div>\n<div><strong>Features</strong></div>\n<ul>\n<li>Warns you of tracking attempts</li>\n</ul>\n<ul>\n<li>Reveals who’s trying to track you</li>\n</ul>\n<ul>\n<li>Uses anti-fingerprinting technology</li>\n</ul>\n<ul>\n<li>Evaluates how private you are</li>\n</ul>\n<ul>\n<li>Keeps your operating system private (PC only)</li>\n</ul>\n<ul>\n<li>Doesn’t break websites</li>\n</ul>\n<ul>\n<li>Clears your browsing history and cookies</li>\n</ul>\n<ul>\n<li>Stops targeted ads</li>\n</ul>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows Vista, Windows 7, Windows 8, Windows 10, Windows 11</p>",
- "shortDescription": "<div><strong>Avast AntiTrack Premium</strong></div>\n<div></div>\n<div><strong>Features</strong></div>\n<ul>\n<li>Warns you of tracking attempts</li>\n</ul>\n<ul>\n<li>Reveals who’s trying to track you</li>\n</ul>\n<ul>\n<li>Uses anti-fingerprinting technology</li>\n</ul>\n<ul>\n<li>Evaluates how private you are</li>\n</ul>\n<ul>\n<li>Keeps your operating system private (PC only)</li>\n</ul>\n<ul>\n<li>Doesn’t break websites</li>\n</ul>\n<ul>\n<li>Clears your browsing history and cookies</li>\n</ul>\n<ul>\n<li>Stops targeted ads</li>\n</ul>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows Vista, Windows 7, Windows 8, Windows 10, Windows 11</p>",
+ "description": "<div><strong>Avast AntiTrack Premium</strong></div>\n\n<div><strong>Features</strong></div>\n<ul>\n<li>Warns you of tracking attempts</li>\n</ul>\n<ul>\n<li>Reveals who’s trying to track you</li>\n</ul>\n<ul>\n<li>Uses anti-fingerprinting technology</li>\n</ul>\n<ul>\n<li>Evaluates how private you are</li>\n</ul>\n<ul>\n<li>Keeps your operating system private (PC only)</li>\n</ul>\n<ul>\n<li>Doesn’t break websites</li>\n</ul>\n<ul>\n<li>Clears your browsing history and cookies</li>\n</ul>\n<ul>\n<li>Stops targeted ads</li>\n</ul>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows Vista, Windows 7, Windows 8, Windows 10, Windows 11</p>",
+ "shortDescription": "<p><strong>Avast AntiTrack Premium 1-Year / 3-PC</strong> — genuine software digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<div><strong>Avast AntiTrack Premium</strong></div>\n\n<div><strong>Features</strong></div>\n<ul>\n<li>Warns you of tracking attempts</li>\n</ul>\n<ul>\n<li>Reveals who’s trying to track you</li>\n</ul>\n<ul>\n<li>Uses anti-fingerprinting technology</li>\n</ul>\n<ul>\n<li>Evaluates how private you are</li>\n</ul>\n<ul>\n<li>Keeps your operating system private (PC only)</li>\n</ul>\n<ul>\n<li>Doesn’t break websites</li>\n</ul>\n<ul>\n<li>Clears your browsing history and cookies</li>\n</ul>\n<ul>\n<li>Stops targeted ads</li>\n</ul>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows Vista, Windows 7, Windows 8, Windows 10, Windows 11</p>",
  "price": "59.99",
  "regularPrice": "74.99",
  "salePrice": null,
@@ -27,5 +27,17 @@
  ],
  "brands": [
   "avast"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avast-antitrack-premium-1-year-1-pc/",
+   "price": "39.99"
+  },
+  {
+   "label": "2 Year 1 PC",
+   "url": "/product/avast-antitrack-premium-2-year-1-pc/",
+   "price": "87.99"
+  }
  ]
 }

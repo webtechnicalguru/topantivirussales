@@ -4,7 +4,7 @@
  "sku": "16094",
  "type": "simple",
  "description": "<h2>Webroot SecureAnywhere Antivirus 1-Year 3-Devices | Fast, Lightweight &amp; Powerful Protection</h2>\n<p><strong>Webroot SecureAnywhere Antivirus 1-Year 3-Devices</strong> offers advanced real-time protection against viruses, spyware, ransomware, and phishing attacks. Designed for maximum efficiency, it uses cloud-based technology to provide lightning-fast scans and minimal system impact across all your devices.</p>\n<h3>Key Features of Webroot SecureAnywhere Antivirus 1-Year 3-Devices:</h3>\n<ul>\n<li> <strong>Advanced Threat Protection</strong> – Defends against malware, ransomware, and zero-day attacks.</li>\n<li> <strong>Lightweight Performance</strong> – Scans take seconds and won’t slow down your system.</li>\n<li> <strong>Cloud-Based Security</strong> – Protects your devices using real-time threat intelligence from the cloud.</li>\n<li> <strong>Identity Theft Shield</strong> – Secures your personal and financial information from cybercriminals.</li>\n<li> <strong>Phishing Protection</strong> – Blocks fake websites designed to steal sensitive data.</li>\n<li> <strong>Multi-Device Protection</strong> – Safeguard up to 3 PCs or Macs with a single subscription.</li>\n</ul>\n<h3>Why Choose Webroot SecureAnywhere Antivirus 1-Year 3-Devices?</h3>\n<p><strong>Webroot SecureAnywhere Antivirus 1-Year 3-Devices</strong> is suitable for users who want powerful antivirus protection that’s fast, lightweight, and easy to use. It delivers enterprise-level security in a simple package that doesn’t slow down your computer or interrupt your workflow.</p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8, 7; macOS 10.12 or later</li>\n<li><strong>RAM:</strong> 2 GB minimum</li>\n<li><strong>Internet Connection:</strong> Required for activation and updates</li>\n</ul>\n<h3>What You Get with Webroot SecureAnywhere Antivirus 1-Year 3-Devices:</h3>\n<ul>\n<li> 1-year subscription with full protection</li>\n<li> License valid for up to 3 devices</li>\n<li> Automatic updates and cloud-based threat detection</li>\n<li> Global coverage with real-time protection anywhere</li>\n</ul>",
- "shortDescription": "<p>Protect up to three devices from viruses, malware, and identity theft with <strong>Webroot SecureAnywhere Antivirus 1-Year 3-Devices</strong>. Enjoy fast, lightweight, and cloud-based protection for one full year.</p>",
+ "shortDescription": "<p><strong>Webroot SecureAnywhere Antivirus 1-Year 3-Devices</strong> — genuine Webroot digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Protect up to three devices from viruses, malware, and identity theft with <strong>Webroot SecureAnywhere Antivirus 1-Year 3-Devices</strong>. Enjoy fast, lightweight, and cloud-based protection for one full year.</p>",
  "price": "59.99",
  "regularPrice": "89.99",
  "salePrice": null,
@@ -36,5 +36,12 @@
  ],
  "brands": [
   "webroot"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device",
+   "url": "/product/webroot-secureanywhere-antivirus-1-year-1-device/",
+   "price": "49.99"
+  }
  ]
 }
