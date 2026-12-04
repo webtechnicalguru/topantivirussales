@@ -67,7 +67,9 @@ const footerCols = [
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/">Top<span>AntiVirus</span>Sales</a>
+      <a class="brand" href="/" aria-label="Top Antivirus Sales — home">
+        <img src="/logo.png" alt="Top Antivirus Sales" style="height:40px;width:auto;display:block" />
+      </a>
       <nav class="main-nav">
         {nav.map(n => (
           <a href={n.href} class={path === n.href ? 'active' : ''}>{n.label}</a>
@@ -90,6 +92,10 @@ const footerCols = [
             Independent online software license reseller. Genuine digital
             antivirus and internet security products with email delivery for
             customers in the USA and Canada.
+          </p>
+          <p style="font-size:13px;margin-top:10px">
+            <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a><br />
+            <a href="tel:+18449667866">+1 (844) 966-7866</a>
           </p>
         </div>
         {footerCols.map(col => (
