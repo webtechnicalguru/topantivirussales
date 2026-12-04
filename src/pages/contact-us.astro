@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contact Us | Top Antivirus Sales" description="Contact Top Antivirus Sales — questions about products, orders, digital delivery, licenses, and refunds. Email contact@topantivirussales.com or call +1 (844) 966-7866.">
+  <div class="page-head">
+    <h1>Contact Us</h1>
+    <p class="sub">We're here to help with questions about our products, orders, digital delivery, license information, and refunds.</p>
+  </div>
+
+  <div class="contact-layout">
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label for="cf-name">Your Name *</label>
+          <input id="cf-name" name="name" type="text" required maxlength="100" />
+        </div>
+        <div class="cf-field">
+          <label for="cf-email">Your Email *</label>
+          <input id="cf-email" name="email" type="email" required maxlength="200" />
+        </div>
+      </div>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label for="cf-phone">Phone Number</label>
+          <input id="cf-phone" name="phone" type="tel" maxlength="40" />
+        </div>
+        <div class="cf-field">
+          <label for="cf-company">Company</label>
+          <input id="cf-company" name="company" type="text" maxlength="100" />
+        </div>
+      </div>
+      <div class="cf-field">
+        <label for="cf-message">Your Message *</label>
+        <textarea id="cf-message" name="message" rows="7" required maxlength="4000"></textarea>
+      </div>
+      <button type="submit" class="btn-checkout" id="cf-submit">Send Message</button>
+      <p class="cf-status" id="cf-status"></p>
+    </form>
+
+    <aside class="contact-info">
+      <div class="ci-card">
+        <h3>Customer Service</h3>
+        <p><strong>Email:</strong> <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+18449667866">+1 (844) 966-7866</a></p>
+        <p><strong>Business Hours:</strong> Monday–Saturday, 9:00 AM–6:00 PM PST</p>
+        <p>We aim to respond to customer inquiries within 24–48 business hours.</p>
+      </div>
+      <div class="ci-card">
+        <h3>Business Address</h3>
+        <p>Top Antivirus Sales<br />202 Main Street<br />Wasco, OR 97065<br />United States</p>
+      </div>
+      <div class="ci-card">
+        <h3>About Us</h3>
+        <p>Top Antivirus Sales is an independent online software license reseller serving customers in the United States and Canada. We sell digital antivirus and internet security software licenses through our online store. Our products are delivered electronically, and our customer service team is available to assist with questions about purchases made through our website.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('cf-status');
+      var btn = document.getElementById('cf-submit');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = '';
+        status.style.color = '';
+        var data = {
+          name: document.getElementById('cf-name').value.trim(),
+          email: document.getElementById('cf-email').value.trim(),
+          phone: document.getElementById('cf-phone').value.trim(),
+          company: document.getElementById('cf-company').value.trim(),
+          message: document.getElementById('cf-message').value.trim(),
+        };
+        if (!data.name || !data.email || !data.message) {
+          status.textContent = 'Please fill in all required fields.';
+          status.style.color = '#e02424';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        }).then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (o.ok) {
+              status.textContent = 'Thank you! Your message has been sent — we\'ll reply within 24–48 business hours.';
+              status.style.color = '#4c7a17';
+              form.reset();
+            } else {
+              status.textContent = o.error || 'Something went wrong. Please email us directly.';
+              status.style.color = '#e02424';
+            }
+          })
+          .catch(function () {
+            status.textContent = 'Network error. Please email contact@topantivirussales.com directly.';
+            status.style.color = '#e02424';
+          })
+          .finally(function () { btn.disabled = false; btn.textContent = 'Send Message'; });
+      });
+    })();
+  </script>
+</Base>

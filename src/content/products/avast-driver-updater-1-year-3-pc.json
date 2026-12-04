@@ -1,38 +1,40 @@
 {
- "id": 15706,
- "name": "Avast Driver Updater 1-Year / 3-PC (Digital License)",
- "sku": "15706",
- "type": "simple",
- "description": "<div>Scan, update, and fix all your PC’s drivers to keep your computer and its accessories running smoothly.</div>\n\n<div>Automatically scans over 5 million drivers for peak PC performance</div>\n\n<div>Less crashing</div>\n\n<div>Faster browsing</div>\n\n<div>Better graphics</div>\n\n<div>Richer audio</div>\n\n<div>Fewer device problems</div>\n\n<div>Avast Driver Updater detects old, corrupt, missing, or outdated drivers, fixes bugs and vulnerabilities, and backs up and restores current drivers.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
- "shortDescription": "<p><strong>Avast Driver Updater 1-Year / 3-PC</strong> — genuine software digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<div>Scan, update, and fix all your PC’s drivers to keep your computer and its accessories running smoothly.</div>\n\n<div>Automatically scans over 5 million drivers for peak PC performance</div>\n\n<div>Less crashing</div>\n\n<div>Faster browsing</div>\n\n<div>Better graphics</div>\n\n<div>Richer audio</div>\n\n<div>Fewer device problems</div>\n\n<div>Avast Driver Updater detects old, corrupt, missing, or outdated drivers, fixes bugs and vulnerabilities, and backs up and restores current drivers.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
- "price": "59.99",
- "regularPrice": "74.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "20 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2023/05/Avast-Driver-Updater.png",
-   "alt": "Avast Driver Updater",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [],
- "tags": [
-  "avast-driver-updater",
-  "avast-driver-updater-1-year-3-pc"
- ],
- "brands": [
-  "avast"
- ],
- "variants": [
-  {
-   "label": "1 Year 1 PC",
-   "url": "/product/avast-driver-updater-1-year-1-pc/",
-   "price": "47.99"
-  }
- ]
+  "id": 15706,
+  "name": "Avast Driver Updater 1-Year / 3-PC (Digital License)",
+  "sku": "15706",
+  "type": "simple",
+  "description": "<div>Scan, update, and fix all your PC’s drivers to keep your computer and its accessories running smoothly.</div>\n\n<div>Automatically scans over 5 million drivers for peak PC performance</div>\n\n<div>Less crashing</div>\n\n<div>Faster browsing</div>\n\n<div>Better graphics</div>\n\n<div>Richer audio</div>\n\n<div>Fewer device problems</div>\n\n<div>Avast Driver Updater detects old, corrupt, missing, or outdated drivers, fixes bugs and vulnerabilities, and backs up and restores current drivers.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
+  "shortDescription": "<p><strong>Avast Driver Updater 1-Year / 3-PC</strong> — genuine software digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<div>Scan, update, and fix all your PC’s drivers to keep your computer and its accessories running smoothly.</div>\n\n<div>Automatically scans over 5 million drivers for peak PC performance</div>\n\n<div>Less crashing</div>\n\n<div>Faster browsing</div>\n\n<div>Better graphics</div>\n\n<div>Richer audio</div>\n\n<div>Fewer device problems</div>\n\n<div>Avast Driver Updater detects old, corrupt, missing, or outdated drivers, fixes bugs and vulnerabilities, and backs up and restores current drivers.</div>\n<p><strong>Media Type:</strong> Download</p>\n<p><strong>Platform:</strong> Windows 7, Windows 8, Windows 10, Windows 11</p>",
+  "price": "59.99",
+  "regularPrice": "74.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "20 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2023/05/Avast-Driver-Updater.png",
+      "alt": "Avast Driver Updater",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "avast"
+  ],
+  "tags": [
+    "avast-driver-updater",
+    "avast-driver-updater-1-year-3-pc"
+  ],
+  "brands": [
+    "avast"
+  ],
+  "variants": [
+    {
+      "label": "1 Year 1 PC",
+      "url": "/product/avast-driver-updater-1-year-1-pc/",
+      "price": "47.99"
+    }
+  ]
 }

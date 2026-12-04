@@ -1,46 +1,48 @@
 {
- "id": 16851,
- "name": "Avast SecureLine VPN – 1-Year / 10-Device (Digital License)",
- "sku": "16851",
- "type": "simple",
- "description": "<h2>Avast SecureLine VPN – 1-Year / 10-Device | Online Privacy Made Simple</h2>\n<p>Stay safe and anonymous online with <strong>Avast SecureLine VPN – 1-Year / 10-Device</strong>. This premium VPN service encrypts your internet connection, hides your IP address, and keeps your personal data secure — whether you’re on Wi-Fi, at home, or traveling abroad.<br />\n With high-speed servers in over 50 locations and unlimited bandwidth, Avast SecureLine VPN ensures smooth, secure, and private browsing, streaming, and gaming on all your devices — including PCs, Macs, smartphones, and tablets.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Military-Grade Encryption</strong> – Protect your data from hackers and trackers.</li>\n<li> <strong>Global Server Access</strong> – Connect to 50+ secure server locations worldwide.</li>\n<li> <strong>Multi-Device Protection</strong> – Works on up to 10 devices under one license.</li>\n<li> <strong>No Logs Policy</strong> – Your online activities stay completely private.</li>\n<li> <strong>High-Speed Performance</strong> – Enjoy lightning-fast connections with unlimited bandwidth.</li>\n<li> <strong>Public Wi-Fi Security</strong> – Safeguards your data on open or shared networks.</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 10/11, macOS, Android, iOS</li>\n<li><strong>Internet Connection:</strong> Required for activation and server access</li>\n</ul>\n<h3>Why Choose Avast SecureLine VPN?</h3>\n<p>Avast SecureLine VPN offers a balance of speed, security, and simplicity. It’s ideal for users who want complete privacy across all their devices without compromising performance or convenience.</p>",
- "shortDescription": "<p><strong>Avast SecureLine VPN – 1-Year / 10-Device</strong> — genuine software digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Protect your privacy on up to 10 devices for 1 year with <strong>Avast SecureLine VPN</strong>. Enjoy fast, secure, and private internet access with military-grade encryption and servers in 50+ locations worldwide. Stay anonymous wherever you browse!</p>",
- "price": "35.99",
- "regularPrice": "54.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "20 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2025/10/Avast_SecureLine_VPN-e1761597792769.png",
-   "alt": "Avast SecureLine VPN – 1-Year / 10-Device",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [],
- "tags": [
-  "avast-secureline-vpn",
-  "avast-secureline-vpn-1-year-10-device",
-  "avast-vpn",
-  "avast-vpn-download",
-  "avast-vpn-license",
-  "avast-vpn-subscription",
-  "best-vpn-for-pc",
-  "online-privacy-tool",
-  "secure-browsing-vpn",
-  "vpn-for-multiple-devices"
- ],
- "brands": [
-  "avast"
- ],
- "variants": [
-  {
-   "label": "2 Years 10 Devices",
-   "url": "/product/avast-secureline-vpn-2-years-10-devices/",
-   "price": "49.99"
-  }
- ]
+  "id": 16851,
+  "name": "Avast SecureLine VPN – 1-Year / 10-Device (Digital License)",
+  "sku": "16851",
+  "type": "simple",
+  "description": "<h2>Avast SecureLine VPN – 1-Year / 10-Device | Online Privacy Made Simple</h2>\n<p>Stay safe and anonymous online with <strong>Avast SecureLine VPN – 1-Year / 10-Device</strong>. This premium VPN service encrypts your internet connection, hides your IP address, and keeps your personal data secure — whether you’re on Wi-Fi, at home, or traveling abroad.<br />\n With high-speed servers in over 50 locations and unlimited bandwidth, Avast SecureLine VPN ensures smooth, secure, and private browsing, streaming, and gaming on all your devices — including PCs, Macs, smartphones, and tablets.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Military-Grade Encryption</strong> – Protect your data from hackers and trackers.</li>\n<li> <strong>Global Server Access</strong> – Connect to 50+ secure server locations worldwide.</li>\n<li> <strong>Multi-Device Protection</strong> – Works on up to 10 devices under one license.</li>\n<li> <strong>No Logs Policy</strong> – Your online activities stay completely private.</li>\n<li> <strong>High-Speed Performance</strong> – Enjoy lightning-fast connections with unlimited bandwidth.</li>\n<li> <strong>Public Wi-Fi Security</strong> – Safeguards your data on open or shared networks.</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 10/11, macOS, Android, iOS</li>\n<li><strong>Internet Connection:</strong> Required for activation and server access</li>\n</ul>\n<h3>Why Choose Avast SecureLine VPN?</h3>\n<p>Avast SecureLine VPN offers a balance of speed, security, and simplicity. It’s ideal for users who want complete privacy across all their devices without compromising performance or convenience.</p>",
+  "shortDescription": "<p><strong>Avast SecureLine VPN – 1-Year / 10-Device</strong> — genuine software digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Protect your privacy on up to 10 devices for 1 year with <strong>Avast SecureLine VPN</strong>. Enjoy fast, secure, and private internet access with military-grade encryption and servers in 50+ locations worldwide. Stay anonymous wherever you browse!</p>",
+  "price": "35.99",
+  "regularPrice": "54.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "20 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2025/10/Avast_SecureLine_VPN-e1761597792769.png",
+      "alt": "Avast SecureLine VPN – 1-Year / 10-Device",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "avast"
+  ],
+  "tags": [
+    "avast-secureline-vpn",
+    "avast-secureline-vpn-1-year-10-device",
+    "avast-vpn",
+    "avast-vpn-download",
+    "avast-vpn-license",
+    "avast-vpn-subscription",
+    "best-vpn-for-pc",
+    "online-privacy-tool",
+    "secure-browsing-vpn",
+    "vpn-for-multiple-devices"
+  ],
+  "brands": [
+    "avast"
+  ],
+  "variants": [
+    {
+      "label": "2 Years 10 Devices",
+      "url": "/product/avast-secureline-vpn-2-years-10-devices/",
+      "price": "49.99"
+    }
+  ]
 }

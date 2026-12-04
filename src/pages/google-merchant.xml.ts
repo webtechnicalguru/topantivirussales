@@ -8,7 +8,21 @@ const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
-const stripHtml = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const decodeEntities = (s: string) => s
+  .replace(/&amp;/g, '&')
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"')
+  .replace(/&#0?39;|&apos;/g, "'")
+  .replace(/&#8217;|&#x2019;/g, '’')
+  .replace(/&#8220;|&#x201C;/g, '“')
+  .replace(/&#8221;|&#x201D;/g, '”')
+  .replace(/&#8211;|&#x2013;/g, '–')
+  .replace(/&#8212;|&#x2014;/g, '—')
+  .replace(/&#\d+;/g, ' ');
+
+const stripHtml = (s: string) => decodeEntities(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 export const GET: APIRoute = async () => {
   const entries = await getCollection('products');
