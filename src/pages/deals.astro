@@ -13,6 +13,11 @@ const products = (await getCollection('products'))
   <div class="page-head">
     <h1>Today's Deals</h1>
     <p class="sub">{products.length} products at discounted prices — digital licenses, instant email delivery, secure PayPal checkout.</p>
+    <div class="deal-urgency" role="status" style="display:inline-flex;margin-top:16px">
+      <span class="du-badge">🔥 Today's deals end in</span>
+      <span class="du-timer" data-deal-timer>--:--:--</span>
+      <span class="du-deliv">New deals drop at midnight</span>
+    </div>
   </div>
 
   <div class="prod-grid">

@@ -229,7 +229,106 @@ const footerCols = [
     </div>
   </aside>
 
+  <!-- exit-intent discount modal -->
+  <div class="exit-modal" id="exit-modal" aria-hidden="true">
+    <div class="exit-card" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+      <button class="exit-close" id="exit-close" aria-label="Close offer">✕</button>
+      <div class="exit-badge">🎁 Exclusive offer</div>
+      <h3 id="exit-title">Wait! Take <span class="exit-hl">5% off</span> your order</h3>
+      <p class="exit-sub">Enter your email and we'll send your discount code instantly — use it at checkout.</p>
+      <form id="exit-form" novalidate>
+        <input type="email" id="exit-email" placeholder="Your email address" required autocomplete="email" />
+        <button type="submit" id="exit-submit">Get My 5% Off</button>
+      </form>
+      <p class="exit-msg" id="exit-msg"></p>
+      <p class="exit-fine">No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
   <script src="/cart.js" defer></script>
+  <script is:inline>
+    // Deal countdown timers — count down to local midnight.
+    function tickTimers() {
+      var now = new Date();
+      var mid = new Date(now); mid.setHours(24, 0, 0, 0);
+      var s = Math.max(0, Math.floor((mid - now) / 1000));
+      var h = String(Math.floor(s / 3600)).padStart(2, '0');
+      var m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      var ss = String(s % 60).padStart(2, '0');
+      document.querySelectorAll('[data-deal-timer]').forEach(function (el) {
+        el.textContent = h + ':' + m + ':' + ss;
+      });
+    }
+    tickTimers();
+    setInterval(tickTimers, 1000);
+
+    // Exit-intent discount modal — once per session.
+    (function () {
+      var modal = document.getElementById('exit-modal');
+      if (!modal) return;
+      var shown = false;
+      function open() {
+        if (shown) return;
+        try { if (sessionStorage.getItem('tas_exit_shown')) return; } catch (e) {}
+        shown = true;
+        try { sessionStorage.setItem('tas_exit_shown', '1'); } catch (e) {}
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        setTimeout(function () { var i = document.getElementById('exit-email'); if (i) i.focus(); }, 60);
+      }
+      function close() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+      document.addEventListener('mouseout', function (e) {
+        if (!e.relatedTarget && e.clientY <= 0) open();
+      });
+      // fallback for touch devices / missed mouse-leave
+      setTimeout(open, 45000);
+      document.getElementById('exit-close').addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+      document.getElementById('exit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('exit-email').value.trim();
+        var msg = document.getElementById('exit-msg');
+        var btn = document.getElementById('exit-submit');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          msg.textContent = 'Please enter a valid email address.';
+          msg.className = 'exit-msg err';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        fetch('/api/discount', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        }).then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (o.ok) {
+              try { localStorage.setItem('tas_coupon', o.code || 'SAVE5'); } catch (e) {}
+              msg.textContent = '✓ Code ' + (o.code || 'SAVE5') + ' applied! Check your email too.';
+              msg.className = 'exit-msg ok';
+              btn.textContent = '✓ Code Sent';
+              setTimeout(close, 2200);
+            } else {
+              msg.textContent = o.error || 'Something went wrong — try again.';
+              msg.className = 'exit-msg err';
+              btn.disabled = false;
+              btn.textContent = 'Get My 5% Off';
+            }
+          })
+          .catch(function () {
+            msg.textContent = 'Network error — please try again.';
+            msg.className = 'exit-msg err';
+            btn.disabled = false;
+            btn.textContent = 'Get My 5% Off';
+          });
+      });
+    })();
+  </script>
   <script is:inline>
     (function () {
       var header = document.querySelector('.site-header');

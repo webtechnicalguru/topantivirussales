@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { COUPON_CODE, COUPON_PERCENT } from './discount';
 
 export const prerender = false;
 
@@ -67,9 +68,18 @@ export const POST: APIRoute = async ({ request }) => {
     const currency = 'USD';
     const total = lines.reduce((s, l) => s + parseFloat(l.price) * l.qty, 0);
     const totalStr = total.toFixed(2);
-    const summary = lines.length === 1
+
+    // Coupon support (SAVE5 = 5% off, issued by the exit-intent offer).
+    const coupon = String(body?.coupon || '').trim().toUpperCase();
+    const discount = coupon === COUPON_CODE
+      ? Math.round(total * COUPON_PERCENT) / 100
+      : 0;
+    const payTotal = Math.max(0, total - discount);
+    const discountStr = discount.toFixed(2);
+    const summary = (lines.length === 1
       ? lines[0].name.slice(0, 127)
-      : `${lines.length} items: ${lines.map(l => l.name).join(', ').slice(0, 100)}`;
+      : `${lines.length} items: ${lines.map(l => l.name).join(', ').slice(0, 100)}`)
+      + (discount > 0 ? ` · coupon ${coupon} -${COUPON_PERCENT}%` : '');
 
     const { token, api } = await getAccessToken();
     const origin = request.headers.get('origin') || SITE;
@@ -83,9 +93,10 @@ export const POST: APIRoute = async ({ request }) => {
           description: summary,
           amount: {
             currency_code: currency,
-            value: totalStr,
+            value: payTotal.toFixed(2),
             breakdown: {
               item_total: { currency_code: currency, value: totalStr },
+              ...(discount > 0 ? { discount: { currency_code: currency, value: discountStr } } : {}),
             },
           },
           items: lines.map(l => ({

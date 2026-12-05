@@ -15,8 +15,15 @@ import Base from '../layouts/Base.astro';
       <aside class="cart-summary">
         <h3>Order Summary</h3>
         <div class="sum-row"><span>Subtotal</span><b id="cart-subtotal">$0.00</b></div>
+        <div class="sum-row" id="coupon-row" style="display:none"><span>Discount (SAVE5)</span><b id="cart-discount" style="color:var(--sale)">−$0.00</b></div>
         <div class="sum-row"><span>Delivery</span><b>Email — instant</b></div>
+        <div class="sum-row deal-row"><span>🔥 Deal ends in</span><b class="du-timer-sm" data-deal-timer>--:--:--</b></div>
         <div class="sum-row total"><span>Total</span><b id="cart-total">$0.00</b></div>
+        <div class="coupon-box">
+          <input id="coupon-input" type="text" placeholder="Discount code (e.g. SAVE5)" autocomplete="off" />
+          <button id="coupon-apply" type="button">Apply</button>
+        </div>
+        <p class="coupon-msg" id="coupon-msg"></p>
         <button id="checkout-btn" class="btn-checkout">Place Order</button>
         <p class="sum-note">🔒 Secure checkout via PayPal — no account needed. PayPal will ask for your name, email, phone and address.</p>
         <p class="sum-note">🔒 Secure payment via PayPal. License keys are emailed after payment.</p>
@@ -32,6 +39,16 @@ import Base from '../layouts/Base.astro';
       var itemsEl = document.getElementById('cart-items');
 
       function money(n) { return '$' + n.toFixed(2); }
+
+      var couponApplied = '';
+      try { couponApplied = (localStorage.getItem('tas_coupon') || '').toUpperCase(); } catch (e) {}
+      var couponInput = document.getElementById('coupon-input');
+      var couponMsg = document.getElementById('coupon-msg');
+      if (couponApplied) couponInput.value = couponApplied;
+
+      function discountFor(subtotal) {
+        return couponApplied === 'SAVE5' ? Math.round(subtotal * 5) / 100 : 0;
+      }
 
       function render() {
         var cart = TASCart.items();
@@ -57,9 +74,28 @@ import Base from '../layouts/Base.astro';
           '</div>';
         }).join('');
         var total = TASCart.total();
+        var disc = discountFor(total);
         document.getElementById('cart-subtotal').textContent = money(total);
-        document.getElementById('cart-total').textContent = money(total);
+        document.getElementById('cart-discount').textContent = '−' + money(disc);
+        document.getElementById('coupon-row').style.display = disc > 0 ? '' : 'none';
+        document.getElementById('cart-total').textContent = money(total - disc);
+        if (couponApplied) couponMsg.textContent = '✓ ' + couponApplied + ' applied — ' + (disc > 0 ? 'you save ' + money(disc) : 'no discount on this cart');
       }
+
+      document.getElementById('coupon-apply').addEventListener('click', function () {
+        var code = (couponInput.value || '').trim().toUpperCase();
+        if (!code) { couponMsg.textContent = ''; couponApplied = ''; try { localStorage.removeItem('tas_coupon'); } catch (e) {} render(); return; }
+        if (code === 'SAVE5') {
+          couponApplied = code;
+          try { localStorage.setItem('tas_coupon', code); } catch (e) {}
+          couponMsg.textContent = '✓ Code applied — 5% off!';
+        } else {
+          couponApplied = '';
+          try { localStorage.removeItem('tas_coupon'); } catch (e) {}
+          couponMsg.textContent = '✕ Invalid code. Try SAVE5 for 5% off.';
+        }
+        render();
+      });
 
       itemsEl.addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-act]');
@@ -80,7 +116,7 @@ import Base from '../layouts/Base.astro';
         fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: items })
+          body: JSON.stringify({ items: items, coupon: couponApplied || undefined })
         }).then(function (r) { return r.json(); })
           .then(function (o) {
             if (!o.id) { alert(o.error || 'Could not start checkout. Please try again.'); return; }

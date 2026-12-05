@@ -17,6 +17,22 @@ const cat = categories.find(c => p.categories.includes(c.slug));
 const img = p.images[0];
 const stockNum = parseInt((p.stockText || '').match(/\d+/)?.[0] || '', 10);
 const lowStock = p.inStock && !isNaN(stockNum) && stockNum > 0 && stockNum <= 5;
+
+// Variant options sorted by a stable rank (duration, then device count) so the
+// pill order is identical on every sibling product page — the active option
+// stays in place instead of jumping to the front.
+function optRank(label: string) {
+  const l = label.toLowerCase();
+  const d = l.match(/(\d+)\s*(year|yr|month|mo)/);
+  const months = d ? (d[2].startsWith('y') ? parseInt(d[1], 10) * 12 : parseInt(d[1], 10)) : 9999;
+  const dev = l.match(/(\d+)\s*(device|pc|mac)/);
+  return months * 100 + (dev ? parseInt(dev[1], 10) : 0);
+}
+const currentLabel = ((p.name.match(/(\d+\s*[-\s]?(?:years?|yrs?|months?)[^([]*|\d+\s*[-\s]?(?:devices?|pcs?|macs?)[^([]*)/i)?.[0] || 'Current').trim().replace(/\s*-\s*$/, ''));
+const options = [
+  { label: currentLabel, price: p.price, url: p.url, current: true },
+  ...(p.variants || []).map((v: any) => ({ label: v.label, price: v.price, url: v.url, current: false })),
+].sort((a, b) => optRank(a.label) - optRank(b.label) || a.label.localeCompare(b.label));
 const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -98,23 +114,26 @@ const jsonLd = {
         <div class="pdp-short content-body" set:html={p.shortDescription} />
       )}
 
-      {p.variants && p.variants.length > 0 && (
+      {options.length > 1 && (
         <div class="variant-block">
           <span class="variant-label">Choose an option</span>
           <div class="variant-pills">
-            <a class="vpill current" href={p.url}>
-              <span class="vname">{((p.name.match(/(\d+\s*[-\s]?(?:years?|yrs?|months?)[^([]*|\d+\s*[-\s]?(?:devices?|pcs?|macs?)[^([]*)/i)?.[0] || 'Current').trim().replace(/\s*-\s*$/, ''))}</span>
-              <span class="vprice">${p.price}</span>
-            </a>
-            {p.variants.map(v => (
-              <a class="vpill" href={v.url}>
-                <span class="vname">{v.label}</span>
-                <span class="vprice">${v.price}</span>
+            {options.map(o => (
+              <a class={`vpill${o.current ? ' current' : ''}`} href={o.url}>
+                <span class="vname">{o.label}</span>
+                <span class="vprice">${o.price}</span>
               </a>
             ))}
           </div>
         </div>
       )}
+
+      <div class="deal-urgency" role="status">
+        <span class="du-badge">🔥 Deal ends in</span>
+        <span class="du-timer" data-deal-timer>--:--:--</span>
+        {lowStock && <span class="du-stock">Only {stockNum} left</span>}
+        <span class="du-deliv">⚡ Delivered by email ~15 min</span>
+      </div>
 
       {p.inStock && (
         <div class="pdp-actions">
@@ -151,6 +170,15 @@ const jsonLd = {
       <li><span>Activation</span><span>License key by email</span></li>
       <li><span>Support</span><span>Email &amp; Phone</span></li>
     </ul>
+  </div>
+
+  <!-- Sticky mobile buy bar -->
+  <div class="pdp-stickybar">
+    <div class="sb-info">
+      <span class="sb-price">${p.price}</span>
+      {p.inStock && lowStock && <span class="sb-stock">Only {stockNum} left</span>}
+    </div>
+    <button class="sb-buy" id="sb-buy-now">⚡ Buy Now</button>
   </div>
 
   <!-- DESCRIPTION: full width -->
@@ -205,22 +233,31 @@ const jsonLd = {
         setTimeout(function () { addBtn.textContent = orig; }, 1600);
       });
 
-      var buyBtn = document.getElementById('buy-now');
-      if (buyBtn) buyBtn.addEventListener('click', function () {
+      var coupon = '';
+      try { coupon = localStorage.getItem('tas_coupon') || ''; } catch (e) {}
+
+      function startCheckout(btn) {
         var q = parseInt(qty.value, 10) || 1;
-        buyBtn.disabled = true;
-        buyBtn.textContent = 'Redirecting…';
+        btn.disabled = true;
+        var orig = btn.textContent;
+        btn.textContent = 'Redirecting…';
         fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: [{ slug: slug, qty: q }] })
+          body: JSON.stringify({ items: [{ slug: slug, qty: q }], coupon: coupon || undefined })
         }).then(function (r) { return r.json(); })
           .then(function (o) {
             if (o.approveUrl || o.id) window.location.href = o.approveUrl || ('https://www.paypal.com/checkoutnow?token=' + o.id);
-            else { alert(o.error || 'Checkout failed'); buyBtn.disabled = false; buyBtn.textContent = 'Buy Now'; }
+            else { alert(o.error || 'Checkout failed'); btn.disabled = false; btn.textContent = orig; }
           })
-          .catch(function () { alert('Checkout failed. Please try again.'); buyBtn.disabled = false; buyBtn.textContent = 'Buy Now'; });
-      });
+          .catch(function () { alert('Checkout failed. Please try again.'); btn.disabled = false; btn.textContent = orig; });
+      }
+
+      var buyBtn = document.getElementById('buy-now');
+      if (buyBtn) buyBtn.addEventListener('click', function () { startCheckout(buyBtn); });
+
+      var sbBtn = document.getElementById('sb-buy-now');
+      if (sbBtn) sbBtn.addEventListener('click', function () { startCheckout(sbBtn); });
     })();
   </script>
 </Base>
