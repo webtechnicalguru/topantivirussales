@@ -114,6 +114,8 @@
       drawer: document.getElementById('cart-drawer'),
       items: document.getElementById('drawer-items'),
       total: document.getElementById('drawer-total'),
+      discount: document.getElementById('drawer-discount'),
+      discAmt: document.getElementById('drawer-disc-amt'),
       close: document.getElementById('drawer-close'),
       continue: document.getElementById('drawer-continue'),
     };
@@ -126,6 +128,7 @@
     if (!items.length) {
       el.items.innerHTML = '<p class="drawer-empty">Your cart is empty.</p>';
       el.total.textContent = '$0.00';
+      if (el.discount) el.discount.style.display = 'none';
       return;
     }
     el.items.innerHTML = items.map(function (it) {
@@ -136,7 +139,15 @@
         '<b>' + money(parseFloat(it.price) * it.qty) + '</b>' +
       '</div>';
     }).join('');
-    el.total.textContent = money(store.cartTotal());
+    var sub = store.cartTotal();
+    var coupon = '';
+    try { coupon = (localStorage.getItem('tas_coupon') || '').toUpperCase(); } catch (e) {}
+    var disc = coupon === 'SAVE5' ? Math.round(sub * 5) / 100 : 0;
+    if (el.discount) {
+      el.discount.style.display = disc > 0 ? 'flex' : 'none';
+      if (el.discAmt) el.discAmt.textContent = '−' + money(disc);
+    }
+    el.total.textContent = money(sub - disc);
   }
   window.TASDrawer = {
     open: function () {

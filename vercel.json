@@ -30,6 +30,7 @@
   "redirects": [
     { "source": "/wp-content/uploads/:path*", "destination": "/uploads/:path*", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/home/", "destination": "/", "permanent": true }
+    { "source": "/home/", "destination": "/", "permanent": true },
+    { "source": "/brand/:path*", "destination": "/product-category/:path*", "permanent": true }
   ]
 }

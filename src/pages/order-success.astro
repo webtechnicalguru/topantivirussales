@@ -1,5 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const crossSell = [...all.filter(p => p.onSale), ...all.filter(p => !p.onSale)].slice(0, 4);
 ---
 <Base title="Order Confirmed | Top Antivirus Sales">
   <div class="page-head"><h1>Thank You for Your Order</h1></div>
@@ -35,6 +40,25 @@ import Base from '../layouts/Base.astro';
       </ul>
 
       <p><a class="btn" href="/shop/">Continue Shopping</a></p>
+
+      <div id="review-box" style="display:none;margin-top:26px;border:1.5px solid var(--line);border-radius:14px;padding:22px;background:#fbfdf7">
+        <h3 style="margin:0 0 4px">How was your experience?</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Your review helps other customers choose confidently. It takes 10 seconds.</p>
+        <div id="rv-stars" style="font-size:26px;letter-spacing:4px;cursor:pointer;user-select:none;margin-bottom:10px">☆☆☆☆☆</div>
+        <input type="hidden" id="rv-rating" value="0" />
+        <input type="hidden" id="rv-order" value="" />
+        <input id="rv-name" type="text" placeholder="Your name" maxlength="80" style="width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;margin-bottom:8px;box-sizing:border-box" />
+        <textarea id="rv-body" rows="3" placeholder="Tell us about your purchase…" maxlength="2000" style="width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;resize:vertical;box-sizing:border-box;font-family:inherit"></textarea>
+        <button id="rv-submit" style="margin-top:10px;padding:11px 22px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-weight:700;font-size:14px;cursor:pointer">Post Review</button>
+        <p id="rv-msg" style="font-size:13px;margin:8px 0 0"></p>
+      </div>
+
+      <section class="related" style="margin-top:34px">
+        <div class="section-head"><h2>You May Also Like</h2></div>
+        <div class="prod-grid rel-grid">
+          {crossSell.map(p => <ProductCard product={p} />)}
+        </div>
+      </section>
     </div>
   </div>
 
@@ -45,6 +69,61 @@ import Base from '../layouts/Base.astro';
       var token = params.get('token');
       var statusEl = document.getElementById('order-status');
       var doneEl = document.getElementById('order-done');
+
+      // Review prompt — only for real PayPal returns.
+      var rvStars = document.getElementById('rv-stars');
+      var rvRating = document.getElementById('rv-rating');
+      var rvMsg = document.getElementById('rv-msg');
+      var rvPicked = 0;
+      if (rvStars) {
+        rvStars.addEventListener('click', function (e) {
+          var star = e.target.closest('span');
+          if (!star) return;
+          rvPicked = parseInt(star.dataset.n || '0', 10);
+          rvRating.value = rvPicked;
+          var out = '';
+          for (var i = 1; i <= 5; i++) out += '<span data-n="' + i + '" style="color:' + (i <= rvPicked ? '#f5a623' : '#d8dcd2') + '">' + (i <= rvPicked ? '★' : '☆') + '</span>';
+          rvStars.innerHTML = out;
+        });
+        rvStars.innerHTML = '<span data-n="1">☆</span><span data-n="2">☆</span><span data-n="3">☆</span><span data-n="4">☆</span><span data-n="5">☆</span>';
+      }
+      var rvSubmit = document.getElementById('rv-submit');
+      if (rvSubmit) rvSubmit.addEventListener('click', function () {
+        var orderId = document.getElementById('rv-order').value;
+        if (!orderId) return;
+        if (!rvPicked) { rvMsg.textContent = 'Please pick a star rating first.'; rvMsg.style.color = '#b3261e'; return; }
+        rvSubmit.disabled = true;
+        rvSubmit.textContent = 'Posting…';
+        fetch('/api/review', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderID: orderId,
+            rating: rvPicked,
+            author: document.getElementById('rv-name').value.trim(),
+            body: document.getElementById('rv-body').value.trim(),
+          })
+        }).then(function (r) { return r.json(); }).then(function (o) {
+          if (o.ok) {
+            rvMsg.textContent = '✓ Thank you! Your review has been posted.';
+            rvMsg.style.color = '#3f7d1e';
+            rvSubmit.style.display = 'none';
+            document.getElementById('rv-stars').style.pointerEvents = 'none';
+            document.getElementById('rv-name').disabled = true;
+            document.getElementById('rv-body').disabled = true;
+          } else {
+            rvMsg.textContent = o.error || 'Could not post review — please try again.';
+            rvMsg.style.color = '#b3261e';
+            rvSubmit.disabled = false;
+            rvSubmit.textContent = 'Post Review';
+          }
+        }).catch(function () {
+          rvMsg.textContent = 'Network error — please try again.';
+          rvMsg.style.color = '#b3261e';
+          rvSubmit.disabled = false;
+          rvSubmit.textContent = 'Post Review';
+        });
+      });
 
       function showDone() {
         statusEl.style.display = 'none';
@@ -83,6 +162,12 @@ import Base from '../layouts/Base.astro';
                 document.getElementById('order-summary').style.display = 'block';
               }
               showDone();
+              var rb = document.getElementById('review-box');
+              if (rb) {
+                rb.style.display = 'block';
+                document.getElementById('rv-order').value = o.orderID || token;
+                setTimeout(function () { rb.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
+              }
             }
             else { statusEl.innerHTML = '<p>Payment status: ' + (o.status || 'pending') + '. If you completed payment, your license will arrive by email shortly.</p>'; doneEl.style.display = 'block'; statusEl.style.display = 'none'; }
           })

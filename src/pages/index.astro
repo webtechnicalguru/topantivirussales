@@ -162,6 +162,30 @@ const totalProducts = products.length;
     </div>
   </section>
 
+  <!-- RECENTLY VIEWED (client-rendered, hidden when empty) -->
+  <section class="section" id="recent-section" style="padding-top:0;display:none">
+    <div class="section-head">
+      <div>
+        <span class="sec-eyebrow">Picked for you</span>
+        <h2>Recently Viewed</h2>
+        <p>Pick up where you left off.</p>
+      </div>
+    </div>
+    <div class="prod-grid" data-recent-products></div>
+  </section>
+
+  <!-- REVIEWS (live from customer submissions, hidden when empty) -->
+  <section class="section" id="reviews-section" style="padding-top:0;display:none">
+    <div class="section-head">
+      <div>
+        <span class="sec-eyebrow">Reviews</span>
+        <h2>What Customers Say</h2>
+        <p id="reviews-summary"></p>
+      </div>
+    </div>
+    <div class="reviews-grid" id="reviews-grid"></div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section class="section" style="padding-top:0">
     <div class="section-head">
@@ -224,4 +248,29 @@ const totalProducts = products.length;
       <a class="btn-light" href="/shop/">Browse All Products</a>
     </div>
   </section>
+
+  <script is:inline src="/recent-products.js"></script>
+  <script is:inline>
+    // Live customer reviews — section stays hidden until real reviews exist.
+    fetch('/api/reviews').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.reviews || !d.reviews.length) return;
+      var sec = document.getElementById('reviews-section');
+      var grid = document.getElementById('reviews-grid');
+      document.getElementById('reviews-summary').textContent =
+        d.average + ' ★ average from ' + d.count + ' verified customer' + (d.count === 1 ? '' : 's');
+      grid.innerHTML = d.reviews.map(function (r) {
+        var stars = '';
+        for (var i = 1; i <= 5; i++) stars += i <= r.rating ? '★' : '☆';
+        var when = '';
+        try { when = new Date(r.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }); } catch (e) {}
+        return '<div class="review-card">' +
+          '<div class="rv-stars">' + stars + '</div>' +
+          (r.title ? '<div class="rv-title">' + r.title.replace(/</g, '&lt;') + '</div>' : '') +
+          '<p class="rv-body">' + r.body.replace(/</g, '&lt;') + '</p>' +
+          '<div class="rv-meta">' + r.author.replace(/</g, '&lt;') + (when ? ' · ' + when : '') + ' · Verified buyer</div>' +
+        '</div>';
+      }).join('');
+      sec.style.display = 'block';
+    }).catch(function () {});
+  </script>
 </Base>

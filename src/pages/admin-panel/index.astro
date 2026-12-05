@@ -17,6 +17,13 @@ import Admin from '../../layouts/Admin.astro';
         </table>
       </div>
     </div>
+    <div class="panel" id="leads-panel">
+      <h2>Discount Signups <span id="leads-count" style="font-weight:400;color:#6b7280;font-size:13px"></span></h2>
+      <table>
+        <thead><tr><th>Email</th><th>Code</th><th>Date</th></tr></thead>
+        <tbody id="leads-body"><tr><td colspan="3" style="color:#6b7280">Loading…</td></tr></tbody>
+      </table>
+    </div>
     <div class="panel" id="searches-panel" style="display:none">
       <h2>Top Customer Searches</h2>
       <table>
@@ -51,6 +58,17 @@ import Admin from '../../layouts/Admin.astro';
           '<td>' + window.ADMIN.badge(o.status) + '</td>' +
           '<td>' + window.ADMIN.dt(o.created_at) + '</td></tr>';
       }).join('') || '<tr><td colspan="5" style="color:#6b7280">No orders yet.</td></tr>';
+
+      // Discount signups (SAVE5 leads)
+      try {
+        var ld = await window.ADMIN.api('/api/admin/discount-signups');
+        document.getElementById('leads-count').textContent = '(' + (ld.total || 0) + ' total)';
+        document.getElementById('leads-body').innerHTML = (ld.leads || []).map(function (l) {
+          return '<tr><td>' + window.ADMIN.esc(l.email) + '</td><td class="mono">' + window.ADMIN.esc(l.code) + '</td><td>' + window.ADMIN.dt(l.created_at) + '</td></tr>';
+        }).join('') || '<tr><td colspan="3" style="color:#6b7280">No signups yet.</td></tr>';
+      } catch (e) {
+        document.getElementById('leads-body').innerHTML = '<tr><td colspan="3" style="color:#6b7280">—</td></tr>';
+      }
 
       if (d.topSearches && d.topSearches.length) {
         document.getElementById('searches-panel').style.display = 'block';

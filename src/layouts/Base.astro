@@ -202,6 +202,17 @@ const footerCols = [
           </div>
         ))}
       </div>
+      <div class="footer-news">
+        <div class="fn-text">
+          <strong>Get 5% off your first order</strong>
+          <span>Join our list — we'll email your discount code instantly.</span>
+        </div>
+        <form class="fn-form" id="news-form" novalidate>
+          <input type="email" id="news-email" placeholder="Your email address" required autocomplete="email" />
+          <button type="submit">Get 5% Off</button>
+        </form>
+        <p class="fn-msg" id="news-msg"></p>
+      </div>
       <div class="footer-bottom">
         <span>© {year} Top Antivirus Sales. All rights reserved.</span>
         <div class="pay-badges">
@@ -223,7 +234,8 @@ const footerCols = [
     </div>
     <div class="drawer-items" id="drawer-items"></div>
     <div class="drawer-foot">
-      <div class="drawer-total"><span>Subtotal</span><b id="drawer-total">$0.00</b></div>
+      <div class="drawer-discount" id="drawer-discount" style="display:none"><span>Discount (SAVE5)</span><b id="drawer-disc-amt"></b></div>
+      <div class="drawer-total"><span>Total</span><b id="drawer-total">$0.00</b></div>
       <a class="drawer-btn drawer-continue" id="drawer-continue" href="#">Continue Shopping</a>
       <a class="drawer-btn drawer-checkout" href="/cart/">Review Order →</a>
     </div>
@@ -355,6 +367,51 @@ const footerCols = [
           btn.setAttribute('aria-expanded', 'false');
           btn.textContent = '☰';
         });
+      });
+    })();
+  </script>
+  <script>
+    // Footer newsletter — emails a SAVE5 discount code via /api/discount.
+    (function () {
+      var form = document.getElementById('news-form');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('news-email').value.trim();
+        var msg = document.getElementById('news-msg');
+        var btn = form.querySelector('button');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          msg.textContent = 'Please enter a valid email address.';
+          msg.style.color = '#ffb4a8';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        fetch('/api/discount', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        }).then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (o.ok) {
+              try { localStorage.setItem('tas_coupon', o.code || 'SAVE5'); } catch (e) {}
+              msg.textContent = '✓ Check your inbox — your 5% code is on its way!';
+              msg.style.color = '#b7e36a';
+              form.reset();
+              btn.textContent = '✓ Sent';
+            } else {
+              msg.textContent = o.error || 'Something went wrong — try again.';
+              msg.style.color = '#ffb4a8';
+              btn.disabled = false;
+              btn.textContent = 'Get 5% Off';
+            }
+          })
+          .catch(function () {
+            msg.textContent = 'Network error — please try again.';
+            msg.style.color = '#ffb4a8';
+            btn.disabled = false;
+            btn.textContent = 'Get 5% Off';
+          });
       });
     })();
   </script>

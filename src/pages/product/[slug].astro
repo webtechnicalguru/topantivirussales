@@ -218,6 +218,12 @@ const jsonLd = {
     </section>
   )}
 
+  <section class="related" id="recent-section" style="display:none">
+    <div class="section-head"><h2>Recently Viewed</h2></div>
+    <div class="prod-grid rel-grid" data-recent-products></div>
+  </section>
+
+  <script is:inline src="/recent-products.js"></script>
   <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -239,6 +245,14 @@ const jsonLd = {
       });
 
       var item = { slug: slug, name: name, price: price, img: img, url: url };
+
+      // Track in "recently viewed" (max 8, deduped, newest first).
+      try {
+        var rec = JSON.parse(localStorage.getItem('tas_recent_v1') || '[]');
+        rec = rec.filter(function (r) { return r.slug !== slug; });
+        rec.unshift(item);
+        localStorage.setItem('tas_recent_v1', JSON.stringify(rec.slice(0, 8)));
+      } catch (e) {}
 
       var addBtn = document.getElementById('add-cart');
       if (addBtn) addBtn.addEventListener('click', function () {
