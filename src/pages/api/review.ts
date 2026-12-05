@@ -17,12 +17,19 @@ export const POST: APIRoute = async ({ request }) => {
     const rating = parseInt(body?.rating, 10);
     if (!rating || rating < 1 || rating > 5) return json({ error: 'Please choose a star rating' }, { status: 400 });
     const orderId = esc(body?.orderID, 64);
+    if (!orderId) return json({ error: 'Missing order reference' }, { status: 400 });
     const author = esc(body?.author, 80).trim();
     const title = esc(body?.title, 120).trim();
     const text = esc(body?.body, 2000).trim();
     if (!author) return json({ error: 'Please enter your name' }, { status: 400 });
     if (text.length < 10) return json({ error: 'Please write a few words about your experience (min 10 characters)' }, { status: 400 });
 
+    // The order ID must match a real captured order — prevents posting
+    // fake reviews with invented order numbers.
+    const found = await sql()`SELECT 1 FROM orders WHERE id = ${orderId} LIMIT 1`.catch(() => []);
+    if (!found || !found.length) {
+      return json({ error: 'Order not found — please contact us if you already paid.' }, { status: 403 });
+    }
     await sql()`CREATE TABLE IF NOT EXISTS reviews (
       id serial PRIMARY KEY,
       order_id text,

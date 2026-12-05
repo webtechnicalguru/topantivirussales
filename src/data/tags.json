@@ -1,602 +1,428 @@
 [
- {
-  "id": 884,
-  "name": "advanced threat protection",
-  "slug": "advanced-threat-protection",
-  "count": 1
- },
- {
-  "id": 855,
-  "name": "AI antivirus",
-  "slug": "ai-antivirus",
-  "count": 4
- },
- {
-  "id": 907,
-  "name": "AI antivirus software",
-  "slug": "ai-antivirus-software",
-  "count": 1
- },
- {
-  "id": 844,
-  "name": "AI-powered security",
-  "slug": "ai-powered-security",
-  "count": 1
- },
- {
-  "id": 911,
-  "name": "all-in-one antivirus",
-  "slug": "all-in-one-antivirus",
-  "count": 2
- },
- {
-  "id": 395,
-  "name": "all-in-one security",
-  "slug": "all-in-one-security",
-  "count": 1
- },
- {
-  "id": 746,
-  "name": "Android security",
-  "slug": "android-security",
-  "count": 2
- },
- {
-  "id": 96,
-  "name": "Anti-Malware",
-  "slug": "anti-malware",
-  "count": 3
- },
- {
-  "id": 882,
-  "name": "anti-malware protection",
-  "slug": "anti-malware-protection",
-  "count": 1
- },
- {
-  "id": 537,
-  "name": "anti-malware software",
-  "slug": "anti-malware-software",
-  "count": 3
- },
- {
-  "id": 946,
-  "name": "anti-tracking tool",
-  "slug": "anti-tracking-tool",
-  "count": 1
- },
- {
-  "id": 87,
-  "name": "Anti-virus",
-  "slug": "anti-virus",
-  "count": 6
- },
- {
-  "id": 538,
-  "name": "antispyware",
-  "slug": "antispyware",
-  "count": 1
- },
- {
-  "id": 114,
-  "name": "AntiTrack Premium",
-  "slug": "antitrack-premium",
-  "count": 1
- },
- {
-  "id": 837,
-  "name": "antivirus for families",
-  "slug": "antivirus-for-families",
-  "count": 1
- },
- {
-  "id": 683,
-  "name": "antivirus for Mac 2025",
-  "slug": "antivirus-for-mac-2025",
-  "count": 1
- },
- {
-  "id": 531,
-  "name": "antivirus for PC",
-  "slug": "antivirus-for-pc",
-  "count": 3
- },
- {
-  "id": 719,
-  "name": "antivirus for Windows",
-  "slug": "antivirus-for-windows",
-  "count": 3
- },
- {
-  "id": 910,
-  "name": "antivirus optimization",
-  "slug": "antivirus-optimization",
-  "count": 2
- },
- {
-  "id": 899,
-  "name": "antivirus protection",
-  "slug": "antivirus-protection",
-  "count": 1
- },
- {
-  "id": 675,
-  "name": "antivirus software",
-  "slug": "antivirus-software",
-  "count": 3
- },
- {
-  "id": 978,
-  "name": "Antivirus Software 2026",
-  "slug": "antivirus-software-2026",
-  "count": 2
- },
- {
-  "id": 688,
-  "name": "antivirus USA/Canada",
-  "slug": "antivirus-usa-canada",
-  "count": 1
- },
- {
-  "id": 1004,
-  "name": "Antivirus with Cleanup Tools",
-  "slug": "antivirus-with-cleanup-tools",
-  "count": 1
- },
- {
-  "id": 1013,
-  "name": "Apple Mac Protection",
-  "slug": "apple-mac-protection",
-  "count": 1
- },
- {
-  "id": 106,
-  "name": "Avast",
-  "slug": "avast",
-  "count": 2
- },
- {
-  "id": 355,
-  "name": "Avast 3 PC antivirus",
-  "slug": "avast-3-pc-antivirus",
-  "count": 1
- },
- {
-  "id": 361,
-  "name": "Avast 5 PC license",
-  "slug": "avast-5-pc-license",
-  "count": 1
- },
- {
-  "id": 394,
-  "name": "Avast AntiTrack",
-  "slug": "avast-antitrack",
-  "count": 3
- },
- {
-  "id": 113,
-  "name": "Avast AntiTrack Premium",
-  "slug": "avast-antitrack-premium",
-  "count": 3
- },
- {
-  "id": 112,
-  "name": "Avast AntiTrack Premium 1-Year / 1-PC",
-  "slug": "avast-antitrack-premium-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 115,
-  "name": "Avast AntiTrack Premium 1-Year / 3-PC",
-  "slug": "avast-antitrack-premium-1-year-3-pc",
-  "count": 1
- },
- {
-  "id": 116,
-  "name": "Avast AntiTrack Premium 2-Year / 1-PC",
-  "slug": "avast-antitrack-premium-2-year-1-pc",
-  "count": 1
- },
- {
-  "id": 352,
-  "name": "Avast antivirus",
-  "slug": "avast-antivirus",
-  "count": 5
- },
- {
-  "id": 406,
-  "name": "Avast antivirus 2025",
-  "slug": "avast-antivirus-2025",
-  "count": 1
- },
- {
-  "id": 362,
-  "name": "Avast antivirus software",
-  "slug": "avast-antivirus-software",
-  "count": 1
- },
- {
-  "id": 118,
-  "name": "Avast BreachGuard",
-  "slug": "avast-breachguard",
-  "count": 2
- },
- {
-  "id": 117,
-  "name": "Avast BreachGuard 1-Year / 1-PC",
-  "slug": "avast-breachguard-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 119,
-  "name": "Avast BreachGuard 1-Year / 3-PC",
-  "slug": "avast-breachguard-1-year-3-pc",
-  "count": 1
- },
- {
-  "id": 385,
-  "name": "Avast Cleanup",
-  "slug": "avast-cleanup",
-  "count": 1
- },
- {
-  "id": 121,
-  "name": "Avast Cleanup Premium",
-  "slug": "avast-cleanup-premium",
-  "count": 5
- },
- {
-  "id": 120,
-  "name": "Avast Cleanup Premium &#8211; 1-Year / 1-PC",
-  "slug": "avast-cleanup-premium-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 122,
-  "name": "Avast Cleanup Premium &#8211; 1-Year / 10-Devices",
-  "slug": "avast-cleanup-premium-1-year-10-devices",
-  "count": 1
- },
- {
-  "id": 124,
-  "name": "Avast Driver Updater",
-  "slug": "avast-driver-updater",
-  "count": 2
- },
- {
-  "id": 123,
-  "name": "Avast Driver Updater 1-Year / 1-PC",
-  "slug": "avast-driver-updater-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 125,
-  "name": "Avast Driver Updater 1-Year / 3-PC",
-  "slug": "avast-driver-updater-1-year-3-pc",
-  "count": 1
- },
- {
-  "id": 350,
-  "name": "Avast Internet Security",
-  "slug": "avast-internet-security",
-  "count": 2
- },
- {
-  "id": 351,
-  "name": "Avast Internet Security 2 Years 3 PC",
-  "slug": "avast-internet-security-2-years-3-pc",
-  "count": 1
- },
- {
-  "id": 360,
-  "name": "Avast Internet Security 2 Years 5 PC",
-  "slug": "avast-internet-security-2-years-5-pc",
-  "count": 1
- },
- {
-  "id": 354,
-  "name": "Avast Internet Security license",
-  "slug": "avast-internet-security-license",
-  "count": 2
- },
- {
-  "id": 403,
-  "name": "Avast Mac antivirus",
-  "slug": "avast-mac-antivirus",
-  "count": 1
- },
- {
-  "id": 409,
-  "name": "Avast Mac protection",
-  "slug": "avast-mac-protection",
-  "count": 1
- },
- {
-  "id": 404,
-  "name": "Avast Mac security",
-  "slug": "avast-mac-security",
-  "count": 1
- },
- {
-  "id": 414,
-  "name": "Avast online privacy",
-  "slug": "avast-online-privacy",
-  "count": 1
- },
- {
-  "id": 386,
-  "name": "Avast optimization tool",
-  "slug": "avast-optimization-tool",
-  "count": 1
- },
- {
-  "id": 387,
-  "name": "Avast PC cleaner",
-  "slug": "avast-pc-cleaner",
-  "count": 1
- },
- {
-  "id": 100,
-  "name": "Avast Premium Security",
-  "slug": "avast-premium-security",
-  "count": 5
- },
- {
-  "id": 99,
-  "name": "Avast Premium Security 1-Year / 1-PC",
-  "slug": "avast-premium-security-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 101,
-  "name": "Avast Premium Security 1-Year / 3-Devices",
-  "slug": "avast-premium-security-1-year-3-devices",
-  "count": 1
- },
- {
-  "id": 102,
-  "name": "Avast Premium Security 1-Year / 5-Devices",
-  "slug": "avast-premium-security-1-year-5-devices",
-  "count": 1
- },
- {
-  "id": 109,
-  "name": "Avast Premium Security for Mac",
-  "slug": "avast-premium-security-for-mac",
-  "count": 2
- },
- {
-  "id": 108,
-  "name": "Avast Premium Security for Mac &#8211; 1-Year / 1-Mac",
-  "slug": "avast-premium-security-for-mac-1-year-1-mac",
-  "count": 1
- },
- {
-  "id": 111,
-  "name": "Avast Premium Security for Mac &#8211; 1-Year / 3-Mac",
-  "slug": "avast-premium-security-for-mac-1-year-3-mac",
-  "count": 1
- },
- {
-  "id": 407,
-  "name": "Avast Premium Security license",
-  "slug": "avast-premium-security-license",
-  "count": 1
- },
- {
-  "id": 393,
-  "name": "Avast Premium Suite",
-  "slug": "avast-premium-suite",
-  "count": 1
- },
- {
-  "id": 353,
-  "name": "Avast protection",
-  "slug": "avast-protection",
-  "count": 2
- },
- {
-  "id": 364,
-  "name": "Avast SecureLine VPN",
-  "slug": "avast-secureline-vpn",
-  "count": 4
- },
- {
-  "id": 411,
-  "name": "Avast SecureLine VPN – 2 Years 10 Devices",
-  "slug": "avast-secureline-vpn-2-years-10-devices",
-  "count": 1
- },
- {
-  "id": 366,
-  "name": "Avast SecureLine VPN 1 Year 10 Device",
-  "slug": "avast-secureline-vpn-1-year-10-device",
-  "count": 1
- },
- {
-  "id": 356,
-  "name": "Avast subscription",
-  "slug": "avast-subscription",
-  "count": 1
- },
- {
-  "id": 104,
-  "name": "Avast Ultimate",
-  "slug": "avast-ultimate",
-  "count": 5
- },
- {
-  "id": 103,
-  "name": "Avast Ultimate &#8211; 1-Year / 1-PC",
-  "slug": "avast-ultimate-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 105,
-  "name": "Avast Ultimate &#8211; 1-Year / 3-Device",
-  "slug": "avast-ultimate-1-year-3-device",
-  "count": 1
- },
- {
-  "id": 107,
-  "name": "Avast Ultimate &#8211; 1-Year / 5-Device",
-  "slug": "avast-ultimate-1-year-5-device",
-  "count": 1
- },
- {
-  "id": 398,
-  "name": "Avast Ultimate – 2-Year / 1-PC",
-  "slug": "avast-ultimate-2-year-1-pc",
-  "count": 1
- },
- {
-  "id": 399,
-  "name": "Avast Ultimate 2 Year License",
-  "slug": "avast-ultimate-2-year-license",
-  "count": 1
- },
- {
-  "id": 402,
-  "name": "Avast Ultimate 3 Year license",
-  "slug": "avast-ultimate-3-year-license",
-  "count": 1
- },
- {
-  "id": 401,
-  "name": "Avast Ultimate 3-Year 1-PC",
-  "slug": "avast-ultimate-3-year-1-pc",
-  "count": 1
- },
- {
-  "id": 365,
-  "name": "Avast VPN",
-  "slug": "avast-vpn",
-  "count": 3
- },
- {
-  "id": 412,
-  "name": "Avast VPN 2 Years",
-  "slug": "avast-vpn-2-years",
-  "count": 1
- },
- {
-  "id": 368,
-  "name": "Avast VPN download",
-  "slug": "avast-vpn-download",
-  "count": 2
- },
- {
-  "id": 372,
-  "name": "Avast VPN license",
-  "slug": "avast-vpn-license",
-  "count": 2
- },
- {
-  "id": 367,
-  "name": "Avast VPN subscription",
-  "slug": "avast-vpn-subscription",
-  "count": 1
- },
- {
-  "id": 954,
-  "name": "AVG AI antivirus",
-  "slug": "avg-ai-antivirus",
-  "count": 1
- },
- {
-  "id": 142,
-  "name": "AVG AntiTrack",
-  "slug": "avg-antitrack",
-  "count": 1
- },
- {
-  "id": 143,
-  "name": "AVG AntiTrack &#8211; 1-Year / 1-PC",
-  "slug": "avg-antitrack-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 896,
-  "name": "AVG antivirus",
-  "slug": "avg-antivirus",
-  "count": 3
- },
- {
-  "id": 905,
-  "name": "AVG antivirus 2025",
-  "slug": "avg-antivirus-2025",
-  "count": 2
- },
- {
-  "id": 923,
-  "name": "AVG cleanup tool",
-  "slug": "avg-cleanup-tool",
-  "count": 2
- },
- {
-  "id": 140,
-  "name": "AVG Driver Updater",
-  "slug": "avg-driver-updater",
-  "count": 2
- },
- {
-  "id": 139,
-  "name": "AVG Driver Updater 1-Year / 1-PC",
-  "slug": "avg-driver-updater-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 141,
-  "name": "AVG Driver Updater 1-Year / 3-PC",
-  "slug": "avg-driver-updater-1-year-3-pc",
-  "count": 1
- },
- {
-  "id": 952,
-  "name": "AVG family security",
-  "slug": "avg-family-security",
-  "count": 1
- },
- {
-  "id": 909,
-  "name": "AVG for families",
-  "slug": "avg-for-families",
-  "count": 1
- },
- {
-  "id": 128,
-  "name": "AVG Internet Security",
-  "slug": "avg-internet-security",
-  "count": 9
- },
- {
-  "id": 127,
-  "name": "AVG Internet Security &#8211; 1-Year / 1-PC",
-  "slug": "avg-internet-security-1-year-1-pc",
-  "count": 1
- },
- {
-  "id": 129,
-  "name": "AVG Internet Security &#8211; 1-Year / 5-Devices",
-  "slug": "avg-internet-security-1-year-5-devices",
-  "count": 1
- },
- {
-  "id": 902,
-  "name": "AVG Internet Security 1-Year / 10-Devices",
-  "slug": "avg-internet-security-1-year-10-devices",
-  "count": 1
- },
- {
-  "id": 953,
-  "name": "AVG Internet Security 2-Year / 1-PC",
-  "slug": "avg-internet-security-2-year-1-pc",
-  "count": 1
- },
- {
-  "id": 950,
-  "name": "AVG Internet Security 3-Year / 3-Devices",
-  "slug": "avg-internet-security-3-year-3-devices",
-  "count": 1
- }
+  {
+    "id": 884,
+    "name": "advanced threat protection",
+    "slug": "advanced-threat-protection",
+    "count": 1
+  },
+  {
+    "id": 855,
+    "name": "AI antivirus",
+    "slug": "ai-antivirus",
+    "count": 4
+  },
+  {
+    "id": 907,
+    "name": "AI antivirus software",
+    "slug": "ai-antivirus-software",
+    "count": 1
+  },
+  {
+    "id": 844,
+    "name": "AI-powered security",
+    "slug": "ai-powered-security",
+    "count": 1
+  },
+  {
+    "id": 911,
+    "name": "all-in-one antivirus",
+    "slug": "all-in-one-antivirus",
+    "count": 2
+  },
+  {
+    "id": 395,
+    "name": "all-in-one security",
+    "slug": "all-in-one-security",
+    "count": 1
+  },
+  {
+    "id": 746,
+    "name": "Android security",
+    "slug": "android-security",
+    "count": 2
+  },
+  {
+    "id": 96,
+    "name": "Anti-Malware",
+    "slug": "anti-malware",
+    "count": 3
+  },
+  {
+    "id": 882,
+    "name": "anti-malware protection",
+    "slug": "anti-malware-protection",
+    "count": 1
+  },
+  {
+    "id": 537,
+    "name": "anti-malware software",
+    "slug": "anti-malware-software",
+    "count": 3
+  },
+  {
+    "id": 946,
+    "name": "anti-tracking tool",
+    "slug": "anti-tracking-tool",
+    "count": 1
+  },
+  {
+    "id": 87,
+    "name": "Anti-virus",
+    "slug": "anti-virus",
+    "count": 6
+  },
+  {
+    "id": 538,
+    "name": "antispyware",
+    "slug": "antispyware",
+    "count": 1
+  },
+  {
+    "id": 114,
+    "name": "AntiTrack Premium",
+    "slug": "antitrack-premium",
+    "count": 1
+  },
+  {
+    "id": 837,
+    "name": "antivirus for families",
+    "slug": "antivirus-for-families",
+    "count": 1
+  },
+  {
+    "id": 683,
+    "name": "antivirus for Mac 2025",
+    "slug": "antivirus-for-mac-2025",
+    "count": 1
+  },
+  {
+    "id": 531,
+    "name": "antivirus for PC",
+    "slug": "antivirus-for-pc",
+    "count": 3
+  },
+  {
+    "id": 719,
+    "name": "antivirus for Windows",
+    "slug": "antivirus-for-windows",
+    "count": 3
+  },
+  {
+    "id": 910,
+    "name": "antivirus optimization",
+    "slug": "antivirus-optimization",
+    "count": 2
+  },
+  {
+    "id": 899,
+    "name": "antivirus protection",
+    "slug": "antivirus-protection",
+    "count": 1
+  },
+  {
+    "id": 675,
+    "name": "antivirus software",
+    "slug": "antivirus-software",
+    "count": 3
+  },
+  {
+    "id": 978,
+    "name": "Antivirus Software 2026",
+    "slug": "antivirus-software-2026",
+    "count": 2
+  },
+  {
+    "id": 688,
+    "name": "antivirus USA/Canada",
+    "slug": "antivirus-usa-canada",
+    "count": 1
+  },
+  {
+    "id": 1004,
+    "name": "Antivirus with Cleanup Tools",
+    "slug": "antivirus-with-cleanup-tools",
+    "count": 1
+  },
+  {
+    "id": 1013,
+    "name": "Apple Mac Protection",
+    "slug": "apple-mac-protection",
+    "count": 1
+  },
+  {
+    "id": 106,
+    "name": "Avast",
+    "slug": "avast",
+    "count": 2
+  },
+  {
+    "id": 355,
+    "name": "Avast 3 PC antivirus",
+    "slug": "avast-3-pc-antivirus",
+    "count": 1
+  },
+  {
+    "id": 361,
+    "name": "Avast 5 PC license",
+    "slug": "avast-5-pc-license",
+    "count": 1
+  },
+  {
+    "id": 394,
+    "name": "Avast AntiTrack",
+    "slug": "avast-antitrack",
+    "count": 3
+  },
+  {
+    "id": 113,
+    "name": "Avast AntiTrack Premium",
+    "slug": "avast-antitrack-premium",
+    "count": 3
+  },
+  {
+    "id": 352,
+    "name": "Avast antivirus",
+    "slug": "avast-antivirus",
+    "count": 5
+  },
+  {
+    "id": 406,
+    "name": "Avast antivirus 2025",
+    "slug": "avast-antivirus-2025",
+    "count": 1
+  },
+  {
+    "id": 362,
+    "name": "Avast antivirus software",
+    "slug": "avast-antivirus-software",
+    "count": 1
+  },
+  {
+    "id": 118,
+    "name": "Avast BreachGuard",
+    "slug": "avast-breachguard",
+    "count": 2
+  },
+  {
+    "id": 385,
+    "name": "Avast Cleanup",
+    "slug": "avast-cleanup",
+    "count": 1
+  },
+  {
+    "id": 121,
+    "name": "Avast Cleanup Premium",
+    "slug": "avast-cleanup-premium",
+    "count": 5
+  },
+  {
+    "id": 124,
+    "name": "Avast Driver Updater",
+    "slug": "avast-driver-updater",
+    "count": 2
+  },
+  {
+    "id": 350,
+    "name": "Avast Internet Security",
+    "slug": "avast-internet-security",
+    "count": 2
+  },
+  {
+    "id": 354,
+    "name": "Avast Internet Security license",
+    "slug": "avast-internet-security-license",
+    "count": 2
+  },
+  {
+    "id": 403,
+    "name": "Avast Mac antivirus",
+    "slug": "avast-mac-antivirus",
+    "count": 1
+  },
+  {
+    "id": 409,
+    "name": "Avast Mac protection",
+    "slug": "avast-mac-protection",
+    "count": 1
+  },
+  {
+    "id": 404,
+    "name": "Avast Mac security",
+    "slug": "avast-mac-security",
+    "count": 1
+  },
+  {
+    "id": 414,
+    "name": "Avast online privacy",
+    "slug": "avast-online-privacy",
+    "count": 1
+  },
+  {
+    "id": 386,
+    "name": "Avast optimization tool",
+    "slug": "avast-optimization-tool",
+    "count": 1
+  },
+  {
+    "id": 387,
+    "name": "Avast PC cleaner",
+    "slug": "avast-pc-cleaner",
+    "count": 1
+  },
+  {
+    "id": 100,
+    "name": "Avast Premium Security",
+    "slug": "avast-premium-security",
+    "count": 5
+  },
+  {
+    "id": 109,
+    "name": "Avast Premium Security for Mac",
+    "slug": "avast-premium-security-for-mac",
+    "count": 2
+  },
+  {
+    "id": 407,
+    "name": "Avast Premium Security license",
+    "slug": "avast-premium-security-license",
+    "count": 1
+  },
+  {
+    "id": 393,
+    "name": "Avast Premium Suite",
+    "slug": "avast-premium-suite",
+    "count": 1
+  },
+  {
+    "id": 353,
+    "name": "Avast protection",
+    "slug": "avast-protection",
+    "count": 2
+  },
+  {
+    "id": 364,
+    "name": "Avast SecureLine VPN",
+    "slug": "avast-secureline-vpn",
+    "count": 4
+  },
+  {
+    "id": 356,
+    "name": "Avast subscription",
+    "slug": "avast-subscription",
+    "count": 1
+  },
+  {
+    "id": 104,
+    "name": "Avast Ultimate",
+    "slug": "avast-ultimate",
+    "count": 5
+  },
+  {
+    "id": 399,
+    "name": "Avast Ultimate 2 Year License",
+    "slug": "avast-ultimate-2-year-license",
+    "count": 1
+  },
+  {
+    "id": 402,
+    "name": "Avast Ultimate 3 Year license",
+    "slug": "avast-ultimate-3-year-license",
+    "count": 1
+  },
+  {
+    "id": 365,
+    "name": "Avast VPN",
+    "slug": "avast-vpn",
+    "count": 3
+  },
+  {
+    "id": 412,
+    "name": "Avast VPN 2 Years",
+    "slug": "avast-vpn-2-years",
+    "count": 1
+  },
+  {
+    "id": 368,
+    "name": "Avast VPN download",
+    "slug": "avast-vpn-download",
+    "count": 2
+  },
+  {
+    "id": 372,
+    "name": "Avast VPN license",
+    "slug": "avast-vpn-license",
+    "count": 2
+  },
+  {
+    "id": 367,
+    "name": "Avast VPN subscription",
+    "slug": "avast-vpn-subscription",
+    "count": 1
+  },
+  {
+    "id": 954,
+    "name": "AVG AI antivirus",
+    "slug": "avg-ai-antivirus",
+    "count": 1
+  },
+  {
+    "id": 142,
+    "name": "AVG AntiTrack",
+    "slug": "avg-antitrack",
+    "count": 1
+  },
+  {
+    "id": 896,
+    "name": "AVG antivirus",
+    "slug": "avg-antivirus",
+    "count": 3
+  },
+  {
+    "id": 905,
+    "name": "AVG antivirus 2025",
+    "slug": "avg-antivirus-2025",
+    "count": 2
+  },
+  {
+    "id": 923,
+    "name": "AVG cleanup tool",
+    "slug": "avg-cleanup-tool",
+    "count": 2
+  },
+  {
+    "id": 140,
+    "name": "AVG Driver Updater",
+    "slug": "avg-driver-updater",
+    "count": 2
+  },
+  {
+    "id": 141,
+    "name": "AVG Driver Updater 1-Year / 3-PC",
+    "slug": "avg-driver-updater-1-year-3-pc",
+    "count": 1
+  },
+  {
+    "id": 952,
+    "name": "AVG family security",
+    "slug": "avg-family-security",
+    "count": 1
+  },
+  {
+    "id": 909,
+    "name": "AVG for families",
+    "slug": "avg-for-families",
+    "count": 1
+  },
+  {
+    "id": 128,
+    "name": "AVG Internet Security",
+    "slug": "avg-internet-security",
+    "count": 9
+  },
+  {
+    "id": 129,
+    "name": "AVG Internet Security &#8211; 1-Year / 5-Devices",
+    "slug": "avg-internet-security-1-year-5-devices",
+    "count": 1
+  }
 ]
