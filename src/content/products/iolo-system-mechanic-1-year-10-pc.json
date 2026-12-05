@@ -1,41 +1,41 @@
 {
- "id": 16913,
- "name": "iolo System Mechanic – 1-Year / 10-PC (Digital License)",
- "sku": "16913",
- "type": "simple",
- "description": "<h2>iolo System Mechanic – 1-Year / 10-PC | Optimize, Clean &amp; Accelerate</h2>\n<p><strong>iolo System Mechanic – 1-Year / 10-PC</strong> is the ultimate PC performance solution that automatically repairs errors, removes bloatware, and boosts speed. Ideal for families or small offices, this license covers up to 10 PCs for one year of powerful optimization.</p>\n<h3>Key Features of iolo System Mechanic 1-Year / 10-PC:</h3>\n<ul>\n<li> Boost startup and application speed instantly</li>\n<li> Deep clean junk files and unnecessary background processes</li>\n<li> Fix registry issues and improve system stability</li>\n<li> Optimize internet speed and overall PC performance</li>\n<li> Covers up to 10 PCs with one easy-to-manage license</li>\n</ul>\n<h3>Why Choose iolo System Mechanic 1-Year / 10-PC?</h3>\n<p><strong>iolo System Mechanic – 1-Year / 10-PC</strong> is widely used for improving speed and longevity of computers. It’s your all-in-one PC maintenance and performance solution.</p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 11, 10, 8, or 7</li>\n<li><strong>RAM:</strong> 2 GB or higher</li>\n<li><strong>Storage:</strong> 100 MB free space</li>\n<li><strong>Internet:</strong> Required for activation and updates</li>\n</ul>",
- "shortDescription": "<p><strong>iolo System Mechanic – 1-Year / 10-PC</strong> — Iolo digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Boost your PC’s performance with <strong>iolo System Mechanic – 1-Year / 10-PC</strong>. Optimize, clean, and speed up up to 10 devices for one full year.</p>",
- "price": "59.99",
- "regularPrice": "99.95",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "18 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2025/10/IOLO-System-Mechanic-e1761690719785.png",
-   "alt": "iolo System Mechanic – 1-Year / 10-PC | Boost PC Speed",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "iolo"
- ],
- "tags": [
-  "iolo-1-year-license",
-  "iolo-system-mechanic",
-  "iolo-system-mechanic-1-year-10-pc",
-  "pc-cleaner",
-  "pc-optimization-software",
-  "registry-cleaner",
-  "speed-up-pc",
-  "system-booster",
-  "system-mechanic-10-pc"
- ],
- "brands": [
-  "iolo"
- ],
- "variants": []
+  "id": 16913,
+  "name": "iolo System Mechanic – 1-Year / 10-PC (Digital License)",
+  "sku": "16913",
+  "type": "simple",
+  "description": "<h2>iolo System Mechanic – 1-Year / 10-PC</h2>\n<p>iolo System Mechanic finds and fixes the issues slowing down your PC — junk files, registry errors, and bloatware.</p>\n<h3>Key features</h3>\n<ul>\n  <li>One-click PC optimization and cleanup</li>\n  <li>Registry repair and maintenance</li>\n  <li>Bloatware and startup program removal</li>\n  <li>Privacy and security scanning tools</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>iolo System Mechanic – 1-Year / 10-PC</strong> — iolo System Mechanic finds and fixes the issues slowing down your PC — junk files, registry errors, and bloatware.</p>\n<p>Digital license for 1 Year covering 10-PCs. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "59.99",
+  "regularPrice": "99.95",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "18 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2025/10/IOLO-System-Mechanic-e1761690719785.png",
+      "alt": "iolo System Mechanic – 1-Year / 10-PC | Boost PC Speed",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "iolo"
+  ],
+  "tags": [
+    "iolo-1-year-license",
+    "iolo-system-mechanic",
+    "iolo-system-mechanic-1-year-10-pc",
+    "pc-cleaner",
+    "pc-optimization-software",
+    "registry-cleaner",
+    "speed-up-pc",
+    "system-booster",
+    "system-mechanic-10-pc"
+  ],
+  "brands": [
+    "iolo"
+  ],
+  "variants": []
 }

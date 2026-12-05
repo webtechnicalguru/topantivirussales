@@ -1,42 +1,42 @@
 {
- "id": 15772,
- "name": "AVG Secure VPN 1-Year / 10-Devices (Digital License)",
- "sku": "15772",
- "type": "simple",
- "description": "<h2>avg secure vpn 1-year / 10-devices | private, secure &amp; unlimited online freedom</h2>\n<p><strong>avg secure vpn 1-year / 10-devices</strong> gives you complete online privacy and freedom across all your devices — including windows, mac, android, and ios. with advanced encryption and global server coverage, it keeps your browsing, streaming, and personal data completely private from hackers, isps, and advertisers for an entire year.</p>\n<p>with <strong>avg secure vpn 1-year / 10-devices</strong>, you can connect safely to any wi-fi network, access geo-restricted content, and browse anonymously without sacrificing speed. backed by avg’s reliable cybersecurity expertise, it ensures your digital life stays secure across up to 10 devices — all under one powerful subscription.</p>\n<h3> key features of avg secure vpn 1-year / 10-devices</h3>\n<ul>\n<li> <strong>military-grade encryption:</strong> uses aes-256 bit encryption to secure your online activities against hackers and snoops.</li>\n<li> <strong>global server network:</strong> connect to 50+ server locations worldwide for fast, reliable, and unrestricted browsing.</li>\n<li> <strong>true online privacy:</strong> hides your ip address and location to keep your identity completely anonymous online.</li>\n<li> <strong>multi-device protection:</strong> protect up to 10 devices — including pcs, macs, android, and ios — with one easy license.</li>\n<li> <strong>fast &amp; stable connection:</strong> enjoy high-speed streaming, browsing, and gaming with minimal lag.</li>\n<li> <strong>public wi-fi protection:</strong> automatically secures your connection when using open or public networks.</li>\n<li> <strong>no-logs policy:</strong> avg does not track or store your browsing history, ensuring true privacy.</li>\n<li> <strong>1-year license:</strong> one subscription gives you complete vpn protection for 12 months on all your devices.</li>\n</ul>\n<h3> why choose avg secure vpn 1-year / 10-devices?</h3>\n<p><strong>avg secure vpn 1-year / 10-devices</strong> is suitable for users who want a fast, secure, and private internet experience across multiple platforms. it’s ideal for streaming, online banking, remote work, and general browsing — providing encrypted connections wherever you go. it allows you to access region-restricted content and keep your data protected on all networks — home, office, or public wi-fi.</p>\n<h3> ideal for:</h3>\n<ul>\n<li>families or professionals using multiple devices</li>\n<li>users who travel frequently and rely on public wi-fi</li>\n<li>streaming enthusiasts who want access to global content</li>\n<li>anyone who values online privacy and data protection</li>\n</ul>\n<h3> system requirements</h3>\n<ul>\n<li><strong>operating systems:</strong> windows 11, 10, 8.1, 8; macos 10.11+; android 6.0+; ios 11.0+</li>\n<li><strong>internet connection:</strong> required for vpn connection and activation</li>\n</ul>\n<p><em>protect your privacy and unlock global access with <strong>avg secure vpn 1-year / 10-devices</strong> — your all-in-one vpn solution for private, secure, and borderless internet freedom.</em></p>",
- "shortDescription": "<p><strong>AVG Secure VPN 1-Year / 10-Devices</strong> — AVG digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>AVG Secure VPN 1-Year / 10-Devices</strong> provides encrypted, anonymous browsing and unlimited access across 10 devices. Stay private, fast, and secure anywhere you go.</p>",
- "price": "35.99",
- "regularPrice": "79.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "20 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2023/05/AVG-Secure-VPN.png",
-   "alt": "AVG Secure VPN 1-Year / 10-Devices",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "avg"
- ],
- "tags": [
-  "avg-secure-vpn",
-  "avg-secure-vpn-1-year-10-devices",
-  "avg-usa-license",
-  "avg-vpn",
-  "avg-vpn-2025",
-  "encrypted-vpn",
-  "multi-device-vpn",
-  "online-privacy-tool",
-  "secure-wi-fi-connection",
-  "vpn-for-streaming"
- ],
- "brands": [
-  "avg"
- ],
- "variants": []
+  "id": 15772,
+  "name": "AVG Secure VPN 1-Year / 10-Devices (Digital License)",
+  "sku": "15772",
+  "type": "simple",
+  "description": "<h2>AVG Secure VPN 1-Year / 10-Devices</h2>\n<p>AVG Secure VPN encrypts your connection to keep your browsing private on any network.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Bank-grade encryption on public and home Wi-Fi</li>\n  <li>Servers in dozens of countries for faster connections</li>\n  <li>No-logs policy for your browsing activity</li>\n  <li>Works on up to the licensed number of devices</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>AVG Secure VPN 1-Year / 10-Devices</strong> — AVG Secure VPN encrypts your connection to keep your browsing private on any network.</p>\n<p>Digital license for 1 Year covering 10-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "35.99",
+  "regularPrice": "79.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "20 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2023/05/AVG-Secure-VPN.png",
+      "alt": "AVG Secure VPN 1-Year / 10-Devices",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "avg"
+  ],
+  "tags": [
+    "avg-secure-vpn",
+    "avg-secure-vpn-1-year-10-devices",
+    "avg-usa-license",
+    "avg-vpn",
+    "avg-vpn-2025",
+    "encrypted-vpn",
+    "multi-device-vpn",
+    "online-privacy-tool",
+    "secure-wi-fi-connection",
+    "vpn-for-streaming"
+  ],
+  "brands": [
+    "avg"
+  ],
+  "variants": []
 }

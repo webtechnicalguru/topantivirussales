@@ -1,47 +1,47 @@
 {
- "id": 15819,
- "name": "Bitdefender Family Pack 2-Year / 15-Devices",
- "sku": "15819",
- "type": "simple",
- "description": "<h2>Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada | Premium Multi-Device Family Security</h2>\n<p><strong>Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada</strong> offers powerful, all-in-one protection for your entire household. Cover up to 15 devices — including Windows PCs, Macs, Android phones, and iOS devices — with a single, easy-to-manage subscription that lasts two full years.<br />\n With <strong>Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada</strong>, you get the advanced <em>Bitdefender Total Security</em> engine that defends against viruses, malware, ransomware, phishing, and online scams while ensuring fast system performance and digital privacy for every family member.</p>\n<h3>Key Features:</h3>\n<ul>\n<li> <strong>Complete Multi-Device Protection:</strong> Safeguard up to 15 devices for 2 years with one subscription.</li>\n<li> <strong>Advanced Threat Defense:</strong> Real-time protection from all modern cyber threats.</li>\n<li> <strong>Parental Control Suite:</strong> Manage screen time, filter websites, and keep kids safe online.</li>\n<li> <strong>Web Protection:</strong> Stops phishing, fraud, and identity theft during browsing and shopping.</li>\n<li> <strong>Cross-Platform Coverage:</strong> Works seamlessly across Windows, macOS, Android, and iOS.</li>\n<li> <strong>Performance Optimizer:</strong> Enhances device speed and cleans junk files automatically.</li>\n<li> <strong>2-Year License:</strong> Long-term protection with regular updates and automatic renewals.</li>\n</ul>\n<h3>Why Choose Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada?</h3>\n<p>This package provides exceptional value and strong convenience for modern families. With its privacy tools, VPN, anti-tracking, and parental control features, <strong>Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada</strong> ensures your entire home network stays safe 24/7.</p>\n<h3>What’s Included:</h3>\n<ul>\n<li>2-year license for up to 15 devices</li>\n<li>Premium antivirus and anti-malware protection</li>\n<li>Advanced parental control and privacy shield</li>\n<li>Multi-layer ransomware defense and VPN access</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating Systems:</strong> Windows 11, 10, 8.1; macOS 10.10+; Android 5.0+; iOS 12+</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 2.5 GB free space</li>\n<li><strong>Internet:</strong> Required for updates and activation</li>\n<li><strong>Region:</strong> USA/Canada</li>\n</ul>\n<p><em>Protect what matters most with <strong>Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada</strong>, your complete digital security for every family member.</em></p>",
- "shortDescription": "<p><strong>Bitdefender Family Pack 2-Year / 15-Devices</strong> — Bitdefender digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada</strong> gives your entire family complete online protection for 24 months. Safeguard up to 15 devices with one reliable security suite.</p>",
- "price": "149.99",
- "regularPrice": "249.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "19 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2023/05/Bitdefender-Family-Pack0.webp",
-   "alt": "Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "bitdefender"
- ],
- "tags": [
-  "bitdefender-2-year-license",
-  "bitdefender-2025",
-  "bitdefender-family-pack",
-  "bitdefender-family-pack-2-years-15-devices-global",
-  "bitdefender-family-pack-2-years-15-devices-usa-canada",
-  "bitdefender-multi-device",
-  "bitdefender-total-security",
-  "bitdefender-usa",
-  "family-antivirus"
- ],
- "brands": [
-  "bitdefender"
- ],
- "variants": [
-  {
-   "label": "1 Year 15 Devices",
-   "url": "/product/bitdefender-family-pack-1-year-15-devices-usa-canada/",
-   "price": "119.99"
-  }
- ]
+  "id": 15819,
+  "name": "Bitdefender Family Pack 2-Year / 15-Devices",
+  "sku": "15819",
+  "type": "simple",
+  "description": "<h2>Bitdefender Family Pack 2-Year / 15-Devices</h2>\n<p>Bitdefender Family Pack protects every device in the household — Windows, Mac, Android, and iOS — with premium security features.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Cross-platform protection for Windows, Mac, Android, iOS</li>\n  <li>Parental controls and screen time management</li>\n  <li>VPN included for private browsing</li>\n  <li>Password Manager and Safepay fraud protection</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 15-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>Bitdefender Family Pack 2-Year / 15-Devices</strong> — Bitdefender Family Pack protects every device in the household — Windows, Mac, Android, and iOS — with premium security features.</p>\n<p>Digital license for 2 Years covering 15-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "149.99",
+  "regularPrice": "249.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "19 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2023/05/Bitdefender-Family-Pack0.webp",
+      "alt": "Bitdefender Family Pack 2-Years / 15-Devices – USA/Canada",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "bitdefender"
+  ],
+  "tags": [
+    "bitdefender-2-year-license",
+    "bitdefender-2025",
+    "bitdefender-family-pack",
+    "bitdefender-family-pack-2-years-15-devices-global",
+    "bitdefender-family-pack-2-years-15-devices-usa-canada",
+    "bitdefender-multi-device",
+    "bitdefender-total-security",
+    "bitdefender-usa",
+    "family-antivirus"
+  ],
+  "brands": [
+    "bitdefender"
+  ],
+  "variants": [
+    {
+      "label": "1 Year 15 Devices",
+      "url": "/product/bitdefender-family-pack-1-year-15-devices-usa-canada/",
+      "price": "119.99"
+    }
+  ]
 }

@@ -1,40 +1,40 @@
 {
- "id": 16904,
- "name": "Microsoft Windows 11 Professional (Digital License)",
- "sku": "16904",
- "type": "simple",
- "description": "<h2>Microsoft Windows 11 Professional | Advanced Security &amp; Productivity</h2>\n<p><strong>Microsoft Windows 11 Professional</strong> is built for professionals and business users who need advanced security, remote access, and advanced performance. Enjoy all the great features of Windows 11 Home, plus powerful tools designed for productivity and protection.</p>\n<h3>Key Features of Microsoft Windows 11 Professional:</h3>\n<ul>\n<li> Enhanced data protection with BitLocker encryption</li>\n<li> Remote Desktop support for remote access and management</li>\n<li> Advanced security and access control with Windows Information Protection</li>\n<li> Seamless integration with Azure Active Directory and Microsoft 365</li>\n<li> Improved multitasking and performance for business environments</li>\n</ul>\n<h3>Why Choose Microsoft Windows 11 Professional?</h3>\n<p><strong>Microsoft Windows 11 Professional</strong> provides everything business professionals need—speed, reliability, and advanced business features—all in a modern, user-friendly interface.</p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Processor:</strong> 1 GHz or faster with 2+ cores (64-bit)</li>\n<li><strong>RAM:</strong> 4 GB minimum</li>\n<li><strong>Storage:</strong> 64 GB or more</li>\n<li><strong>TPM:</strong> Version 2.0 required</li>\n<li><strong>Internet:</strong> Required for updates and activation</li>\n</ul>",
- "shortDescription": "<p><strong>Microsoft Windows 11 Professional</strong> — Microsoft digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Boost productivity and security with <strong>Microsoft Windows 11 Professional</strong>. suitable for business and advanced users seeking enhanced performance and control.</p>",
- "price": "149.99",
- "regularPrice": "199.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "19 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2025/10/Windows-11-Pro.png",
-   "alt": "Microsoft Windows 11 Professional",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "microsoft"
- ],
- "tags": [
-  "buy-windows-11-professional",
-  "microsoft-windows-11-professional",
-  "microsoft-windows-pro-edition",
-  "windows-11-for-business",
-  "windows-11-pro",
-  "windows-11-pro-license",
-  "windows-11-upgrade",
-  "windows-pro-os"
- ],
- "brands": [
-  "microsoft"
- ],
- "variants": []
+  "id": 16904,
+  "name": "Microsoft Windows 11 Professional (Digital License)",
+  "sku": "16904",
+  "type": "simple",
+  "description": "<h2>Microsoft Windows 11 Professional</h2>\n<p>Microsoft Windows 11 Professional adds business features like BitLocker, Remote Desktop, and domain join on top of Windows 11 Home.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Windows 11 Pro for business and power users</li>\n  <li>BitLocker device encryption</li>\n  <li>Remote Desktop and domain join support</li>\n  <li>Latest Windows security and feature updates</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>Microsoft Windows 11 Professional</strong> — Microsoft Windows 11 Professional adds business features like BitLocker, Remote Desktop, and domain join on top of Windows 11 Home.</p>\n<p>Perpetual license covering 1 Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "149.99",
+  "regularPrice": "199.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "19 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2025/10/Windows-11-Pro.png",
+      "alt": "Microsoft Windows 11 Professional",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "microsoft"
+  ],
+  "tags": [
+    "buy-windows-11-professional",
+    "microsoft-windows-11-professional",
+    "microsoft-windows-pro-edition",
+    "windows-11-for-business",
+    "windows-11-pro",
+    "windows-11-pro-license",
+    "windows-11-upgrade",
+    "windows-pro-os"
+  ],
+  "brands": [
+    "microsoft"
+  ],
+  "variants": []
 }

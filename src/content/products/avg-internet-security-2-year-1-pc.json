@@ -1,58 +1,58 @@
 {
- "id": 15790,
- "name": "AVG Internet Security 2-Year / 1-PC (Digital License)",
- "sku": "15790",
- "type": "simple",
- "description": "<h2>AVG Internet Security 2-Year / 1-PC | Long-Term Protection for Complete Online Safety</h2>\n<p><strong>AVG Internet Security 2-Year / 1-PC</strong> provides advanced, advanced protection for your Windows PC for two full years. With powerful antivirus technology, enhanced ransomware protection, and privacy tools, it keeps your data, identity, and device secure from hackers and malware — 24/7.</p>\n<p>With <strong>AVG Internet Security 2-Year / 1-PC</strong>, you get long-term confidence. Powered by <strong>AI-driven threat detection</strong> and <strong>real-time cloud protection</strong>, AVG automatically blocks viruses, spyware, ransomware, phishing attacks, and fake websites. Designed for both home and professional users, it delivers continuous protection and smooth performance without slowing down your computer.</p>\n<h3> Key Features of AVG Internet Security 2-Year / 1-PC</h3>\n<ul>\n<li> <strong>Long-Term Protection:</strong> 2-year license ensures uninterrupted protection without yearly renewals or interruptions.</li>\n<li> <strong>AI-Based Antivirus:</strong> Detects and removes malware, ransomware, spyware, and phishing threats instantly.</li>\n<li> <strong>Ransomware &amp; Webcam Shield:</strong> Prevents unauthorized access to your files, photos, and webcam for enhanced privacy.</li>\n<li> <strong>Web &amp; Email Protection:</strong> Blocks dangerous websites, malicious downloads, and infected email attachments.</li>\n<li> <strong>Online Payment Protection:</strong> Safeguards your banking, shopping, and online transactions from fraud and theft.</li>\n<li> <strong>Lightweight &amp; Fast:</strong> Designed for smooth, lag-free performance with real-time scanning and background protection.</li>\n<li> <strong>Automatic Updates:</strong> Keeps your antivirus definitions up to date automatically using cloud-powered technology.</li>\n<li> <strong>2-Year License:</strong> Protect one PC for 24 months with continuous, hassle-free security and privacy coverage.</li>\n</ul>\n<h3> Why Choose AVG Internet Security 2-Year / 1-PC?</h3>\n<p><strong>AVG Internet Security 2-Year / 1-PC</strong> offers good value for users who want long-term, reliable protection without yearly renewals. It combines advanced antivirus capabilities with privacy tools and advanced ransomware defense, ensuring that your digital life remains safe and uninterrupted for two full years. widely used, AVG delivers premium protection and confidence at a competitive price.</p>\n<h3> Ideal For:</h3>\n<ul>\n<li>Home users who want 2 years of protection</li>\n<li>Professionals who use online banking, work remotely, or store sensitive data</li>\n<li>Gamers and students who prefer lightweight, high-performance security</li>\n</ul>\n<h3> System Requirements</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 11, 10, 8.1, 8, 7 SP1</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1.5 GB of free disk space</li>\n<li><strong>Internet Connection:</strong> Required for activation and automatic updates</li>\n</ul>\n<p><em>Enjoy two years of protection with <strong>AVG Internet Security 2-Year / 1-PC</strong> — advanced, intelligent, and reliable antivirus for your digital world.</em></p>",
- "shortDescription": "<p><strong>AVG Internet Security 2-Year / 1-PC</strong> — AVG digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>AVG Internet Security 2-Year / 1-PC</strong> offers 2 years of advanced antivirus, ransomware, and privacy protection for your PC — fast, reliable, and worry-free.</p>",
- "price": "79.99",
- "regularPrice": "99.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "20 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2023/05/AVG-Internet-Security-2.webp",
-   "alt": "AVG Internet Security 2-Year / 1-PC",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "avg"
- ],
- "tags": [
-  "avg-ai-antivirus",
-  "avg-antivirus",
-  "avg-internet-security",
-  "avg-internet-security-2-year-1-pc",
-  "avg-pc-protection",
-  "avg-ransomware-protection",
-  "avg-security-suite",
-  "avg-usa-license",
-  "best-antivirus-2025",
-  "long-term-antivirus"
- ],
- "brands": [
-  "avg"
- ],
- "variants": [
-  {
-   "label": "1 Year 1 PC",
-   "url": "/product/avg-internet-security-1-year-1-pc/",
-   "price": "49.99"
-  },
-  {
-   "label": "1 Year 10 Devices",
-   "url": "/product/avg-internet-security-1-year-10-devices/",
-   "price": "79.99"
-  },
-  {
-   "label": "3 Year 3 Devices",
-   "url": "/product/avg-internet-security-3-year-3-devices/",
-   "price": "99.99"
-  }
- ]
+  "id": 15790,
+  "name": "AVG Internet Security 2-Year / 1-PC (Digital License)",
+  "sku": "15790",
+  "type": "simple",
+  "description": "<h2>AVG Internet Security 2-Year / 1-PC</h2>\n<p>AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus and anti-malware protection</li>\n  <li>SafePrice browser extension warns about unsafe shopping sites</li>\n  <li>Webcam Shield blocks unauthorized camera access</li>\n  <li>Enhanced firewall for safer online activity</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>AVG Internet Security 2-Year / 1-PC</strong> — AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<p>Digital license for 2 Years covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "79.99",
+  "regularPrice": "99.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "20 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2023/05/AVG-Internet-Security-2.webp",
+      "alt": "AVG Internet Security 2-Year / 1-PC",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "avg"
+  ],
+  "tags": [
+    "avg-ai-antivirus",
+    "avg-antivirus",
+    "avg-internet-security",
+    "avg-internet-security-2-year-1-pc",
+    "avg-pc-protection",
+    "avg-ransomware-protection",
+    "avg-security-suite",
+    "avg-usa-license",
+    "best-antivirus-2025",
+    "long-term-antivirus"
+  ],
+  "brands": [
+    "avg"
+  ],
+  "variants": [
+    {
+      "label": "1 Year 1 PC",
+      "url": "/product/avg-internet-security-1-year-1-pc/",
+      "price": "49.99"
+    },
+    {
+      "label": "1 Year 10 Devices",
+      "url": "/product/avg-internet-security-1-year-10-devices/",
+      "price": "79.99"
+    },
+    {
+      "label": "3 Year 3 Devices",
+      "url": "/product/avg-internet-security-3-year-3-devices/",
+      "price": "99.99"
+    }
+  ]
 }

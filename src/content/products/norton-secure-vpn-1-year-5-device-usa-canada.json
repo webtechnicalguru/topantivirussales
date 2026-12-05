@@ -1,42 +1,42 @@
 {
- "id": 16962,
- "name": "Norton Secure VPN 1-Year / 5-Device – USA/Canada (Digital License)",
- "sku": "16962",
- "type": "simple",
- "description": "<h2>Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada | Private &amp; Secure Browsing Made Easy</h2>\n<p><strong>Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada</strong> keeps your online activity private, safe, and anonymous. Whether you&#8217;re browsing, banking, or shopping online, Norton Secure VPN encrypts your connection and hides your IP address, protecting you from hackers and data trackers.<br />\n With <strong>Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada</strong>, you can secure up to five devices—including Windows PCs, Macs, smartphones, and tablets—under one subscription. It’s a great solution for individuals or families who want to protect their privacy on all their devices.</p>\n<h3>Key Features of Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada:</h3>\n<ul>\n<li> <strong>Bank-Grade Encryption:</strong> Protects your personal data and financial details with advanced AES-256 encryption.</li>\n<li> <strong>Online Privacy:</strong> Masks your IP address to keep your browsing activity private from ISPs, advertisers, and hackers.</li>\n<li> <strong>No-Log Policy:</strong> Norton does not track or store your online activity, ensuring true anonymity.</li>\n<li> <strong>Multi-Device Protection:</strong> Covers up to 5 devices including PC, Mac, Android, and iOS.</li>\n<li> <strong>Automatic Wi-Fi Security:</strong> Instantly activates when you connect to public or unsecured Wi-Fi networks.</li>\n<li> <strong>Access Region-Restricted Content:</strong> Enjoy secure access to websites and apps from multiple virtual server locations.</li>\n<li> <strong>Easy-to-Use Interface:</strong> One-click connection keeps your VPN experience simple and fast.</li>\n</ul>\n<h3>Why Choose Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada?</h3>\n<p><strong>Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada</strong> offers reliable VPN technology from a global cybersecurity leader. It’s ideal for users who want reliable privacy protection, safe browsing, and unrestricted access to online content—without compromising speed or convenience.</p>\n<h3>Plan Includes:</h3>\n<ul>\n<li>Protection for up to 5 devices</li>\n<li>Secure, encrypted connection</li>\n<li>no-log browsing policy</li>\n<li>Automatic Wi-Fi protection</li>\n<li>Access to virtual server locations</li>\n<li>setup guides and resources</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Region:</strong> USA and Canada</li>\n<li><strong>Devices:</strong> Windows, macOS, Android, and iOS supported</li>\n<li><strong>Internet:</strong> Required for activation and secure connection</li>\n</ul>\n<p><em>Enjoy private, unrestricted, and secure browsing with <strong>Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada</strong> — your reliable online privacy solution.</em></p>",
- "shortDescription": "<p><strong>Norton Secure VPN 1-Year / 5-Device – USA/Canada</strong> — Norton digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Norton Secure VPN 1-Year / 5-Device &#8211; USA/Canada</strong> provides fast, private, and secure internet access on up to 5 devices. Stay anonymous and protect your data anywhere you go.</p>",
- "price": "49.99",
- "regularPrice": "79.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "29 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2025/10/Norton-Secure-VPN-1-yr--e1761774819607.png",
-   "alt": "Norton Secure VPN 1-Year / 5-Device - USA/Canada",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "norton"
- ],
- "tags": [
-  "norton-5-device-vpn",
-  "norton-privacy-protection",
-  "norton-secure-vpn-1-year-5-device-usa-canada",
-  "norton-secure-vpn-usa",
-  "norton-vpn-2025",
-  "norton-vpn-canada",
-  "norton-vpn-for-android",
-  "norton-vpn-for-windows",
-  "norton-vpn-subscription",
-  "secure-vpn-for-business"
- ],
- "brands": [
-  "norton"
- ],
- "variants": []
+  "id": 16962,
+  "name": "Norton Secure VPN 1-Year / 5-Device – USA/Canada (Digital License)",
+  "sku": "16962",
+  "type": "simple",
+  "description": "<h2>Norton Secure VPN 1-Year / 5-Device – USA/Canada</h2>\n<p>Norton Secure VPN encrypts your connection for private browsing on public Wi-Fi and anywhere else.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Bank-grade encryption on any network</li>\n  <li>Global server network for fast speeds</li>\n  <li>No-logs policy protects your privacy</li>\n  <li>Works on all licensed devices simultaneously</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>Norton Secure VPN 1-Year / 5-Device – USA/Canada</strong> — Norton Secure VPN encrypts your connection for private browsing on public Wi-Fi and anywhere else.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "49.99",
+  "regularPrice": "79.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "29 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2025/10/Norton-Secure-VPN-1-yr--e1761774819607.png",
+      "alt": "Norton Secure VPN 1-Year / 5-Device - USA/Canada",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "norton"
+  ],
+  "tags": [
+    "norton-5-device-vpn",
+    "norton-privacy-protection",
+    "norton-secure-vpn-1-year-5-device-usa-canada",
+    "norton-secure-vpn-usa",
+    "norton-vpn-2025",
+    "norton-vpn-canada",
+    "norton-vpn-for-android",
+    "norton-vpn-for-windows",
+    "norton-vpn-subscription",
+    "secure-vpn-for-business"
+  ],
+  "brands": [
+    "norton"
+  ],
+  "variants": []
 }

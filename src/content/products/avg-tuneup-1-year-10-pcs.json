@@ -1,49 +1,49 @@
 {
- "id": 15778,
- "name": "AVG TuneUp 1-Year / 10-PCs (Digital License)",
- "sku": "15778",
- "type": "simple",
- "description": "<h2>AVG TuneUp 1-Year / 10-PCs | Optimize, Clean &amp; Accelerate All Your Devices</h2>\n<p><strong>AVG TuneUp 1-Year / 10-PCs</strong> is the ultimate PC optimization suite designed to clean, repair, and boost performance across up to 10 Windows computers. With automatic maintenance, advanced cleanup tools, and smart performance optimization, it helps you keep every device running faster, longer, and smoother — all year long.</p>\n<p>With <strong>AVG TuneUp 1-Year / 10-PCs</strong>, you can easily maintain a fleet of family or office computers. It removes junk files, repairs registry issues, updates outdated software, and optimizes startup programs to deliver peak performance. Built with <strong>AVG’s advanced optimization engine</strong>, it ensures your PCs stay clean, secure, and lightning fast without manual effort.</p>\n<h3> Key Features of AVG TuneUp 1-Year / 10-PCs</h3>\n<ul>\n<li> <strong>Automatic Maintenance:</strong> Cleans up browser traces, system junk, and registry errors automatically for smoother performance.</li>\n<li> <strong>Deep Clean Technology:</strong> Removes temporary files, duplicates, and leftover data to reclaim valuable storage space on every PC.</li>\n<li> <strong>Startup &amp; Shutdown Optimization:</strong> Boosts boot-up and shutdown times by managing background processes and startup apps.</li>\n<li> <strong>Sleep Mode:</strong> Puts inactive programs to sleep, freeing system resources and extending battery life for laptops.</li>\n<li> <strong>Software Updater:</strong> Detects and installs updates for outdated programs automatically to enhance security and performance.</li>\n<li> <strong>Registry Repair:</strong> Fixes broken or invalid registry entries to reduce system errors and crashes.</li>\n<li> <strong>Safe &amp; Reliable Optimization:</strong> Built with AVG’s reliable technology, ensuring your data and system are kept safe.</li>\n<li> <strong>1-Year / 10-PC License:</strong> One license covers up to ten PCs for a full year — ideal for families or small businesses.</li>\n</ul>\n<h3> Why Choose AVG TuneUp 1-Year / 10-PCs?</h3>\n<p><strong>AVG TuneUp 1-Year / 10-PCs</strong> is suitable for users who want complete performance enhancement across multiple devices. Whether you’re managing home computers or business workstations, TuneUp keeps every PC running efficiently. Its intelligent cleaning system removes gigabytes of unnecessary files while automatic maintenance ensures constant performance improvements. It also improves multitasking speed, reduces lag, and extends hardware longevity. With for 10 PCs, it’s an strong choice for families, professionals, and teams who demand consistent speed and reliability.</p>\n<h3> Ideal For:</h3>\n<ul>\n<li>Families or small businesses with multiple Windows PCs</li>\n<li>Professionals seeking efficient multi-device optimization</li>\n<li>Gamers or power users who need maximum system performance</li>\n</ul>\n<h3> System Requirements</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 11, 10, 8.1, 8, 7 SP1</li>\n<li><strong>RAM:</strong> Minimum 2 GB</li>\n<li><strong>Storage:</strong> 1 GB of free disk space</li>\n<li><strong>Internet Connection:</strong> Required for installation, activation, and automatic updates</li>\n</ul>\n<p><em>Boost performance and extend the life of all your PCs with <strong>AVG TuneUp 1-Year / 10-PCs</strong> — the smart, automatic, and complete optimization suite for homes and offices.</em></p>",
- "shortDescription": "<p><strong>AVG TuneUp 1-Year / 10-PCs</strong> — AVG digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>AVG TuneUp 1-Year / 10-PCs</strong> keeps up to 10 Windows computers running like new. Clean junk, fix errors, and optimize performance automatically for one full year.</p>",
- "price": "39.99",
- "regularPrice": "49.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "20 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2023/05/AVG-TuneUp.webp",
-   "alt": "AVG TuneUp 1-Year / 10-PCs",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "avg"
- ],
- "tags": [
-  "avg-cleanup-tool",
-  "avg-multi-device-optimization",
-  "avg-optimization-software",
-  "avg-performance-booster",
-  "avg-tuneup",
-  "avg-tuneup-1-year-3-pcs",
-  "avg-tuneup-1-year-10-pcs",
-  "avg-usa-license",
-  "multi-pc-optimizer",
-  "pc-cleaner-2025",
-  "system-maintenance-suite"
- ],
- "brands": [
-  "avg"
- ],
- "variants": [
-  {
-   "label": "1 Year 1 PC",
-   "url": "/product/avg-tuneup-1-year-1-pc/",
-   "price": "29.99"
-  }
- ]
+  "id": 15778,
+  "name": "AVG TuneUp 1-Year / 10-PCs (Digital License)",
+  "sku": "15778",
+  "type": "simple",
+  "description": "<h2>AVG TuneUp 1-Year / 10-PCs</h2>\n<p>AVG TuneUp speeds up your PC by removing junk files, fixing registry issues, and disabling resource-hogging startup programs.</p>\n<h3>Key features</h3>\n<ul>\n  <li>One-click PC cleanup of junk and temporary files</li>\n  <li>Automatic software updates to close security gaps</li>\n  <li>Startup manager disables slow background programs</li>\n  <li>Regular maintenance keeps your PC running smoothly</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>AVG TuneUp 1-Year / 10-PCs</strong> — AVG TuneUp speeds up your PC by removing junk files, fixing registry issues, and disabling resource-hogging startup programs.</p>\n<p>Digital license for 1 Year covering 10-PCs. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "39.99",
+  "regularPrice": "49.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "20 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2023/05/AVG-TuneUp.webp",
+      "alt": "AVG TuneUp 1-Year / 10-PCs",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "avg"
+  ],
+  "tags": [
+    "avg-cleanup-tool",
+    "avg-multi-device-optimization",
+    "avg-optimization-software",
+    "avg-performance-booster",
+    "avg-tuneup",
+    "avg-tuneup-1-year-3-pcs",
+    "avg-tuneup-1-year-10-pcs",
+    "avg-usa-license",
+    "multi-pc-optimizer",
+    "pc-cleaner-2025",
+    "system-maintenance-suite"
+  ],
+  "brands": [
+    "avg"
+  ],
+  "variants": [
+    {
+      "label": "1 Year 1 PC",
+      "url": "/product/avg-tuneup-1-year-1-pc/",
+      "price": "29.99"
+    }
+  ]
 }

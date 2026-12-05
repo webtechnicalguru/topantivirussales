@@ -1,40 +1,40 @@
 {
- "id": 16901,
- "name": "Microsoft Windows 11 Home (Digital License)",
- "sku": "16901",
- "type": "simple",
- "description": "<p>&#8216; </p>\n<blockquote>\n<p>Ideal for users upgrading from Windows 10 or installing Windows on a new PC</p>\n</blockquote>\n<h3>Key Features of Microsoft Windows 11 Home:</h3>\n<ul>\n<li> Beautiful, intuitive new interface with centered Start Menu</li>\n<li> Faster startup, optimized multitasking, and enhanced gaming support</li>\n<li> Advanced security features with Windows Hello and device encryption</li>\n<li> Microsoft Edge, Teams, and OneDrive built-in for connectivity and productivity</li>\n<li> Compatible with the latest hardware and software updates</li>\n</ul>\n<h3>Why Choose Microsoft Windows 11 Home ?</h3>\n<p><strong>Microsoft Windows 11 Home</strong> is designed for everyday users who want speed, security, and style. It brings together creativity and productivity in one beautiful, easy-to-use system.</p>\n<h2> Product Details</h2>\n<ul>\n<li>\n<p><strong>License Type:</strong> Digital Key</p>\n</li>\n<li>\n<p><strong>Activation:</strong> One-Time</p>\n</li>\n<li>\n<p><strong>Devices:</strong> 1 PC</p>\n</li>\n<li>\n<p><strong>Delivery:</strong> Email </p>\n</li>\n<li>\n<p><strong>Compatibility:</strong> 64-bit systems</p>\n</li>\n<li>\n<p><strong>Region:</strong> USA &amp; Canada</p>\n</li>\n</ul>\n<p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Processor:</strong> 1 GHz or faster with 2+ cores</li>\n<li><strong>RAM:</strong> 4 GB minimum</li>\n<li><strong>Storage:</strong> 64 GB or larger</li>\n<li><strong>TPM:</strong> reliable Platform Module (TPM) version 2.0</li>\n<li><strong>Internet:</strong> Required for updates and activation</li>\n</ul>",
- "shortDescription": "<p><strong>Microsoft Windows 11 Home</strong> — Microsoft digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Upgrade your PC with <strong>Microsoft Windows 11 Home</strong>, featuring a modern design, faster performance, and enhanced security.</p>\n<blockquote>\n<ul>\n<li>\n<p> <strong>Microsoft License</strong></p>\n</li>\n<li>\n<p> <strong>Email delivery</strong></p>\n</li>\n<li>\n</li>\n<li>\n<p> <strong>One-time activation – No Subscription</strong></p>\n</li>\n</ul>\n</blockquote>",
- "price": "99.99",
- "regularPrice": "139.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "16 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2025/10/Windows-11-Home-e1761689459719.png",
-   "alt": "Microsoft Windows 11 Home",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "microsoft"
- ],
- "tags": [
-  "buy-windows-11-home",
-  "microsoft-windows",
-  "microsoft-windows-11-home",
-  "windows-11",
-  "windows-11-activation",
-  "windows-11-home-download",
-  "windows-11-license",
-  "windows-11-os"
- ],
- "brands": [
-  "microsoft"
- ],
- "variants": []
+  "id": 16901,
+  "name": "Microsoft Windows 11 Home (Digital License)",
+  "sku": "16901",
+  "type": "simple",
+  "description": "<h2>Microsoft Windows 11 Home</h2>\n<p>Microsoft Windows 11 Home is the latest Windows operating system for everyday computing, browsing, and entertainment.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Latest Windows 11 Home operating system</li>\n  <li>Direct download and activation key</li>\n  <li>Designed for home PCs and laptops</li>\n  <li>Regular security updates from Microsoft</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>Microsoft Windows 11 Home</strong> — Microsoft Windows 11 Home is the latest Windows operating system for everyday computing, browsing, and entertainment.</p>\n<p>Perpetual license covering 1 Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "99.99",
+  "regularPrice": "139.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "16 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2025/10/Windows-11-Home-e1761689459719.png",
+      "alt": "Microsoft Windows 11 Home",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "microsoft"
+  ],
+  "tags": [
+    "buy-windows-11-home",
+    "microsoft-windows",
+    "microsoft-windows-11-home",
+    "windows-11",
+    "windows-11-activation",
+    "windows-11-home-download",
+    "windows-11-license",
+    "windows-11-os"
+  ],
+  "brands": [
+    "microsoft"
+  ],
+  "variants": []
 }

@@ -1,40 +1,40 @@
 {
- "id": 16898,
- "name": "Microsoft Office Home & Business 2024 – 1-PC/Mac (Digital License)",
- "sku": "16898",
- "type": "simple",
- "description": "<h2>Microsoft Office Home &amp; Business 2024 – 1-PC/Mac | Complete Productivity Suite</h2>\n<p><strong>Microsoft Office Home &amp; Business 2024 – 1-PC/Mac</strong> offers all the essential Microsoft tools for professionals, students, and small businesses. Get access to premium apps like Word, Excel, PowerPoint, and Outlook—all updated for 2024.</p>\n<h3>Key Features of Microsoft Office Home &amp; Business 2024 1-PC/Mac:</h3>\n<ul>\n<li> <strong>Microsoft Word 2024</strong> – Create polished documents quickly and easily.</li>\n<li> <strong>Microsoft Excel 2024</strong> – Simplify complex data with advanced analysis tools.</li>\n<li> <strong>Microsoft PowerPoint 2024</strong> – Build engaging, modern presentations.</li>\n<li> <strong>Microsoft Outlook 2024</strong> – Manage emails, contacts, and schedules efficiently.</li>\n</ul>\n<h3>Why Choose Microsoft Office Home &amp; Business 2024 1-PC/Mac?</h3>\n<p><strong>Microsoft Office Home &amp; Business 2024 – 1-PC/Mac</strong> is suitable for home and business users who need professional tools without ongoing subscription costs. Stay productive and connected, whether on Windows or macOS.</p>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 10/11 or macOS Monterey and later</li>\n<li><strong>Processor:</strong> 1.6 GHz or faster</li>\n<li><strong>RAM:</strong> 4 GB minimum</li>\n<li><strong>Storage:</strong> 4 GB free space</li>\n<li><strong>Internet:</strong> Required for activation and updates</li>\n</ul>",
- "shortDescription": "<p><strong>Microsoft Office Home &amp; Business 2024 – 1-PC/Mac</strong> — Microsoft digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Work smarter with <strong>Microsoft Office Home &amp; Business 2024 – 1-PC/Mac</strong>. Includes Word, Excel, PowerPoint, Outlook, and more for one Windows or Mac device.</p>",
- "price": "229.99",
- "regularPrice": "249.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "20 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2025/10/Office-2024-Home-Business-e1761689194864.png",
-   "alt": "Microsoft Office Home & Business 2024 – 1-PC/Mac",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "microsoft"
- ],
- "tags": [
-  "microsoft-excel-2024",
-  "microsoft-office-2024",
-  "microsoft-office-home-business-2024-1-pc-mac",
-  "microsoft-outlook-2024",
-  "microsoft-word-2024",
-  "office-2024",
-  "office-2024-for-mac",
-  "office-home-business"
- ],
- "brands": [
-  "microsoft"
- ],
- "variants": []
+  "id": 16898,
+  "name": "Microsoft Office Home & Business 2024 – 1-PC/Mac (Digital License)",
+  "sku": "16898",
+  "type": "simple",
+  "description": "<h2>Microsoft Office Home & Business 2024 – 1-PC/Mac</h2>\n<p>Microsoft Office Home & Business 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote — one-time purchase, install on one PC or Mac.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Word, Excel, PowerPoint, Outlook, and OneNote desktop apps</li>\n  <li>One-time purchase — no subscription required</li>\n  <li>Install on 1 PC or Mac</li>\n  <li>Includes 1TB OneDrive cloud storage</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1-PC/Mac</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>Microsoft Office Home & Business 2024 – 1-PC/Mac</strong> — Microsoft Office Home & Business 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote — one-time purchase, install on one PC or Mac.</p>\n<p>Perpetual license covering 1-PC/Mac. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "229.99",
+  "regularPrice": "249.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "20 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2025/10/Office-2024-Home-Business-e1761689194864.png",
+      "alt": "Microsoft Office Home & Business 2024 – 1-PC/Mac",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "microsoft"
+  ],
+  "tags": [
+    "microsoft-excel-2024",
+    "microsoft-office-2024",
+    "microsoft-office-home-business-2024-1-pc-mac",
+    "microsoft-outlook-2024",
+    "microsoft-word-2024",
+    "office-2024",
+    "office-2024-for-mac",
+    "office-home-business"
+  ],
+  "brands": [
+    "microsoft"
+  ],
+  "variants": []
 }

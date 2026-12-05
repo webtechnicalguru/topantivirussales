@@ -1,56 +1,56 @@
 {
- "id": 15806,
- "name": "Bitdefender Internet Security 1-Year / 1-PC",
- "sku": "15806",
- "type": "simple",
- "description": "<h2>bitdefender internet security 1-year / 1-pc – usa/canada | advanced digital protection</h2>\n<p><strong>bitdefender internet security 1-year / 1-pc – usa/canada</strong> offers powerful, real-time protection against viruses, ransomware, phishing, and all forms of online threats. designed for windows, this premium suite ensures your pc runs smoothly while staying fully protected from the latest cyberattacks.<br />\n widely used, bitdefender internet security combines artificial intelligence, behavioral detection, and multi-layer ransomware defense to keep your data and identity safe. whether you’re banking, shopping, or working online, you can count on bitdefender for advanced security.</p>\n<h3>key features:</h3>\n<ul>\n<li> <strong>real-time threat protection:</strong> detects and blocks viruses, spyware, and malware instantly.</li>\n<li> <strong>advanced ransomware defense:</strong> keeps your important documents safe from encryption attacks.</li>\n<li> <strong>web security:</strong> protects against malicious and phishing websites during online browsing.</li>\n<li> <strong>privacy protection:</strong> webcam and microphone security to prevent unauthorized access.</li>\n<li> <strong>optimized performance:</strong> lightweight design with minimal system impact.</li>\n<li> <strong>firewall and parental controls:</strong> manage network activity and secure your family’s digital life.</li>\n</ul>\n<h3>why choose bitdefender internet security 1-year / 1-pc – usa/canada?</h3>\n<p><strong>bitdefender internet security 1-year / 1-pc</strong> gives you confidence with advanced protection and privacy tools. ideal for personal or professional use, it ensures your system remains fast, safe, and secure against all cyber threats.</p>\n<h3>system requirements:</h3>\n<ul>\n<li><strong>operating system:</strong> windows 11, 10, 8.1, 7 sp1</li>\n<li><strong>ram:</strong> minimum 2 gb</li>\n<li><strong>storage:</strong> 2.5 gb free disk space</li>\n<li><strong>internet connection:</strong> required for activation and updates</li>\n<li><strong>region:</strong> usa/canada</li>\n</ul>\n<p><em>stay protected every second with <strong>bitdefender internet security 1-year / 1-pc – usa/canada</strong> — the balance of security, privacy, and performance.</em></p>",
- "shortDescription": "<p><strong>Bitdefender Internet Security 1-Year / 1-PC</strong> — Bitdefender digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p><strong>Bitdefender Internet Security 1-Year / 1-PC – USA/Canada</strong> gives your Windows PC strong protection from viruses, ransomware, and online threats. Enjoy safe browsing, privacy tools, and top-tier performance.</p>",
- "price": "59.99",
- "regularPrice": "89.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "19 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2023/05/Bitdefender-Internet-Security.png",
-   "alt": "Bitdefender Internet Security 1-Year / 1-PC – USA/Canada",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "bitdefender"
- ],
- "tags": [
-  "bitdefender-antivirus",
-  "bitdefender-for-windows",
-  "bitdefender-internet-security",
-  "bitdefender-internet-security-1-year-1-pc-usa-canada",
-  "bitdefender-usa-license",
-  "internet-security-suite",
-  "pc-protection-software",
-  "ransomware-protection"
- ],
- "brands": [
-  "bitdefender"
- ],
- "variants": [
-  {
-   "label": "1 Year 3 PC",
-   "url": "/product/bitdefender-internet-security-1-year-3-pc-usa-canada/",
-   "price": "79.99"
-  },
-  {
-   "label": "2 Year 3 PC",
-   "url": "/product/bitdefender-internet-security-2-years-3-pc-usa-canada/",
-   "price": "89.99"
-  },
-  {
-   "label": "2 Year 5 PC",
-   "url": "/product/bitdefender-internet-security-2-years-5-pc-usa-canada/",
-   "price": "99.99"
-  }
- ]
+  "id": 15806,
+  "name": "Bitdefender Internet Security 1-Year / 1-PC",
+  "sku": "15806",
+  "type": "simple",
+  "description": "<h2>Bitdefender Internet Security 1-Year / 1-PC</h2>\n<p>Bitdefender Internet Security protects up to the licensed number of Windows PCs with antivirus, firewall, and anti-phishing tools.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Multi-layered malware protection</li>\n  <li>Advanced Threat Defense monitors app behavior</li>\n  <li>Two-way firewall and anti-phishing filters</li>\n  <li>Microphone and webcam protection</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>Bitdefender Internet Security 1-Year / 1-PC</strong> — Bitdefender Internet Security protects up to the licensed number of Windows PCs with antivirus, firewall, and anti-phishing tools.</p>\n<p>Digital license for 1 Year covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "59.99",
+  "regularPrice": "89.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "19 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2023/05/Bitdefender-Internet-Security.png",
+      "alt": "Bitdefender Internet Security 1-Year / 1-PC – USA/Canada",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "bitdefender"
+  ],
+  "tags": [
+    "bitdefender-antivirus",
+    "bitdefender-for-windows",
+    "bitdefender-internet-security",
+    "bitdefender-internet-security-1-year-1-pc-usa-canada",
+    "bitdefender-usa-license",
+    "internet-security-suite",
+    "pc-protection-software",
+    "ransomware-protection"
+  ],
+  "brands": [
+    "bitdefender"
+  ],
+  "variants": [
+    {
+      "label": "1 Year 3 PC",
+      "url": "/product/bitdefender-internet-security-1-year-3-pc-usa-canada/",
+      "price": "79.99"
+    },
+    {
+      "label": "2 Year 3 PC",
+      "url": "/product/bitdefender-internet-security-2-years-3-pc-usa-canada/",
+      "price": "89.99"
+    },
+    {
+      "label": "2 Year 5 PC",
+      "url": "/product/bitdefender-internet-security-2-years-5-pc-usa-canada/",
+      "price": "99.99"
+    }
+  ]
 }

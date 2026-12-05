@@ -1,40 +1,40 @@
 {
- "id": 16895,
- "name": "Microsoft Office Home 2024 – 1-Device (Digital License)",
- "sku": "16895",
- "type": "simple",
- "description": "<h2>Microsoft Office Home 2024 – 1-Device | reliable Tools for Home &amp; Work</h2>\n<p><strong>Microsoft Office Home 2024 – 1-Device</strong> delivers the latest version of Microsoft’s essential productivity suite for one PC or Mac. suitable for home, study, and small business use, it includes powerful apps like Word, Excel, PowerPoint, and Outlook.</p>\n<h3>Key Features of Microsoft Office Home 2024 – 1-Device:</h3>\n<ul>\n<li> <strong>Microsoft Word 2024</strong> – Create and edit professional documents easily.</li>\n<li> <strong>Microsoft Excel 2024</strong> – Analyze data with advanced formulas and charts.</li>\n<li> <strong>Microsoft PowerPoint 2024</strong> – Design stunning presentations with new templates.</li>\n<li> <strong>Microsoft Outlook 2024</strong> – Manage your emails, contacts, and calendars efficiently.</li>\n</ul>\n<h3>Benefits of Microsoft Office Home 2024 – 1-Device:</h3>\n<ul>\n<li> Latest 2024 version with all updates and features</li>\n<li> Secure activation for one Windows or Mac device</li>\n<li> Fast installation and offline use</li>\n<li> One-time payment, no recurring costs</li>\n</ul>\n<h3>System Requirements:</h3>\n<ul>\n<li><strong>Operating System:</strong> Windows 10/11 or macOS Monterey and later</li>\n<li><strong>Processor:</strong> 1.6 GHz or faster</li>\n<li><strong>RAM:</strong> 4 GB minimum</li>\n<li><strong>Storage:</strong> 4 GB free space</li>\n<li><strong>Internet:</strong> Required for activation and updates</li>\n</ul>\n<h3>Why Choose Microsoft Office Home 2024 – 1-Device?</h3>\n<p><strong>Microsoft Office Home 2024 – 1-Device</strong> provides everything you need for home productivity in one package — reliable, easy to use, and built for everyday performance.</p>",
- "shortDescription": "<p><strong>Microsoft Office Home 2024 – 1-Device</strong> — Microsoft digital license. Secure PayPal checkout with instant email delivery of your license key and activation instructions. One-time purchase for customers in the USA and Canada.</p>\n<p>Boost productivity with <strong>Microsoft Office Home 2024 – 1-Device</strong>. Includes Word, Excel, PowerPoint, and more for one Windows or Mac device.</p>",
- "price": "219.99",
- "regularPrice": "249.99",
- "salePrice": null,
- "onSale": true,
- "currency": "USD",
- "stockText": "20 in stock",
- "inStock": true,
- "images": [
-  {
-   "src": "/uploads/2025/10/Office-Home-2024-e1761688876977.png",
-   "alt": "Microsoft Office Home 2024 – 1-Device",
-   "width": null,
-   "height": null
-  }
- ],
- "categories": [
-  "microsoft"
- ],
- "tags": [
-  "microsoft-office-2024",
-  "microsoft-office-for-mac",
-  "microsoft-office-home-2024-1-device",
-  "microsoft-office-lifetime-license",
-  "microsoft-word-excel-powerpoint",
-  "office-2024-download",
-  "office-2024-license",
-  "office-home-2024"
- ],
- "brands": [
-  "microsoft"
- ],
- "variants": []
+  "id": 16895,
+  "name": "Microsoft Office Home 2024 – 1-Device (Digital License)",
+  "sku": "16895",
+  "type": "simple",
+  "description": "<h2>Microsoft Office Home 2024 – 1-Device</h2>\n<p>Microsoft Office Home 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote for one device — a one-time purchase with no subscription.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Full desktop Office apps for home use</li>\n  <li>One-time purchase — yours forever</li>\n  <li>Install on 1 device (PC or Mac)</li>\n  <li>1TB OneDrive cloud storage included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1-Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+  "shortDescription": "<p><strong>Microsoft Office Home 2024 – 1-Device</strong> — Microsoft Office Home 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote for one device — a one-time purchase with no subscription.</p>\n<p>Perpetual license covering 1-Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+  "price": "219.99",
+  "regularPrice": "249.99",
+  "salePrice": null,
+  "onSale": true,
+  "currency": "USD",
+  "stockText": "20 in stock",
+  "inStock": true,
+  "images": [
+    {
+      "src": "/uploads/2025/10/Office-Home-2024-e1761688876977.png",
+      "alt": "Microsoft Office Home 2024 – 1-Device",
+      "width": null,
+      "height": null
+    }
+  ],
+  "categories": [
+    "microsoft"
+  ],
+  "tags": [
+    "microsoft-office-2024",
+    "microsoft-office-for-mac",
+    "microsoft-office-home-2024-1-device",
+    "microsoft-office-lifetime-license",
+    "microsoft-word-excel-powerpoint",
+    "office-2024-download",
+    "office-2024-license",
+    "office-home-2024"
+  ],
+  "brands": [
+    "microsoft"
+  ],
+  "variants": []
 }
