@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import categories from '../data/categories.json';
+import social from '../data/social.json';
 
 interface Props {
   title: string;
@@ -31,6 +32,7 @@ const orgLd = {
     postalCode: '97065',
     addressCountry: 'US',
   },
+  ...(social.length ? { sameAs: social } : {}),
 };
 const siteLd = {
   '@context': 'https://schema.org',
@@ -58,6 +60,7 @@ const footerCols = [
       { label: 'About Us', href: '/about-us-3/' },
       { label: 'Contact Us', href: '/contact-us/' },
       { label: 'FAQs', href: '/faqs/' },
+      { label: 'Buying Guides', href: '/guides/' },
       { label: 'How Digital Delivery Works', href: '/how-digital-delivery-works/' },
       { label: 'Supplier Verification', href: '/supplier-verification/' },
     ],

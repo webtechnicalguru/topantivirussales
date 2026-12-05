@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import categories from '../data/categories.json';
 import pages from '../data/pages.json';
 import tags from '../data/tags.json';
+import guides from '../data/guides.json';
 
 const SITE = 'https://www.topantivirussales.com';
 
@@ -20,6 +21,8 @@ export const GET: APIRoute = async () => {
     ...products.map(p => urlEntry(`/product/${p.slug}/`, undefined, '0.7')),
     ...tags.map(t => urlEntry(`/product-tag/${t.slug}/`, undefined, '0.4')),
     ...pages.filter(p => p.slug !== 'shop').map(p => urlEntry(p.url, undefined, '0.5')),
+    urlEntry('/guides/', undefined, '0.7'),
+    ...guides.map(g => urlEntry(`/guides/${g.slug}/`, g.date, '0.6')),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

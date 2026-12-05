@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import guides from '../../data/guides.json';
+const site = 'https://www.topantivirussales.com';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Buying Guides & Comparisons',
+  url: site + '/guides/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: guides.map((g, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      url: site + '/guides/' + g.slug + '/', name: g.title,
+    })),
+  },
+};
+---
+<Base title="Buying Guides & Antivirus Comparisons | Top Antivirus Sales" description="Expert comparisons and buying guides — ESET vs Norton vs Bitdefender, Avast vs AVG, best business antivirus, best VPN, and license term advice.">
+  <div class="page-head">
+    <h1>Buying Guides &amp; Comparisons</h1>
+    <p class="sub">Honest comparisons to help you choose the right license — written for shoppers in the USA and Canada.</p>
+  </div>
+  <div class="content-layout">
+    <article class="content-main">
+      <div class="content-card content-body">
+        <div class="guide-list">
+          {guides.map(g => (
+            <a class="guide-item" href={`/guides/${g.slug}/`}>
+              <h2>{g.title}</h2>
+              <p>{g.description}</p>
+              <span class="guide-meta">{g.date} · {g.readTime}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </article>
+    <aside class="content-side">
+      <div class="side-card">
+        <h3>🛒 Ready to Buy?</h3>
+        <p>All guides link to genuine digital licenses with instant email delivery.</p>
+        <a class="side-btn" href="/shop/">Shop All Products</a>
+        <a class="side-link" href="/deals/">Browse Current Deals</a>
+      </div>
+      <div class="side-card">
+        <h3>📦 Popular Categories</h3>
+        <a class="side-link" href="/product-category/home-users/">🏠 Home Users</a>
+        <a class="side-link" href="/product-category/business/">🏢 Business</a>
+        <a class="side-link" href="/product-category/eset/">ESET</a>
+        <a class="side-link" href="/product-category/nordvpn/">NordVPN</a>
+      </div>
+    </aside>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<style>
+  .guide-list { display: flex; flex-direction: column; gap: 14px; }
+  .guide-item {
+    display: block; padding: 20px 22px; border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px; text-decoration: none; color: inherit; transition: box-shadow .15s, border-color .15s;
+  }
+  .guide-item:hover { border-color: var(--brand, #83b735); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .guide-item h2 { font-size: 18px; margin: 0 0 6px; color: var(--brand-dark, #4a7a1e); }
+  .guide-item p { margin: 0 0 8px; font-size: 14px; color: #555; line-height: 1.5; }
+  .guide-meta { font-size: 12px; color: #999; }
+</style>

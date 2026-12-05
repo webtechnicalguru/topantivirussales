@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import guides from '../../data/guides.json';
+import categories from '../../data/categories.json';
+
+export function getStaticPaths() {
+  return guides.map(g => ({ params: { slug: g.slug }, props: { guide: g } }));
+}
+const { guide: g } = Astro.props;
+const site = 'https://www.topantivirussales.com';
+const url = `${site}/guides/${g.slug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.title,
+  description: g.description,
+  datePublished: g.date,
+  dateModified: g.date,
+  author: { '@type': 'Organization', name: 'Top Antivirus Sales', url: site + '/' },
+  publisher: {
+    '@type': 'Organization', name: 'Top Antivirus Sales', url: site + '/',
+    logo: { '@type': 'ImageObject', url: site + '/logo.png' },
+  },
+  mainEntityOfPage: url,
+};
+const others = guides.filter(x => x.slug !== g.slug);
+---
+<Base title={`${g.title} | Top Antivirus Sales`} description={g.description}>
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{g.title}</span></nav>
+  <div class="content-layout">
+    <article class="content-main">
+      <div class="content-card content-body">
+        <h1>{g.title}</h1>
+        <p class="guide-meta-line">{g.date} · {g.readTime} · By Top Antivirus Sales</p>
+        <Fragment set:html={g.content} />
+      </div>
+      <div class="content-card content-body" style="margin-top:16px">
+        <h2>Related Guides</h2>
+        <div class="guide-list">
+          {others.map(o => (
+            <a class="guide-item" href={`/guides/${o.slug}/`}>
+              <h3>{o.title}</h3>
+              <p>{o.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </article>
+    <aside class="content-side">
+      <div class="side-card">
+        <h3>🛒 Shop Licenses</h3>
+        <p>Genuine digital licenses — instant email delivery, secure PayPal checkout.</p>
+        <a class="side-btn" href="/shop/">Shop All Products</a>
+        <a class="side-link" href="/deals/">Current Deals</a>
+      </div>
+      <div class="side-card">
+        <h3>📦 Categories</h3>
+        {categories.filter(c => ['home-users', 'business'].includes(c.slug) || ['eset', 'norton', 'bitdefender', 'avast', 'avg', 'nordvpn', 'malwarebytes'].includes(c.slug)).map(c => (
+          <a class="side-link" href={c.url}>{c.name}</a>
+        ))}
+      </div>
+    </aside>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<style>
+  .guide-meta-line { color: #888; font-size: 13px; margin: -8px 0 20px; }
+  .guide-list { display: flex; flex-direction: column; gap: 12px; }
+  .guide-item {
+    display: block; padding: 16px 18px; border: 1px solid var(--border, #e5e7eb);
+    border-radius: 10px; text-decoration: none; color: inherit;
+  }
+  .guide-item h3 { font-size: 15px; margin: 0 0 4px; color: var(--brand-dark, #4a7a1e); }
+  .guide-item p { margin: 0; font-size: 13px; color: #666; }
+</style>
