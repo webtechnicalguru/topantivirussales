@@ -1,46 +1,52 @@
 {
-  "id": 17041,
-  "name": "McAfee AntiVirus 3-Year / 1-PC (Digital License)",
-  "sku": "17041",
-  "type": "simple",
-  "description": "<h2>McAfee AntiVirus 3-Year / 1-PC</h2>\n<p>McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus scanning</li>\n  <li>Detects viruses, trojans, and spyware</li>\n  <li>Lightweight protection that stays out of your way</li>\n  <li>Quick and full system scans</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>McAfee AntiVirus 3-Year / 1-PC</strong> — McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<p>Digital license for 3 Years covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "59.99",
-  "regularPrice": "99.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2025/11/McAfee-AV-1PC-500x500-2.png",
-      "alt": "McAfee AntiVirus 3-Year / 1-PC",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "mcafee"
-  ],
-  "tags": [
-    "long-term-antivirus",
-    "mcafee-3-year-license",
-    "mcafee-antivirus",
-    "mcafee-antivirus-3-year-1-pc",
-    "mcafee-security",
-    "mcafee-windows-antivirus",
-    "pc-protection-software",
-    "virus-removal-tool"
-  ],
-  "brands": [
-    "mcafee"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 1 PC",
-      "url": "/product/mcafee-antivirus-1-year-1-pc/",
-      "price": "39.99"
-    }
-  ]
+ "id": 17041,
+ "name": "McAfee AntiVirus 3-Year / 1-PC (Digital License)",
+ "sku": "17041",
+ "type": "simple",
+ "description": "<h2>McAfee AntiVirus 3-Year / 1-PC</h2>\n<p>McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus scanning</li>\n  <li>Detects viruses, trojans, and spyware</li>\n  <li>Lightweight protection that stays out of your way</li>\n  <li>Quick and full system scans</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>McAfee AntiVirus 3-Year / 1-PC</strong> — McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<p>Digital license for 3 Years covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "59.99",
+ "regularPrice": "99.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2025/11/McAfee-AV-1PC-500x500-2.png",
+   "alt": "McAfee AntiVirus 3-Year / 1-PC",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "mcafee"
+ ],
+ "tags": [
+  "long-term-antivirus",
+  "mcafee-3-year-license",
+  "mcafee-antivirus",
+  "mcafee-antivirus-3-year-1-pc",
+  "mcafee-security",
+  "mcafee-windows-antivirus",
+  "pc-protection-software",
+  "virus-removal-tool"
+ ],
+ "brands": [
+  "mcafee"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/mcafee-antivirus-1-year-1-pc/",
+   "price": "39.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/mcafee-antivirus-plus-1year-10device-in/",
+   "price": "58.49"
+  }
+ ]
 }

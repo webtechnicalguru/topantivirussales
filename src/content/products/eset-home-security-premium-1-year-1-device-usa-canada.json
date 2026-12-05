@@ -1,49 +1,95 @@
 {
-  "id": 15845,
-  "name": "ESET Home Security Premium 1-Year / 1-Device",
-  "sku": "15845",
-  "type": "simple",
-  "description": "<h2>ESET Home Security Premium 1-Year / 1-Device</h2>\n<p>ESET Home Security Premium is ESET’s top home suite with full device security plus a password manager and VPN.</p>\n<h3>Key features</h3>\n<ul>\n  <li>ESET multi-layered malware and ransomware protection</li>\n  <li>Secure Data vault encrypts and protects sensitive files</li>\n  <li>Password Manager generates and stores strong passwords</li>\n  <li>VPN included for private browsing</li>\n  <li>Anti-phishing and anti-theft features</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>ESET Home Security Premium 1-Year / 1-Device</strong> — ESET Home Security Premium is ESET’s top home suite with full device security plus a password manager and VPN.</p>\n<p>Digital license for 1 Year covering 1-Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "59.99",
-  "regularPrice": "79.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "13 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2023/05/ESET-Home-Security-Premium-e1762296233597.jpg",
-      "alt": "ESET Home Security Premium 1-Year / 1-Device – USA/Canada",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "eset"
-  ],
-  "tags": [
-    "eset-antivirus",
-    "eset-home-security-premium-1-year-1-device-usa-canada",
-    "eset-premium",
-    "eset-smart-security-premium",
-    "eset-smart-security-premium-1-year-1-device-usa",
-    "eset-usa-license"
-  ],
-  "brands": [
-    "eset"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 3 Device",
-      "url": "/product/eset-home-security-premium-1-year-3-device-usa-canada/",
-      "price": "79.99"
-    },
-    {
-      "label": "1 Year 5 Device",
-      "url": "/product/eset-home-security-premium-1-year-5-device-usa-canada/",
-      "price": "99.99"
-    }
-  ]
+ "id": 15845,
+ "name": "ESET Home Security Premium 1-Year / 1-Device",
+ "sku": "15845",
+ "type": "simple",
+ "description": "<h2>ESET Home Security Premium 1-Year / 1-Device</h2>\n<p>ESET Home Security Premium is ESET’s top home suite with full device security plus a password manager and VPN.</p>\n<h3>Key features</h3>\n<ul>\n  <li>ESET multi-layered malware and ransomware protection</li>\n  <li>Secure Data vault encrypts and protects sensitive files</li>\n  <li>Password Manager generates and stores strong passwords</li>\n  <li>VPN included for private browsing</li>\n  <li>Anti-phishing and anti-theft features</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>ESET Home Security Premium 1-Year / 1-Device</strong> — ESET Home Security Premium is ESET’s top home suite with full device security plus a password manager and VPN.</p>\n<p>Digital license for 1 Year covering 1-Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "59.99",
+ "regularPrice": "79.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "13 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/ESET-Home-Security-Premium-e1762296233597.jpg",
+   "alt": "ESET Home Security Premium 1-Year / 1-Device – USA/Canada",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "eset"
+ ],
+ "tags": [
+  "eset-antivirus",
+  "eset-home-security-premium-1-year-1-device-usa-canada",
+  "eset-premium",
+  "eset-smart-security-premium",
+  "eset-smart-security-premium-1-year-1-device-usa",
+  "eset-usa-license"
+ ],
+ "brands": [
+  "eset"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/eset-home-security-premium-1-year-3-device-usa-canada/",
+   "price": "79.99"
+  },
+  {
+   "label": "1 Year 5 Device",
+   "url": "/product/eset-home-security-premium-1-year-5-device-usa-canada/",
+   "price": "99.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/eset-home-security-premium-1year-10device-usax-new/",
+   "price": "94.49"
+  },
+  {
+   "label": "2 Year 1 Devices",
+   "url": "/product/eset-home-security-premium-2year-1device-usax-new/",
+   "price": "80.99"
+  },
+  {
+   "label": "2 Year 3 Devices",
+   "url": "/product/eset-home-security-premium-2year-3device-usax-new/",
+   "price": "94.49"
+  },
+  {
+   "label": "2 Year 5 Devices",
+   "url": "/product/eset-home-security-premium-2year-5device-usax-new/",
+   "price": "179.98"
+  },
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/eset-home-security-premium-2year-10device-usax-new/",
+   "price": "141.74"
+  },
+  {
+   "label": "3 Year 1 Devices",
+   "url": "/product/eset-home-security-premium-3year-1device-usax-new/",
+   "price": "215.99"
+  },
+  {
+   "label": "3 Year 3 Devices",
+   "url": "/product/eset-home-security-premium-3year-3device-usax-new/",
+   "price": "132.29"
+  },
+  {
+   "label": "3 Year 5 Devices",
+   "url": "/product/eset-home-security-premium-3year-5device-usax-new/",
+   "price": "151.19"
+  },
+  {
+   "label": "3 Year 10 Devices",
+   "url": "/product/eset-home-security-premium-3year-10device-usax-new/",
+   "price": "198.44"
+  }
+ ]
 }

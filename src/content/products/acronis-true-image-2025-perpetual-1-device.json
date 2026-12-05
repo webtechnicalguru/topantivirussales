@@ -1,0 +1,44 @@
+{
+ "name": "Acronis True Image 2025 Perpetual / 1-Device (Digital License)",
+ "sku": "HOVDSHZZS",
+ "type": "simple",
+ "description": "<h2>Acronis True Image 2025 Perpetual / 1-Device (Digital License)</h2>\n<p><strong>Acronis True Image 2025</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Full disk image and file-level backup with flexible scheduling</li>\n  <li>Restore your system or files quickly after crashes, ransomware or hardware failure</li>\n  <li>Disk cloning, partition management and migration tools included</li>\n  <li>Local and cloud backup destinations with version history</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual</li>\n  <li><strong>Coverage:</strong> 1 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Acronis True Image 2025 Perpetual / 1-Device</strong> — Acronis True Image 2025 digital license for Perpetual / 1 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "71.99",
+ "regularPrice": "79.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/acronis-true-image-2025-perpetual-1-device.png",
+   "alt": "Acronis True Image 2025 Perpetual / 1-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "acronis",
+  "home-users"
+ ],
+ "tags": [
+  "acronis-true-image-2025"
+ ],
+ "brands": [
+  "acronis"
+ ],
+ "variants": [
+  {
+   "label": "Perpetual 3 Devices",
+   "url": "/product/acronis-true-image-2025-perpetual-3-device/",
+   "price": "98.99"
+  },
+  {
+   "label": "Perpetual 5 Devices",
+   "url": "/product/acronis-true-image-2025-perpetual-5-device/",
+   "price": "125.99"
+  }
+ ]
+}

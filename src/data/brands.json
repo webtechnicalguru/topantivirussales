@@ -1,43 +1,113 @@
 [
  {
-  "slug": "norton",
-  "name": "Norton",
-  "count": 11
- },
- {
-  "slug": "avg",
-  "name": "AVG",
-  "count": 15
- },
- {
-  "slug": "malwarebytes",
-  "name": "Malwarebytes",
-  "count": 3
+  "slug": "bitdefender",
+  "name": "Bitdefender",
+  "count": 57
  },
  {
   "slug": "eset",
   "name": "ESET",
-  "count": 13
+  "count": 55
  },
  {
-  "slug": "iolo",
-  "name": "Iolo",
-  "count": 4
+  "slug": "avast",
+  "name": "Avast",
+  "count": 41
+ },
+ {
+  "slug": "avg",
+  "name": "AVG",
+  "count": 35
  },
  {
   "slug": "mcafee",
   "name": "Mcafee",
-  "count": 15
+  "count": 23
  },
  {
-  "slug": "bitdefender",
-  "name": "Bitdefender",
-  "count": 14
+  "slug": "watchdog",
+  "name": "Watchdog",
+  "count": 21
+ },
+ {
+  "slug": "norton",
+  "name": "Norton",
+  "count": 13
+ },
+ {
+  "slug": "malwarebytes",
+  "name": "Malwarebytes",
+  "count": 10
  },
  {
   "slug": "microsoft",
   "name": "Microsoft",
+  "count": 8
+ },
+ {
+  "slug": "webroot",
+  "name": "Webroot",
+  "count": 8
+ },
+ {
+  "slug": "panda-dome",
+  "name": "Panda Dome",
+  "count": 7
+ },
+ {
+  "slug": "trend-micro",
+  "name": "Trend Micro",
+  "count": 6
+ },
+ {
+  "slug": "iolo",
+  "name": "Iolo",
+  "count": 5
+ },
+ {
+  "slug": "acronis",
+  "name": "Acronis",
+  "count": 5
+ },
+ {
+  "slug": "aomei",
+  "name": "AOMEI",
+  "count": 5
+ },
+ {
+  "slug": "nordvpn",
+  "name": "NordVPN",
+  "count": 5
+ },
+ {
+  "slug": "ccleaner",
+  "name": "CCleaner",
   "count": 4
+ },
+ {
+  "slug": "hitmanpro",
+  "name": "HitmanPro",
+  "count": 3
+ },
+ {
+  "slug": "lifelock",
+  "name": "LifeLock",
+  "count": 3
+ },
+ {
+  "slug": "skylum",
+  "name": "Skylum",
+  "count": 3
+ },
+ {
+  "slug": "kofax",
+  "name": "Kofax",
+  "count": 2
+ },
+ {
+  "slug": "parallels",
+  "name": "Parallels",
+  "count": 2
  },
  {
   "slug": "trustport",
@@ -50,33 +120,28 @@
   "count": 1
  },
  {
-  "slug": "webroot",
-  "name": "Webroot",
-  "count": 8
- },
- {
-  "slug": "avast",
-  "name": "Avast",
-  "count": 23
- },
- {
   "slug": "hma-vpn",
   "name": "HMA Vpn",
   "count": 1
  },
  {
-  "slug": "trend-micro",
-  "name": "Trend Micro",
-  "count": 6
+  "slug": "easeus",
+  "name": "EaseUS",
+  "count": 1
  },
  {
-  "slug": "panda-dome",
-  "name": "Panda Dome",
-  "count": 7
+  "slug": "f-secure",
+  "name": "F-Secure",
+  "count": 1
  },
  {
-  "slug": "watchdog",
-  "name": "Watchdog",
-  "count": 9
+  "slug": "heimdal",
+  "name": "Heimdal",
+  "count": 1
+ },
+ {
+  "slug": "nero",
+  "name": "Nero",
+  "count": 1
  }
 ]

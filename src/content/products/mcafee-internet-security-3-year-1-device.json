@@ -1,63 +1,69 @@
 {
-  "id": 15951,
-  "name": "McAfee Internet Security 3-Year / 1-Device (Digital License)",
-  "sku": "15951",
-  "type": "simple",
-  "description": "<h2>McAfee Internet Security 3-Year / 1-Device</h2>\n<p>McAfee Internet Security protects your PCs with antivirus, firewall, and anti-phishing tools.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus protection</li>\n  <li>Firewall and two-way network monitoring</li>\n  <li>WebAdvisor warns about unsafe links and downloads</li>\n  <li>Anti-spyware and anti-phishing filters</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 1-Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>McAfee Internet Security 3-Year / 1-Device</strong> — McAfee Internet Security protects your PCs with antivirus, firewall, and anti-phishing tools.</p>\n<p>Digital license for 3 Years covering 1-Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "49.99",
-  "regularPrice": "129.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2023/05/McAfee-Internet-Security-430x430-4.webp",
-      "alt": "McAfee Internet Security 3-Year / 1-Device",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "mcafee"
-  ],
-  "tags": [
-    "best-internet-security-software",
-    "buy-mcafee-online",
-    "mcafee-3-year-license",
-    "mcafee-antivirus-3-years",
-    "mcafee-antivirus-for-pc",
-    "mcafee-firewall-protection",
-    "mcafee-internet-security",
-    "mcafee-internet-security-3-year-1-device",
-    "mcafee-long-term-protection",
-    "mcafee-web-protection"
-  ],
-  "brands": [
-    "mcafee"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 1 Device",
-      "url": "/product/mcafee-internet-security-1-year-1-device/",
-      "price": "44.99"
-    },
-    {
-      "label": "1 Year 10 Devices",
-      "url": "/product/mcafee-internet-security-1-year-10-devices/",
-      "price": "49.99"
-    },
-    {
-      "label": "1 Year 3 Device",
-      "url": "/product/mcafee-internet-security-1-year-3-device/",
-      "price": "49.99"
-    },
-    {
-      "label": "1 Year 5 Device",
-      "url": "/product/mcafee-internet-security-1-year-5-device/",
-      "price": "59.99"
-    }
-  ]
+ "id": 15951,
+ "name": "McAfee Internet Security 3-Year / 1-Device (Digital License)",
+ "sku": "15951",
+ "type": "simple",
+ "description": "<h2>McAfee Internet Security 3-Year / 1-Device</h2>\n<p>McAfee Internet Security protects your PCs with antivirus, firewall, and anti-phishing tools.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus protection</li>\n  <li>Firewall and two-way network monitoring</li>\n  <li>WebAdvisor warns about unsafe links and downloads</li>\n  <li>Anti-spyware and anti-phishing filters</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 1-Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>McAfee Internet Security 3-Year / 1-Device</strong> — McAfee Internet Security protects your PCs with antivirus, firewall, and anti-phishing tools.</p>\n<p>Digital license for 3 Years covering 1-Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "49.99",
+ "regularPrice": "129.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/McAfee-Internet-Security-430x430-4.webp",
+   "alt": "McAfee Internet Security 3-Year / 1-Device",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "mcafee"
+ ],
+ "tags": [
+  "best-internet-security-software",
+  "buy-mcafee-online",
+  "mcafee-3-year-license",
+  "mcafee-antivirus-3-years",
+  "mcafee-antivirus-for-pc",
+  "mcafee-firewall-protection",
+  "mcafee-internet-security",
+  "mcafee-internet-security-3-year-1-device",
+  "mcafee-long-term-protection",
+  "mcafee-web-protection"
+ ],
+ "brands": [
+  "mcafee"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Device",
+   "url": "/product/mcafee-internet-security-1-year-1-device/",
+   "price": "44.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/mcafee-internet-security-1-year-10-devices/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/mcafee-internet-security-1-year-3-device/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 5 Device",
+   "url": "/product/mcafee-internet-security-1-year-5-device/",
+   "price": "59.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/mcafee-internet-security-1year-10-devices-new/",
+   "price": "89.99"
+  }
+ ]
 }

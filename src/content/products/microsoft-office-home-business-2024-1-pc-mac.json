@@ -1,40 +1,41 @@
 {
-  "id": 16898,
-  "name": "Microsoft Office Home & Business 2024 – 1-PC/Mac (Digital License)",
-  "sku": "16898",
-  "type": "simple",
-  "description": "<h2>Microsoft Office Home & Business 2024 – 1-PC/Mac</h2>\n<p>Microsoft Office Home & Business 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote — one-time purchase, install on one PC or Mac.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Word, Excel, PowerPoint, Outlook, and OneNote desktop apps</li>\n  <li>One-time purchase — no subscription required</li>\n  <li>Install on 1 PC or Mac</li>\n  <li>Includes 1TB OneDrive cloud storage</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1-PC/Mac</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Microsoft Office Home & Business 2024 – 1-PC/Mac</strong> — Microsoft Office Home & Business 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote — one-time purchase, install on one PC or Mac.</p>\n<p>Perpetual license covering 1-PC/Mac. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "229.99",
-  "regularPrice": "249.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2025/10/Office-2024-Home-Business-e1761689194864.png",
-      "alt": "Microsoft Office Home & Business 2024 – 1-PC/Mac",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "microsoft"
-  ],
-  "tags": [
-    "microsoft-excel-2024",
-    "microsoft-office-2024",
-    "microsoft-office-home-business-2024-1-pc-mac",
-    "microsoft-outlook-2024",
-    "microsoft-word-2024",
-    "office-2024",
-    "office-2024-for-mac",
-    "office-home-business"
-  ],
-  "brands": [
-    "microsoft"
-  ],
-  "variants": []
+ "id": 16898,
+ "name": "Microsoft Office Home & Business 2024 – 1-PC/Mac (Digital License)",
+ "sku": "16898",
+ "type": "simple",
+ "description": "<h2>Microsoft Office Home & Business 2024 – 1-PC/Mac</h2>\n<p>Microsoft Office Home & Business 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote — one-time purchase, install on one PC or Mac.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Word, Excel, PowerPoint, Outlook, and OneNote desktop apps</li>\n  <li>One-time purchase — no subscription required</li>\n  <li>Install on 1 PC or Mac</li>\n  <li>Includes 1TB OneDrive cloud storage</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1-PC/Mac</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Microsoft Office Home & Business 2024 – 1-PC/Mac</strong> — Microsoft Office Home & Business 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote — one-time purchase, install on one PC or Mac.</p>\n<p>Perpetual license covering 1-PC/Mac. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "229.99",
+ "regularPrice": "249.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2025/10/Office-2024-Home-Business-e1761689194864.png",
+   "alt": "Microsoft Office Home & Business 2024 – 1-PC/Mac",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "microsoft"
+ ],
+ "tags": [
+  "microsoft-excel-2024",
+  "microsoft-office-2024",
+  "microsoft-office-home-business-2024-1-pc-mac",
+  "microsoft-outlook-2024",
+  "microsoft-word-2024",
+  "office-2024",
+  "office-2024-for-mac",
+  "office-home-business"
+ ],
+ "brands": [
+  "microsoft"
+ ],
+ "variants": []
 }

@@ -1,42 +1,43 @@
 {
-  "id": 15915,
-  "name": "McAfee Mobile Security 1-Year / 10-Android/iOS (Digital License)",
-  "sku": "15915",
-  "type": "simple",
-  "description": "<h2>McAfee Mobile Security 1-Year / 10-Android/iOS</h2>\n<p>McAfee Mobile Security protects your Android or iOS device from malware, phishing, and theft.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Malware and spyware scanner for mobile</li>\n  <li>Anti-phishing protection</li>\n  <li>Wi-Fi security scanner finds risky networks</li>\n  <li>Remote locate, lock, and wipe for lost devices</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Android/iOS (Android/iOS)</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>McAfee Mobile Security 1-Year / 10-Android/iOS</strong> — McAfee Mobile Security protects your Android or iOS device from malware, phishing, and theft.</p>\n<p>Digital license for 1 Year covering 10-Android/iOS (Android/iOS). License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "29.99",
-  "regularPrice": "79.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2023/05/McAfee-Mobile-Security.jpg",
-      "alt": "McAfee Mobile Security 1-Year / 10-Android/iOS",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "mcafee"
-  ],
-  "tags": [
-    "android-security",
-    "ios-security",
-    "mcafee-10-device-license",
-    "mcafee-app-protection",
-    "mcafee-mobile-protection",
-    "mcafee-mobile-security",
-    "mcafee-mobile-security-1-year-1-android",
-    "mcafee-mobile-security-antivirus",
-    "mobile-antivirus",
-    "mobile-privacy-software"
-  ],
-  "brands": [
-    "mcafee"
-  ],
-  "variants": []
+ "id": 15915,
+ "name": "McAfee Mobile Security 1-Year / 10-Android/iOS (Digital License)",
+ "sku": "15915",
+ "type": "simple",
+ "description": "<h2>McAfee Mobile Security 1-Year / 10-Android/iOS</h2>\n<p>McAfee Mobile Security protects your Android or iOS device from malware, phishing, and theft.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Malware and spyware scanner for mobile</li>\n  <li>Anti-phishing protection</li>\n  <li>Wi-Fi security scanner finds risky networks</li>\n  <li>Remote locate, lock, and wipe for lost devices</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Android/iOS (Android/iOS)</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>McAfee Mobile Security 1-Year / 10-Android/iOS</strong> — McAfee Mobile Security protects your Android or iOS device from malware, phishing, and theft.</p>\n<p>Digital license for 1 Year covering 10-Android/iOS (Android/iOS). License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "29.99",
+ "regularPrice": "79.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/McAfee-Mobile-Security.jpg",
+   "alt": "McAfee Mobile Security 1-Year / 10-Android/iOS",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "mcafee"
+ ],
+ "tags": [
+  "android-security",
+  "ios-security",
+  "mcafee-10-device-license",
+  "mcafee-app-protection",
+  "mcafee-mobile-protection",
+  "mcafee-mobile-security",
+  "mcafee-mobile-security-1-year-1-android",
+  "mcafee-mobile-security-antivirus",
+  "mobile-antivirus",
+  "mobile-privacy-software"
+ ],
+ "brands": [
+  "mcafee"
+ ],
+ "variants": []
 }

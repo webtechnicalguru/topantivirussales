@@ -388,6 +388,24 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .feat-card h3 { font-size: 17px; margin: 0 0 6px; }
 .feat-card p { color: var(--muted); font-size: 13.5px; margin: 0; }
 
+/* ---------- Reseller trust strip ---------- */
+.reseller-strip {
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 24px; text-decoration: none; color: var(--ink);
+  font-size: 14px; transition: border-color .2s, box-shadow .2s;
+}
+.reseller-strip:hover { border-color: #cfe3a4; box-shadow: var(--shadow); }
+.rs-badge {
+  background: var(--brand-soft); color: var(--brand-deep);
+  font-weight: 700; font-size: 12.5px; letter-spacing: .02em;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+}
+.rs-link { color: var(--brand-deep); font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) {
+  .reseller-strip { flex-direction: column; gap: 8px; text-align: center; padding: 18px 16px; }
+}
+
 /* ---------- CTA band ---------- */
 .cta-band {
   background: linear-gradient(120deg, #3f6412, #63951f 50%, #83b735);

@@ -1,0 +1,64 @@
+{
+ "name": "Avast Premium Security 2-Years / 10-Devices (Digital License)",
+ "sku": "AVA-PRE20T24ENK-10",
+ "type": "simple",
+ "description": "<h2>Avast Premium Security 2-Years / 10-Devices (Digital License)</h2>\n<p><strong>Avast Premium Security</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus engine blocks viruses, ransomware, spyware and phishing</li>\n  <li>Real-time protection scans files, downloads, emails and removable media</li>\n  <li>Safe browsing and anti-fraud tools warn about malicious websites</li>\n  <li>Automatic updates keep protection current against the latest threats</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 10 Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Premium Security 2-Years / 10-Devices</strong> — Avast Premium Security digital license for 2 Years / 10 Devices.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "161.99",
+ "regularPrice": "179.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/avast-premium-security-2year-10devices-new.png",
+   "alt": "Avast Premium Security 2-Years / 10-Devices (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "avast",
+  "home-users"
+ ],
+ "tags": [
+  "avast-premium-security"
+ ],
+ "brands": [
+  "avast"
+ ],
+ "variants": [
+  {
+   "label": "3 Years 1 PC",
+   "url": "/product/avast-premium-security-3year-1pc-new/",
+   "price": "143.99"
+  },
+  {
+   "label": "2 Years 1 PC",
+   "url": "/product/avast-premium-security-2year-1pc-new/",
+   "price": "125.99"
+  },
+  {
+   "label": "3 Years 10 Devices",
+   "url": "/product/avast-premium-security-3year-10devices-new/",
+   "price": "242.99"
+  },
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avast-premium-security-1-year-1-pc/",
+   "price": "55.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/avast-premium-security-1-year-3-devices/",
+   "price": "71.99"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/avast-premium-security-1-year-5-devices/",
+   "price": "76.79"
+  }
+ ]
+}

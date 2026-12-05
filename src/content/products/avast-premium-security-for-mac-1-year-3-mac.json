@@ -1,42 +1,43 @@
 {
-  "file": "avast-premium-security-for-mac-1-year-3-mac.json",
-  "id": 15666,
-  "name": "Avast Premium Security for Mac – 1-Year / 3-Mac (Digital License)",
-  "sku": "15666",
-  "type": "simple",
-  "description": "<h2>Avast Premium Security for Mac – 1-Year / 3-Mac</h2>\n<p>Avast Premium Security for Mac brings award-winning antivirus protection to macOS with Wi-Fi security scanning built in.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus protection for macOS</li>\n  <li>Wi-Fi Inspector finds weaknesses in your network</li>\n  <li>Ransomware shield protects your personal files</li>\n  <li>Lightweight design that won’t slow your Mac</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 3-Macs (Mac)</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Avast Premium Security for Mac – 1-Year / 3-Mac</strong> — Avast Premium Security for Mac brings award-winning antivirus protection to macOS with Wi-Fi security scanning built in.</p>\n<p>Digital license for 1 Year covering 3-Macs (Mac). License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "55.99",
-  "regularPrice": "69.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/generated/v2/avast-premium-security-for-mac-1-year-3-mac.png",
-      "alt": "Avast Premium Security for Mac – 1-Year / 3-Mac (Digital License) — 1 YEAR • 3 MACS",
-      "width": 452,
-      "height": 452
-    }
-  ],
-  "categories": [
-    "avast"
-  ],
-  "tags": [
-    "avast-premium-security-for-mac",
-    "avast-premium-security-for-mac-1-year-3-mac",
-    "premium-security-for-mac"
-  ],
-  "brands": [
-    "avast"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 1 Mac",
-      "url": "/product/avast-premium-security-for-mac-1-year-1-mac/",
-      "price": "35.99"
-    }
-  ]
+ "file": "avast-premium-security-for-mac-1-year-3-mac.json",
+ "id": 15666,
+ "name": "Avast Premium Security for Mac – 1-Year / 3-Mac (Digital License)",
+ "sku": "15666",
+ "type": "simple",
+ "description": "<h2>Avast Premium Security for Mac – 1-Year / 3-Mac</h2>\n<p>Avast Premium Security for Mac brings award-winning antivirus protection to macOS with Wi-Fi security scanning built in.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus protection for macOS</li>\n  <li>Wi-Fi Inspector finds weaknesses in your network</li>\n  <li>Ransomware shield protects your personal files</li>\n  <li>Lightweight design that won’t slow your Mac</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 3-Macs (Mac)</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Premium Security for Mac – 1-Year / 3-Mac</strong> — Avast Premium Security for Mac brings award-winning antivirus protection to macOS with Wi-Fi security scanning built in.</p>\n<p>Digital license for 1 Year covering 3-Macs (Mac). License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "55.99",
+ "regularPrice": "69.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/generated/v2/avast-premium-security-for-mac-1-year-3-mac.png",
+   "alt": "Avast Premium Security for Mac – 1-Year / 3-Mac (Digital License) — 1 YEAR • 3 MACS",
+   "width": 452,
+   "height": 452
+  }
+ ],
+ "categories": [
+  "home-users",
+  "avast"
+ ],
+ "tags": [
+  "avast-premium-security-for-mac",
+  "avast-premium-security-for-mac-1-year-3-mac",
+  "premium-security-for-mac"
+ ],
+ "brands": [
+  "avast"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 Mac",
+   "url": "/product/avast-premium-security-for-mac-1-year-1-mac/",
+   "price": "35.99"
+  }
+ ]
 }

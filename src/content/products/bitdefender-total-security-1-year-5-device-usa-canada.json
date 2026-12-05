@@ -1,40 +1,66 @@
 {
-  "id": 15811,
-  "name": "Bitdefender Total Security 1-Year / 5-Device",
-  "sku": "15811",
-  "type": "simple",
-  "description": "<h2>Bitdefender Total Security 1-Year / 5-Device</h2>\n<p>Bitdefender Total Security is the flagship suite combining top-rated antivirus with VPN, parental controls, password manager, and anti-fraud protection.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus and anti-malware engine</li>\n  <li>Bitdefender VPN for private browsing</li>\n  <li>Parental controls with screen time and content filters</li>\n  <li>Safepay anti-fraud protection for online banking and shopping</li>\n  <li>Password Manager and webcam/mic protection included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Bitdefender Total Security 1-Year / 5-Device</strong> — Bitdefender Total Security is the flagship suite combining top-rated antivirus with VPN, parental controls, password manager, and anti-fraud protection.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "79.99",
-  "regularPrice": "149.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "18 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2023/05/Bitdefender-Total-Security.png",
-      "alt": "Bitdefender Total Security 1-Year / 5-Device – USA/Canada",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "bitdefender"
-  ],
-  "tags": [
-    "bitdefender-total-security",
-    "bitdefender-total-security-1-year-5-device-global"
-  ],
-  "brands": [
-    "bitdefender"
-  ],
-  "variants": [
-    {
-      "label": "2 Year 5 Device",
-      "url": "/product/bitdefender-total-security-2-years-5-device-usa-canada/",
-      "price": "99.99"
-    }
-  ]
+ "id": 15811,
+ "name": "Bitdefender Total Security 1-Year / 5-Device",
+ "sku": "15811",
+ "type": "simple",
+ "description": "<h2>Bitdefender Total Security 1-Year / 5-Device</h2>\n<p>Bitdefender Total Security is the flagship suite combining top-rated antivirus with VPN, parental controls, password manager, and anti-fraud protection.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus and anti-malware engine</li>\n  <li>Bitdefender VPN for private browsing</li>\n  <li>Parental controls with screen time and content filters</li>\n  <li>Safepay anti-fraud protection for online banking and shopping</li>\n  <li>Password Manager and webcam/mic protection included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Bitdefender Total Security 1-Year / 5-Device</strong> — Bitdefender Total Security is the flagship suite combining top-rated antivirus with VPN, parental controls, password manager, and anti-fraud protection.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "79.99",
+ "regularPrice": "149.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "18 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/Bitdefender-Total-Security.png",
+   "alt": "Bitdefender Total Security 1-Year / 5-Device – USA/Canada",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "bitdefender"
+ ],
+ "tags": [
+  "bitdefender-total-security",
+  "bitdefender-total-security-1-year-5-device-global"
+ ],
+ "brands": [
+  "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "2 Year 5 Device",
+   "url": "/product/bitdefender-total-security-2-years-5-device-usa-canada/",
+   "price": "99.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/bitdefender-total-security-1year-10seat-usa-canada/",
+   "price": "89.99"
+  },
+  {
+   "label": "2 Years 3 Devices",
+   "url": "/product/bitdefender-total-security-2year-3seat/",
+   "price": "125.99"
+  },
+  {
+   "label": "1 Year 3 Devices",
+   "url": "/product/bitdefender-total-security-1year-3seat-new/",
+   "price": "76.49"
+  },
+  {
+   "label": "2 Years 5 Devices",
+   "url": "/product/bitdefender-total-security-2year-5seat-new/",
+   "price": "134.99"
+  },
+  {
+   "label": "2 Years 10 Devices",
+   "url": "/product/bitdefender-total-security-2year-10seat-new/",
+   "price": "152.99"
+  }
+ ]
 }

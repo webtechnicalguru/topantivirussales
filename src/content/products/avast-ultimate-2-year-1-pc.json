@@ -1,63 +1,79 @@
 {
-  "id": 16864,
-  "name": "Avast Ultimate 2-Year 1-PC (Digital License)",
-  "sku": "16864",
-  "type": "simple",
-  "description": "<h2>Avast Ultimate 2-Year 1-PC</h2>\n<p>Avast Ultimate combines Avast Premium Security with SecureLine VPN, Cleanup Premium, and AntiTrack in one all-in-one suite.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Multi-layered antivirus against viruses, ransomware, and spyware</li>\n  <li>SecureLine VPN with servers in 50+ locations</li>\n  <li>Cleanup Premium removes junk files and speeds up your PC</li>\n  <li>AntiTrack Premium blocks browser tracking and fingerprinting</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Avast Ultimate 2-Year 1-PC</strong> — Avast Ultimate combines Avast Premium Security with SecureLine VPN, Cleanup Premium, and AntiTrack in one all-in-one suite.</p>\n<p>Digital license for 2 Years covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "59.99",
-  "regularPrice": "149.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2025/10/Avast-Ultimate-Generic--e1761600750402.png",
-      "alt": "Avast Ultimate 2-Year 1-PC",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "avast"
-  ],
-  "tags": [
-    "avast-antitrack",
-    "avast-antivirus",
-    "avast-cleanup-premium",
-    "avast-premium-security",
-    "avast-secureline-vpn",
-    "avast-ultimate",
-    "avast-ultimate-2-year-1-pc",
-    "avast-ultimate-2-year-license",
-    "best-antivirus-2025",
-    "pc-protection-suite"
-  ],
-  "brands": [
-    "avast"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 1 PC",
-      "url": "/product/avast-ultimate-1-year-1-pc/",
-      "price": "49.99"
-    },
-    {
-      "label": "1 Year 3 Device",
-      "url": "/product/avast-ultimate-1-year-3-device/",
-      "price": "84.79"
-    },
-    {
-      "label": "1 Year 5 Device",
-      "url": "/product/avast-ultimate-1-year-5-device/",
-      "price": "87.99"
-    },
-    {
-      "label": "3 Year 1 PC",
-      "url": "/product/avast-ultimate-3-year-1-pc/",
-      "price": "79.99"
-    }
-  ]
+ "id": 16864,
+ "name": "Avast Ultimate 2-Year 1-PC (Digital License)",
+ "sku": "16864",
+ "type": "simple",
+ "description": "<h2>Avast Ultimate 2-Year 1-PC</h2>\n<p>Avast Ultimate combines Avast Premium Security with SecureLine VPN, Cleanup Premium, and AntiTrack in one all-in-one suite.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Multi-layered antivirus against viruses, ransomware, and spyware</li>\n  <li>SecureLine VPN with servers in 50+ locations</li>\n  <li>Cleanup Premium removes junk files and speeds up your PC</li>\n  <li>AntiTrack Premium blocks browser tracking and fingerprinting</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Ultimate 2-Year 1-PC</strong> — Avast Ultimate combines Avast Premium Security with SecureLine VPN, Cleanup Premium, and AntiTrack in one all-in-one suite.</p>\n<p>Digital license for 2 Years covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "59.99",
+ "regularPrice": "149.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2025/10/Avast-Ultimate-Generic--e1761600750402.png",
+   "alt": "Avast Ultimate 2-Year 1-PC",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "avast"
+ ],
+ "tags": [
+  "avast-antitrack",
+  "avast-antivirus",
+  "avast-cleanup-premium",
+  "avast-premium-security",
+  "avast-secureline-vpn",
+  "avast-ultimate",
+  "avast-ultimate-2-year-1-pc",
+  "avast-ultimate-2-year-license",
+  "best-antivirus-2025",
+  "pc-protection-suite"
+ ],
+ "brands": [
+  "avast"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avast-ultimate-1-year-1-pc/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/avast-ultimate-1-year-3-device/",
+   "price": "84.79"
+  },
+  {
+   "label": "1 Year 5 Device",
+   "url": "/product/avast-ultimate-1-year-5-device/",
+   "price": "87.99"
+  },
+  {
+   "label": "3 Year 1 PC",
+   "url": "/product/avast-ultimate-3-year-1-pc/",
+   "price": "79.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/avast-ultimate-suite-1yr-10device-new/",
+   "price": "107.99"
+  },
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/avast-ultimate-suite-2yr-10device-new/",
+   "price": "197.99"
+  },
+  {
+   "label": "3 Year 10 Devices",
+   "url": "/product/avast-ultimate-suite-3yr-10device-new/",
+   "price": "305.99"
+  }
+ ]
 }

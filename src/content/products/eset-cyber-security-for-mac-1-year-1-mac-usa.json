@@ -1,40 +1,41 @@
 {
-  "id": 17953,
-  "name": "ESET Cyber Security for Mac – 1-Year / 1-Mac – USA",
-  "sku": "17953",
-  "type": "simple",
-  "description": "<h2>ESET Cyber Security for Mac – 1-Year / 1-Mac – USA</h2>\n<p>ESET Cyber Security for Mac brings ESET’s lightweight, high-detection antivirus to macOS.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Optimized malware protection for macOS</li>\n  <li>Real-time scanning with minimal resource use</li>\n  <li>Anti-phishing web protection</li>\n  <li>Detects Mac-specific and cross-platform threats</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-Mac (Mac)</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>ESET Cyber Security for Mac – 1-Year / 1-Mac – USA</strong> — ESET Cyber Security for Mac brings ESET’s lightweight, high-detection antivirus to macOS.</p>\n<p>Digital license for 1 Year covering 1-Mac (Mac). License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "69.99",
-  "regularPrice": "99.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2026/02/ESET-Cyber-Security.png",
-      "alt": "ESET Cyber Security for Mac",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "eset"
-  ],
-  "tags": [
-    "apple-mac-protection",
-    "digital-security-license",
-    "email-and-web-protection",
-    "eset-cyber-security-for-mac",
-    "lightweight-antivirus-for-mac",
-    "mac-antivirus-software",
-    "macos-security",
-    "usa-mac-antivirus"
-  ],
-  "brands": [
-    "eset"
-  ],
-  "variants": []
+ "id": 17953,
+ "name": "ESET Cyber Security for Mac – 1-Year / 1-Mac – USA",
+ "sku": "17953",
+ "type": "simple",
+ "description": "<h2>ESET Cyber Security for Mac – 1-Year / 1-Mac – USA</h2>\n<p>ESET Cyber Security for Mac brings ESET’s lightweight, high-detection antivirus to macOS.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Optimized malware protection for macOS</li>\n  <li>Real-time scanning with minimal resource use</li>\n  <li>Anti-phishing web protection</li>\n  <li>Detects Mac-specific and cross-platform threats</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-Mac (Mac)</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>ESET Cyber Security for Mac – 1-Year / 1-Mac – USA</strong> — ESET Cyber Security for Mac brings ESET’s lightweight, high-detection antivirus to macOS.</p>\n<p>Digital license for 1 Year covering 1-Mac (Mac). License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "69.99",
+ "regularPrice": "99.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2026/02/ESET-Cyber-Security.png",
+   "alt": "ESET Cyber Security for Mac",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "eset"
+ ],
+ "tags": [
+  "apple-mac-protection",
+  "digital-security-license",
+  "email-and-web-protection",
+  "eset-cyber-security-for-mac",
+  "lightweight-antivirus-for-mac",
+  "mac-antivirus-software",
+  "macos-security",
+  "usa-mac-antivirus"
+ ],
+ "brands": [
+  "eset"
+ ],
+ "variants": []
 }

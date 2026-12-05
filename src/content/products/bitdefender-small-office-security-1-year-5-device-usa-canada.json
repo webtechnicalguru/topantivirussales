@@ -1,47 +1,68 @@
 {
-  "id": 15821,
-  "name": "Bitdefender Small Office Security 1-Year / 5-Device",
-  "sku": "15821",
-  "type": "simple",
-  "description": "<h2>Bitdefender Small Office Security 1-Year / 5-Device</h2>\n<p>Bitdefender Small Office Security brings business-grade antivirus and endpoint protection to small teams.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Centralized protection for up to the licensed devices</li>\n  <li>Advanced Threat Defense against sophisticated attacks</li>\n  <li>Ransomware remediation and rollback</li>\n  <li>Lightweight agent that won’t slow work PCs</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Bitdefender Small Office Security 1-Year / 5-Device</strong> — Bitdefender Small Office Security brings business-grade antivirus and endpoint protection to small teams.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "89.99",
-  "regularPrice": "129.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2023/05/Bitdefender-Small-Office-Security.png",
-      "alt": "Bitdefender Small Office Security 1-Year / 5-Device – USA/Canada",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "bitdefender"
-  ],
-  "tags": [
-    "bitdefender-5-devices",
-    "bitdefender-business-suite",
-    "bitdefender-for-business",
-    "bitdefender-small-office-security",
-    "bitdefender-small-office-security-1-year-5-device-global",
-    "bitdefender-small-office-security-1-year-5-device-usa-canada",
-    "bitdefender-usa",
-    "data-protection",
-    "small-office-antivirus"
-  ],
-  "brands": [
-    "bitdefender"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 10 Device",
-      "url": "/product/bitdefender-small-office-security-1-year-10-device-usa-canada/",
-      "price": "99.99"
-    }
-  ]
+ "id": 15821,
+ "name": "Bitdefender Small Office Security 1-Year / 5-Device",
+ "sku": "15821",
+ "type": "simple",
+ "description": "<h2>Bitdefender Small Office Security 1-Year / 5-Device</h2>\n<p>Bitdefender Small Office Security brings business-grade antivirus and endpoint protection to small teams.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Centralized protection for up to the licensed devices</li>\n  <li>Advanced Threat Defense against sophisticated attacks</li>\n  <li>Ransomware remediation and rollback</li>\n  <li>Lightweight agent that won’t slow work PCs</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Bitdefender Small Office Security 1-Year / 5-Device</strong> — Bitdefender Small Office Security brings business-grade antivirus and endpoint protection to small teams.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "89.99",
+ "regularPrice": "129.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/Bitdefender-Small-Office-Security.png",
+   "alt": "Bitdefender Small Office Security 1-Year / 5-Device – USA/Canada",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "business",
+  "bitdefender"
+ ],
+ "tags": [
+  "bitdefender-5-devices",
+  "bitdefender-business-suite",
+  "bitdefender-for-business",
+  "bitdefender-small-office-security",
+  "bitdefender-small-office-security-1-year-5-device-global",
+  "bitdefender-small-office-security-1-year-5-device-usa-canada",
+  "bitdefender-usa",
+  "data-protection",
+  "small-office-antivirus"
+ ],
+ "brands": [
+  "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 10 Device",
+   "url": "/product/bitdefender-small-office-security-1-year-10-device-usa-canada/",
+   "price": "99.99"
+  },
+  {
+   "label": "1 Year 20 Devices",
+   "url": "/product/bitdefender-small-office-security-1year-20seat-new/",
+   "price": "224.99"
+  },
+  {
+   "label": "2 Year 5 Devices",
+   "url": "/product/bitdefender-small-office-security-2year-5seat-new/",
+   "price": "152.99"
+  },
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/bitdefender-small-office-security-2year-10seat-new/",
+   "price": "224.99"
+  },
+  {
+   "label": "2 Year 20 Devices",
+   "url": "/product/bitdefender-small-office-security-2year-20seat-new/",
+   "price": "359.99"
+  }
+ ]
 }

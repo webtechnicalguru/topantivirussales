@@ -1,48 +1,49 @@
 {
-  "id": 17760,
-  "name": "Norton 360 Deluxe 2026 – 1-Year / 5-Device",
-  "sku": "17760",
-  "type": "simple",
-  "description": "<h2>Norton 360 Deluxe 2026 – 1-Year / 5-Device</h2>\n<p>Norton 360 Deluxe is Norton’s premium home security suite with antivirus, VPN, password manager, and cloud backup.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus and malware protection</li>\n  <li>Norton Secure VPN included</li>\n  <li>Password Manager generates and stores passwords</li>\n  <li>50 GB cloud backup for your files</li>\n  <li>Dark Web Monitoring alerts you to leaked data</li>\n  <li>PC SafeCam blocks unauthorized webcam access</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Norton 360 Deluxe 2026 – 1-Year / 5-Device</strong> — Norton 360 Deluxe is Norton’s premium home security suite with antivirus, VPN, password manager, and cloud backup.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "79.99",
-  "regularPrice": "129.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "19 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2026/01/norton-306-deluxe-2026-1.png",
-      "alt": "Norton 360 Deluxe 2026",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "norton"
-  ],
-  "tags": [
-    "antivirus-software-2026",
-    "digital-antivirus-license",
-    "firewall-protection",
-    "internet-security",
-    "multi-device-antivirus",
-    "norton-360-deluxe-2026",
-    "norton-antivirus",
-    "norton-deluxe",
-    "norton-vpn",
-    "usa-canada-license"
-  ],
-  "brands": [
-    "norton"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 3 Device",
-      "url": "/product/norton-360-deluxe-2026/",
-      "price": "69.99"
-    }
-  ]
+ "id": 17760,
+ "name": "Norton 360 Deluxe 2026 – 1-Year / 5-Device",
+ "sku": "17760",
+ "type": "simple",
+ "description": "<h2>Norton 360 Deluxe 2026 – 1-Year / 5-Device</h2>\n<p>Norton 360 Deluxe is Norton’s premium home security suite with antivirus, VPN, password manager, and cloud backup.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus and malware protection</li>\n  <li>Norton Secure VPN included</li>\n  <li>Password Manager generates and stores passwords</li>\n  <li>50 GB cloud backup for your files</li>\n  <li>Dark Web Monitoring alerts you to leaked data</li>\n  <li>PC SafeCam blocks unauthorized webcam access</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Norton 360 Deluxe 2026 – 1-Year / 5-Device</strong> — Norton 360 Deluxe is Norton’s premium home security suite with antivirus, VPN, password manager, and cloud backup.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "79.99",
+ "regularPrice": "129.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "19 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2026/01/norton-306-deluxe-2026-1.png",
+   "alt": "Norton 360 Deluxe 2026",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "norton"
+ ],
+ "tags": [
+  "antivirus-software-2026",
+  "digital-antivirus-license",
+  "firewall-protection",
+  "internet-security",
+  "multi-device-antivirus",
+  "norton-360-deluxe-2026",
+  "norton-antivirus",
+  "norton-deluxe",
+  "norton-vpn",
+  "usa-canada-license"
+ ],
+ "brands": [
+  "norton"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 3 Device",
+   "url": "/product/norton-360-deluxe-2026/",
+   "price": "69.99"
+  }
+ ]
 }

@@ -1,42 +1,43 @@
 {
-  "id": 16916,
-  "name": "iolo System Mechanic Pro – 1-Year / 10-PC (Digital License)",
-  "sku": "16916",
-  "type": "simple",
-  "description": "<h2>iolo System Mechanic Pro – 1-Year / 10-PC</h2>\n<p>iolo System Mechanic Pro cleans, optimizes, and repairs your PC to restore speed and stability.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Deep registry and junk file cleaning</li>\n  <li>Driver updates for hardware compatibility</li>\n  <li>Startup and process management</li>\n  <li>Security and privacy tools included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>iolo System Mechanic Pro – 1-Year / 10-PC</strong> — iolo System Mechanic Pro cleans, optimizes, and repairs your PC to restore speed and stability.</p>\n<p>Digital license for 1 Year covering 10-PCs. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "89.99",
-  "regularPrice": "169.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "16 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2025/10/iolo_system_mechanic_pro-e1761691121784.png",
-      "alt": "iolo System Mechanic Pro – 1-Year / 10-PC",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "iolo"
-  ],
-  "tags": [
-    "antivirus-for-pc",
-    "iolo-software",
-    "iolo-system-mechanic",
-    "iolo-system-mechanic-pro-1-year-10-pc",
-    "pc-cleaner",
-    "pc-optimizer",
-    "registry-repair",
-    "speed-up-windows",
-    "system-booster",
-    "system-mechanic-pro"
-  ],
-  "brands": [
-    "iolo"
-  ],
-  "variants": []
+ "id": 16916,
+ "name": "iolo System Mechanic Pro – 1-Year / 10-PC (Digital License)",
+ "sku": "16916",
+ "type": "simple",
+ "description": "<h2>iolo System Mechanic Pro – 1-Year / 10-PC</h2>\n<p>iolo System Mechanic Pro cleans, optimizes, and repairs your PC to restore speed and stability.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Deep registry and junk file cleaning</li>\n  <li>Driver updates for hardware compatibility</li>\n  <li>Startup and process management</li>\n  <li>Security and privacy tools included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>iolo System Mechanic Pro – 1-Year / 10-PC</strong> — iolo System Mechanic Pro cleans, optimizes, and repairs your PC to restore speed and stability.</p>\n<p>Digital license for 1 Year covering 10-PCs. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "89.99",
+ "regularPrice": "169.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "16 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2025/10/iolo_system_mechanic_pro-e1761691121784.png",
+   "alt": "iolo System Mechanic Pro – 1-Year / 10-PC",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "iolo"
+ ],
+ "tags": [
+  "antivirus-for-pc",
+  "iolo-software",
+  "iolo-system-mechanic",
+  "iolo-system-mechanic-pro-1-year-10-pc",
+  "pc-cleaner",
+  "pc-optimizer",
+  "registry-repair",
+  "speed-up-windows",
+  "system-booster",
+  "system-mechanic-pro"
+ ],
+ "brands": [
+  "iolo"
+ ],
+ "variants": []
 }

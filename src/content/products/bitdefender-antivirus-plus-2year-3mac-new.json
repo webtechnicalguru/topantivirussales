@@ -1,0 +1,49 @@
+{
+ "name": "Bitdefender Antivirus for Mac 2-Year / 3-Mac (Digital License)",
+ "sku": "301004009-EN-USC",
+ "type": "simple",
+ "description": "<h2>Bitdefender Antivirus for Mac 2-Year / 3-Mac (Digital License)</h2>\n<p><strong>Bitdefender Antivirus for Mac</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Protects your smartphone or tablet against malware, spyware and phishing</li>\n  <li>Blocks malicious apps, unsafe websites and intrusive ads</li>\n  <li>Anti-theft features help locate or lock a lost device</li>\n  <li>Lightweight app with minimal battery impact</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Year</li>\n  <li><strong>Coverage:</strong> 3 Mac</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Bitdefender Antivirus for Mac 2-Year / 3-Mac</strong> — Bitdefender Antivirus for Mac digital license for 2 Year / 3 Mac.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "80.99",
+ "regularPrice": "89.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/bitdefender-antivirus-plus-2year-3mac-new.png",
+   "alt": "Bitdefender Antivirus for Mac 2-Year / 3-Mac (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "bitdefender",
+  "home-users"
+ ],
+ "tags": [
+  "bitdefender-antivirus-for-mac"
+ ],
+ "brands": [
+  "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "2 Year 1 Macs",
+   "url": "/product/bitdefender-antivirus-plus-2year-1mac-new/",
+   "price": "53.99"
+  },
+  {
+   "label": "1 Year 1 Macs",
+   "url": "/product/bitdefender-antivirus-for-mac-1-year-1-mac-usa-canada/",
+   "price": "69.99"
+  },
+  {
+   "label": "1 Year 3 Macs",
+   "url": "/product/bitdefender-antivirus-for-mac-1-year-3-mac-usa-canada/",
+   "price": "69.99"
+  }
+ ]
+}

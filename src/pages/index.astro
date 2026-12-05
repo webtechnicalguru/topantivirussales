@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
 import categories from '../data/categories.json';
+import brands from '../data/brands.json';
 
 const products = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
 
@@ -23,6 +24,7 @@ const minis = [
   { icon: '🛡', label: 'Antivirus', sub: 'All major brands', href: '/shop/' },
   { icon: '🔐', label: 'VPN & Privacy', sub: 'Secure browsing', href: '/deals/' },
   { icon: '⚙', label: 'Tune-Up Tools', sub: 'Speed up your PC', href: '/shop/' },
+  { icon: '🏢', label: 'Business', sub: 'Team & company licenses', href: '/product-category/business/' },
 ];
 const totalProducts = products.length;
 ---
@@ -41,7 +43,7 @@ const totalProducts = products.length;
         <div class="hero-stats">
           <div class="stat"><b>{totalProducts}+</b><span>Software products</span></div>
           <div class="stat"><b>~15 min</b><span>Avg. delivery time</span></div>
-          <div class="stat"><b>16</b><span>Top brands</span></div>
+          <div class="stat"><b>{brands.length}+</b><span>Top brands</span></div>
           <div class="stat"><b>100%</b><span>Digital delivery</span></div>
         </div>
       </div>
@@ -238,6 +240,15 @@ const totalProducts = products.length;
         <p>Region-appropriate licenses for North American customers.</p>
       </div>
     </div>
+  </section>
+
+  <!-- RESELLER TRUST -->
+  <section class="section" style="padding-top:0">
+    <a class="reseller-strip" href="/about-us-3/">
+      <span class="rs-badge">✓ Authorized Reseller</span>
+      <span>Verified software license reseller — genuine keys, transparent pricing, full business disclosure.</span>
+      <span class="rs-link">View certificate →</span>
+    </a>
   </section>
 
   <!-- CTA -->

@@ -1,40 +1,41 @@
 {
-  "id": 17805,
-  "name": "System Mechanic Ultimate Defense – 1-Year / 5-Device",
-  "sku": "17805",
-  "type": "simple",
-  "description": "<h2>System Mechanic Ultimate Defense – 1-Year / 5-Device</h2>\n<p>System Mechanic Ultimate Defense combines iolo’s PC optimization suite with premium antivirus protection.</p>\n<h3>Key features</h3>\n<ul>\n  <li>System Mechanic optimization tools for a faster PC</li>\n  <li>AntiVirus and AntiSpyware real-time protection</li>\n  <li>System Shield blocks malicious downloads</li>\n  <li>Driver updates and registry cleaning included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>System Mechanic Ultimate Defense – 1-Year / 5-Device</strong> — System Mechanic Ultimate Defense combines iolo’s PC optimization suite with premium antivirus protection.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "69.99",
-  "regularPrice": "104.90",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2026/01/system-mechanic-ultimate-defense-1.jpg",
-      "alt": "System Mechanic Ultimate Defense",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "iolo"
-  ],
-  "tags": [
-    "antivirus-with-cleanup-tools",
-    "digital-security-license",
-    "malware-protection-software",
-    "multi-device-security",
-    "pc-optimization-software",
-    "system-mechanic-ultimate-defense",
-    "usa-canada-software",
-    "windows-performance-booster"
-  ],
-  "brands": [
-    "iolo"
-  ],
-  "variants": []
+ "id": 17805,
+ "name": "System Mechanic Ultimate Defense – 1-Year / 5-Device",
+ "sku": "17805",
+ "type": "simple",
+ "description": "<h2>System Mechanic Ultimate Defense – 1-Year / 5-Device</h2>\n<p>System Mechanic Ultimate Defense combines iolo’s PC optimization suite with premium antivirus protection.</p>\n<h3>Key features</h3>\n<ul>\n  <li>System Mechanic optimization tools for a faster PC</li>\n  <li>AntiVirus and AntiSpyware real-time protection</li>\n  <li>System Shield blocks malicious downloads</li>\n  <li>Driver updates and registry cleaning included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 5-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>System Mechanic Ultimate Defense – 1-Year / 5-Device</strong> — System Mechanic Ultimate Defense combines iolo’s PC optimization suite with premium antivirus protection.</p>\n<p>Digital license for 1 Year covering 5-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "69.99",
+ "regularPrice": "104.90",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2026/01/system-mechanic-ultimate-defense-1.jpg",
+   "alt": "System Mechanic Ultimate Defense",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "iolo"
+ ],
+ "tags": [
+  "antivirus-with-cleanup-tools",
+  "digital-security-license",
+  "malware-protection-software",
+  "multi-device-security",
+  "pc-optimization-software",
+  "system-mechanic-ultimate-defense",
+  "usa-canada-software",
+  "windows-performance-booster"
+ ],
+ "brands": [
+  "iolo"
+ ],
+ "variants": []
 }

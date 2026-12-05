@@ -1,40 +1,41 @@
 {
-  "id": 16895,
-  "name": "Microsoft Office Home 2024 – 1-Device (Digital License)",
-  "sku": "16895",
-  "type": "simple",
-  "description": "<h2>Microsoft Office Home 2024 – 1-Device</h2>\n<p>Microsoft Office Home 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote for one device — a one-time purchase with no subscription.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Full desktop Office apps for home use</li>\n  <li>One-time purchase — yours forever</li>\n  <li>Install on 1 device (PC or Mac)</li>\n  <li>1TB OneDrive cloud storage included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1-Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Microsoft Office Home 2024 – 1-Device</strong> — Microsoft Office Home 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote for one device — a one-time purchase with no subscription.</p>\n<p>Perpetual license covering 1-Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "219.99",
-  "regularPrice": "249.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "20 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2025/10/Office-Home-2024-e1761688876977.png",
-      "alt": "Microsoft Office Home 2024 – 1-Device",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "microsoft"
-  ],
-  "tags": [
-    "microsoft-office-2024",
-    "microsoft-office-for-mac",
-    "microsoft-office-home-2024-1-device",
-    "microsoft-office-lifetime-license",
-    "microsoft-word-excel-powerpoint",
-    "office-2024-download",
-    "office-2024-license",
-    "office-home-2024"
-  ],
-  "brands": [
-    "microsoft"
-  ],
-  "variants": []
+ "id": 16895,
+ "name": "Microsoft Office Home 2024 – 1-Device (Digital License)",
+ "sku": "16895",
+ "type": "simple",
+ "description": "<h2>Microsoft Office Home 2024 – 1-Device</h2>\n<p>Microsoft Office Home 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote for one device — a one-time purchase with no subscription.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Full desktop Office apps for home use</li>\n  <li>One-time purchase — yours forever</li>\n  <li>Install on 1 device (PC or Mac)</li>\n  <li>1TB OneDrive cloud storage included</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> Perpetual license</li>\n  <li><strong>Coverage:</strong> 1-Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Microsoft Office Home 2024 – 1-Device</strong> — Microsoft Office Home 2024 includes Word, Excel, PowerPoint, Outlook, and OneNote for one device — a one-time purchase with no subscription.</p>\n<p>Perpetual license covering 1-Device. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "219.99",
+ "regularPrice": "249.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2025/10/Office-Home-2024-e1761688876977.png",
+   "alt": "Microsoft Office Home 2024 – 1-Device",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "microsoft"
+ ],
+ "tags": [
+  "microsoft-office-2024",
+  "microsoft-office-for-mac",
+  "microsoft-office-home-2024-1-device",
+  "microsoft-office-lifetime-license",
+  "microsoft-word-excel-powerpoint",
+  "office-2024-download",
+  "office-2024-license",
+  "office-home-2024"
+ ],
+ "brands": [
+  "microsoft"
+ ],
+ "variants": []
 }

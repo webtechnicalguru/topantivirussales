@@ -1,45 +1,51 @@
 {
-  "id": 17038,
-  "name": "McAfee AntiVirus – 1-Year / 1-PC (Digital License)",
-  "sku": "17038",
-  "type": "simple",
-  "description": "<h2>McAfee AntiVirus – 1-Year / 1-PC</h2>\n<p>McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus scanning</li>\n  <li>Detects viruses, trojans, and spyware</li>\n  <li>Lightweight protection that stays out of your way</li>\n  <li>Quick and full system scans</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>McAfee AntiVirus – 1-Year / 1-PC</strong> — McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<p>Digital license for 1 Year covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "39.99",
-  "regularPrice": "69.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "13 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2025/11/McAfee.jpg",
-      "alt": "McAfee AntiVirus - 1-Year / 1-PC",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "mcafee"
-  ],
-  "tags": [
-    "antivirus-for-pc",
-    "mcafee-1-year-license",
-    "mcafee-antivirus",
-    "mcafee-antivirus-1-year-1-pc",
-    "mcafee-security-software",
-    "pc-protection-software",
-    "virus-protection"
-  ],
-  "brands": [
-    "mcafee"
-  ],
-  "variants": [
-    {
-      "label": "3 Year 1 PC",
-      "url": "/product/mcafee-antivirus-3-year-1-pc/",
-      "price": "59.99"
-    }
-  ]
+ "id": 17038,
+ "name": "McAfee AntiVirus – 1-Year / 1-PC (Digital License)",
+ "sku": "17038",
+ "type": "simple",
+ "description": "<h2>McAfee AntiVirus – 1-Year / 1-PC</h2>\n<p>McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus scanning</li>\n  <li>Detects viruses, trojans, and spyware</li>\n  <li>Lightweight protection that stays out of your way</li>\n  <li>Quick and full system scans</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>McAfee AntiVirus – 1-Year / 1-PC</strong> — McAfee AntiVirus provides essential real-time malware protection for your PC.</p>\n<p>Digital license for 1 Year covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "39.99",
+ "regularPrice": "69.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "13 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2025/11/McAfee.jpg",
+   "alt": "McAfee AntiVirus - 1-Year / 1-PC",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "mcafee"
+ ],
+ "tags": [
+  "antivirus-for-pc",
+  "mcafee-1-year-license",
+  "mcafee-antivirus",
+  "mcafee-antivirus-1-year-1-pc",
+  "mcafee-security-software",
+  "pc-protection-software",
+  "virus-protection"
+ ],
+ "brands": [
+  "mcafee"
+ ],
+ "variants": [
+  {
+   "label": "3 Year 1 PC",
+   "url": "/product/mcafee-antivirus-3-year-1-pc/",
+   "price": "59.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/mcafee-antivirus-plus-1year-10device-in/",
+   "price": "58.49"
+  }
+ ]
 }

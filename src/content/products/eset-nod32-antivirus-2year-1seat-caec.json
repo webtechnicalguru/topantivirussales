@@ -1,0 +1,124 @@
+{
+ "name": "ESET NOD32 Antivirus Home 2-Year / 1-Device (Digital License)",
+ "sku": "EAVH-N2-01-CAEC",
+ "type": "simple",
+ "description": "<h2>ESET NOD32 Antivirus Home 2-Year / 1-Device (Digital License)</h2>\n<p><strong>ESET NOD32 Antivirus Home</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus engine blocks viruses, ransomware, spyware and phishing</li>\n  <li>Real-time protection scans files, downloads, emails and removable media</li>\n  <li>Safe browsing and anti-fraud tools warn about malicious websites</li>\n  <li>Automatic updates keep protection current against the latest threats</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Year</li>\n  <li><strong>Coverage:</strong> 1 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>ESET NOD32 Antivirus Home 2-Year / 1-Device</strong> — ESET NOD32 Antivirus Home digital license for 2 Year / 1 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the Canada region.</p>",
+ "price": "53.99",
+ "regularPrice": "59.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/eset-nod32-antivirus-2year-1seat-caec.png",
+   "alt": "ESET NOD32 Antivirus Home 2-Year / 1-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "eset",
+  "home-users"
+ ],
+ "tags": [
+  "eset-nod32-antivirus-home"
+ ],
+ "brands": [
+  "eset"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/eset-nod32-antivirus-1year-10seat-caec/",
+   "price": "76.49"
+  },
+  {
+   "label": "2 Years 1 Devices",
+   "url": "/product/eset-nod32-antivirus-2year-1seat-usax/",
+   "price": "53.99"
+  },
+  {
+   "label": "2 Year 3 Devices",
+   "url": "/product/eset-nod32-antivirus-2year-3seat-new-caec/",
+   "price": "80.99"
+  },
+  {
+   "label": "2 Years 3 Devices",
+   "url": "/product/eset-nod32-antivirus-2year-3seat-usax/",
+   "price": "80.99"
+  },
+  {
+   "label": "2 Years 5 Devices",
+   "url": "/product/eset-nod32-antivirus-2year-5seat-usax/",
+   "price": "107.99"
+  },
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/eset-nod32-antivirus-2year-10seat-caec/",
+   "price": "152.99"
+  },
+  {
+   "label": "2 Years 10 Devices",
+   "url": "/product/eset-nod32-antivirus-2year-10seat-usax/",
+   "price": "152.99"
+  },
+  {
+   "label": "3 Year 1 Devices",
+   "url": "/product/eset-nod32-antivirus-3year-1seat-caec/",
+   "price": "71.98"
+  },
+  {
+   "label": "3 Years 1 Devices",
+   "url": "/product/eset-nod32-antivirus-3year-1seat-usax/",
+   "price": "71.98"
+  },
+  {
+   "label": "2 Year 5 Devices",
+   "url": "/product/eset-nod32-antivirus-2year-5seat-new-caec/",
+   "price": "107.99"
+  },
+  {
+   "label": "3 Year 3 Devices",
+   "url": "/product/eset-nod32-antivirus-3year-3seat-new-caec/",
+   "price": "107.98"
+  },
+  {
+   "label": "3 Year 10 Devices",
+   "url": "/product/eset-nod32-antivirus-3year-10seat-caec/",
+   "price": "229.49"
+  },
+  {
+   "label": "3 Year 5 Devices",
+   "url": "/product/eset-nod32-antivirus-3year-5seat-new-caec/",
+   "price": "143.98"
+  },
+  {
+   "label": "3 Years 3 Devices",
+   "url": "/product/eset-nod32-antivirus-3year-3seat-usax/",
+   "price": "107.98"
+  },
+  {
+   "label": "3 Years 10 Devices",
+   "url": "/product/eset-nod32-antivirus-3year-10seat-usax/",
+   "price": "229.49"
+  },
+  {
+   "label": "1 Year 1 Devices",
+   "url": "/product/eset-nod32-antivirus-home-1-year-1-device-usa-canada/",
+   "price": "29.99"
+  },
+  {
+   "label": "1 Year 3 Devices",
+   "url": "/product/eset-nod32-antivirus-home-1-year-3-device-usa-canada/",
+   "price": "39.99"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/eset-nod32-antivirus-home-1-year-5-device-usa-canada/",
+   "price": "49.99"
+  }
+ ]
+}

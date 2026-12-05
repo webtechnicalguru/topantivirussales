@@ -1,48 +1,49 @@
 {
-  "id": 16844,
-  "name": "Avast Internet Security 2-Years / 3-PC (Digital License)",
-  "sku": "16844",
-  "type": "simple",
-  "description": "<h2>Avast Internet Security 2-Years / 3-PC</h2>\n<p>Avast Internet Security delivers full antivirus protection plus a firewall and secure browser for safer online activity.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus and anti-malware engine</li>\n  <li>Two-way firewall monitors inbound and outbound traffic</li>\n  <li>Secure browser with built-in password protection</li>\n  <li>Blocks malicious downloads and phishing sites</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 3-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>Avast Internet Security 2-Years / 3-PC</strong> — Avast Internet Security delivers full antivirus protection plus a firewall and secure browser for safer online activity.</p>\n<p>Digital license for 2 Years covering 3-PCs. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "59.99",
-  "regularPrice": "149.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "15 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2025/10/Avast-Internet-Security-2017-500x500-1-e1761595386640.png",
-      "alt": "Avast Internet Security 2-Years / 3-PC",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "avast"
-  ],
-  "tags": [
-    "avast-3-pc-antivirus",
-    "avast-antivirus",
-    "avast-internet-security",
-    "avast-internet-security-2-years-3-pc",
-    "avast-internet-security-license",
-    "avast-protection",
-    "avast-subscription",
-    "best-antivirus-software",
-    "internet-security-suite",
-    "online-virus-protection"
-  ],
-  "brands": [
-    "avast"
-  ],
-  "variants": [
-    {
-      "label": "2 Years 5 PC",
-      "url": "/product/avast-internet-security-2-years-5-pc/",
-      "price": "69.99"
-    }
-  ]
+ "id": 16844,
+ "name": "Avast Internet Security 2-Years / 3-PC (Digital License)",
+ "sku": "16844",
+ "type": "simple",
+ "description": "<h2>Avast Internet Security 2-Years / 3-PC</h2>\n<p>Avast Internet Security delivers full antivirus protection plus a firewall and secure browser for safer online activity.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus and anti-malware engine</li>\n  <li>Two-way firewall monitors inbound and outbound traffic</li>\n  <li>Secure browser with built-in password protection</li>\n  <li>Blocks malicious downloads and phishing sites</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 3-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Internet Security 2-Years / 3-PC</strong> — Avast Internet Security delivers full antivirus protection plus a firewall and secure browser for safer online activity.</p>\n<p>Digital license for 2 Years covering 3-PCs. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "59.99",
+ "regularPrice": "149.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "15 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2025/10/Avast-Internet-Security-2017-500x500-1-e1761595386640.png",
+   "alt": "Avast Internet Security 2-Years / 3-PC",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "avast"
+ ],
+ "tags": [
+  "avast-3-pc-antivirus",
+  "avast-antivirus",
+  "avast-internet-security",
+  "avast-internet-security-2-years-3-pc",
+  "avast-internet-security-license",
+  "avast-protection",
+  "avast-subscription",
+  "best-antivirus-software",
+  "internet-security-suite",
+  "online-virus-protection"
+ ],
+ "brands": [
+  "avast"
+ ],
+ "variants": [
+  {
+   "label": "2 Years 5 PC",
+   "url": "/product/avast-internet-security-2-years-5-pc/",
+   "price": "69.99"
+  }
+ ]
 }

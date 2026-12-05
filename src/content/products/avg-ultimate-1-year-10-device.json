@@ -1,68 +1,74 @@
 {
-  "id": 15767,
-  "name": "AVG Ultimate 1-Year / 10-Device (Digital License)",
-  "sku": "15767",
-  "type": "simple",
-  "description": "<h2>AVG Ultimate 1-Year / 10-Device</h2>\n<p>AVG Ultimate is the all-in-one security suite that bundles award-winning antivirus with a VPN, a system tune-up tool, and anti-tracking protection in a single license.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Advanced antivirus protection against viruses, ransomware, and malware</li>\n  <li>Secure VPN for private, encrypted browsing on public Wi-Fi</li>\n  <li>AntiTrack technology blocks browser fingerprinting and ad tracking</li>\n  <li>TuneUp tools clean junk files and keep your PC running fast</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
-  "shortDescription": "<p><strong>AVG Ultimate 1-Year / 10-Device</strong> — AVG Ultimate is the all-in-one security suite that bundles award-winning antivirus with a VPN, a system tune-up tool, and anti-tracking protection in a single license.</p>\n<p>Digital license for 1 Year covering 10-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
-  "price": "79.99",
-  "regularPrice": "129.99",
-  "salePrice": null,
-  "onSale": true,
-  "currency": "USD",
-  "stockText": "17 in stock",
-  "inStock": true,
-  "images": [
-    {
-      "src": "/uploads/2023/05/AVG-Ultimate-1.jpg",
-      "alt": "AVG Ultimate 1-Year / 10-Device",
-      "width": null,
-      "height": null
-    }
-  ],
-  "categories": [
-    "avg"
-  ],
-  "tags": [
-    "avg-internet-security",
-    "avg-performance-optimizer",
-    "avg-security-suite",
-    "avg-tuneup",
-    "avg-ultimate",
-    "avg-ultimate-1-year-10-device",
-    "avg-usa-license",
-    "best-antivirus-2025",
-    "family-device-protection",
-    "multi-device-antivirus"
-  ],
-  "brands": [
-    "avg"
-  ],
-  "variants": [
-    {
-      "label": "1 Year 1 PC",
-      "url": "/product/avg-ultimate-1-year-1-pc/",
-      "price": "59.99"
-    },
-    {
-      "label": "1 Year 2 Devices",
-      "url": "/product/avg-ultimate-1-year-2-devices-digital-license/",
-      "price": "79.99"
-    },
-    {
-      "label": "2 Years 1 PC",
-      "url": "/product/avg-ultimate-2-years-1-pc/",
-      "price": "99.99"
-    },
-    {
-      "label": "2 Years 10 Device",
-      "url": "/product/avg-ultimate-2-years-10-device/",
-      "price": "99.99"
-    },
-    {
-      "label": "3 Years 10 Device",
-      "url": "/product/avg-ultimate-3-years-10-device/",
-      "price": "149.99"
-    }
-  ]
+ "id": 15767,
+ "name": "AVG Ultimate 1-Year / 10-Device (Digital License)",
+ "sku": "15767",
+ "type": "simple",
+ "description": "<h2>AVG Ultimate 1-Year / 10-Device</h2>\n<p>AVG Ultimate is the all-in-one security suite that bundles award-winning antivirus with a VPN, a system tune-up tool, and anti-tracking protection in a single license.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Advanced antivirus protection against viruses, ransomware, and malware</li>\n  <li>Secure VPN for private, encrypted browsing on public Wi-Fi</li>\n  <li>AntiTrack technology blocks browser fingerprinting and ad tracking</li>\n  <li>TuneUp tools clean junk files and keep your PC running fast</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>AVG Ultimate 1-Year / 10-Device</strong> — AVG Ultimate is the all-in-one security suite that bundles award-winning antivirus with a VPN, a system tune-up tool, and anti-tracking protection in a single license.</p>\n<p>Digital license for 1 Year covering 10-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
+ "price": "79.99",
+ "regularPrice": "129.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "17 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/2023/05/AVG-Ultimate-1.jpg",
+   "alt": "AVG Ultimate 1-Year / 10-Device",
+   "width": null,
+   "height": null
+  }
+ ],
+ "categories": [
+  "home-users",
+  "avg"
+ ],
+ "tags": [
+  "avg-internet-security",
+  "avg-performance-optimizer",
+  "avg-security-suite",
+  "avg-tuneup",
+  "avg-ultimate",
+  "avg-ultimate-1-year-10-device",
+  "avg-usa-license",
+  "best-antivirus-2025",
+  "family-device-protection",
+  "multi-device-antivirus"
+ ],
+ "brands": [
+  "avg"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avg-ultimate-1-year-1-pc/",
+   "price": "59.99"
+  },
+  {
+   "label": "1 Year 2 Devices",
+   "url": "/product/avg-ultimate-1-year-2-devices-digital-license/",
+   "price": "79.99"
+  },
+  {
+   "label": "2 Years 1 PC",
+   "url": "/product/avg-ultimate-2-years-1-pc/",
+   "price": "99.99"
+  },
+  {
+   "label": "2 Years 10 Device",
+   "url": "/product/avg-ultimate-2-years-10-device/",
+   "price": "99.99"
+  },
+  {
+   "label": "3 Years 10 Device",
+   "url": "/product/avg-ultimate-3-years-10-device/",
+   "price": "149.99"
+  },
+  {
+   "label": "3 Years 1 PC",
+   "url": "/product/avg-ultimate-3-years-1-pc/",
+   "price": "197.99"
+  }
+ ]
 }
