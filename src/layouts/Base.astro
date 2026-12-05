@@ -216,6 +216,7 @@ const footerCols = [
         </div>
         <form class="fn-form" id="news-form" novalidate>
           <input type="email" id="news-email" placeholder="Your email address" required autocomplete="email" />
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden" />
           <button type="submit">Get 5% Off</button>
         </form>
         <p class="fn-msg" id="news-msg"></p>
@@ -257,6 +258,7 @@ const footerCols = [
       <p class="exit-sub">Enter your email and we'll send your discount code instantly — use it at checkout.</p>
       <form id="exit-form" novalidate>
         <input type="email" id="exit-email" placeholder="Your email address" required autocomplete="email" />
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden" />
         <button type="submit" id="exit-submit">Get My 5% Off</button>
       </form>
       <p class="exit-msg" id="exit-msg"></p>
@@ -266,6 +268,7 @@ const footerCols = [
 
   <script src="/cart.js" defer></script>
   <script is:inline>
+    window.__tasTs = Date.now();
     // Exit-intent discount modal — once per session. Never interrupt
     // checkout or post-purchase pages.
     (function () {
@@ -312,7 +315,7 @@ const footerCols = [
         fetch('/api/discount', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
+          body: JSON.stringify({ email: email, website: (document.querySelector('#exit-form [name=website]') || {}).value || '', ts: window.__tasTs || 0 })
         }).then(function (r) { return r.json(); })
           .then(function (o) {
             if (o.ok) {
@@ -382,7 +385,7 @@ const footerCols = [
         fetch('/api/discount', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
+          body: JSON.stringify({ email: email, website: (form.querySelector('[name=website]') || {}).value || '', ts: window.__tasTs || 0 })
         }).then(function (r) { return r.json(); })
           .then(function (o) {
             if (o.ok) {

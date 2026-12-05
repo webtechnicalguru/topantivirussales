@@ -16,20 +16,33 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
     const email = String(body.email || '').trim().toLowerCase();
+
+    // Honeypot — bots fill the hidden "website" field; pretend success, do nothing.
+    if (body.website && String(body.website).trim()) return json({ ok: true, code: COUPON_CODE });
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       return json({ error: 'Please enter a valid email address' }, { status: 400 });
     }
 
-    // Record the signup (lazy table creation, non-fatal if DB is down).
+    const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+
+    // Rate limit: max 5 discount emails per IP per hour, 1 per email per day.
     try {
       const { sql } = await import('../../lib/admin');
       await sql()`CREATE TABLE IF NOT EXISTS discount_signups (
         id serial PRIMARY KEY,
         email text NOT NULL,
         code text NOT NULL,
+        ip text,
         created_at timestamptz NOT NULL DEFAULT now()
       )`;
-      await sql()`INSERT INTO discount_signups (email, code) VALUES (${email}, ${COUPON_CODE})`;
+      await sql()`ALTER TABLE discount_signups ADD COLUMN IF NOT EXISTS ip text`;
+      const [{ ipCount }] = await sql()`SELECT COUNT(*)::int AS "ipCount" FROM discount_signups WHERE ip = ${ip} AND created_at > NOW() - INTERVAL '1 hour'`;
+      const [{ emailCount }] = await sql()`SELECT COUNT(*)::int AS "emailCount" FROM discount_signups WHERE email = ${email} AND created_at > NOW() - INTERVAL '24 hours'`;
+      if ((ipCount || 0) >= 5 || (emailCount || 0) >= 1) {
+        return json({ ok: true, code: COUPON_CODE }); // pretend success, skip email
+      }
+      await sql()`INSERT INTO discount_signups (email, code, ip) VALUES (${email}, ${COUPON_CODE}, ${ip})`;
     } catch (e) {
       console.error('discount_signups insert failed:', e);
     }
