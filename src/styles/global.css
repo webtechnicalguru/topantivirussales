@@ -346,8 +346,12 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 }
 .product-trust div { font-size: 12px; font-weight: 600; color: var(--ink-2); text-align: center; }
 .product-trust span { display: block; font-size: 19px; margin-bottom: 2px; }
-.pdp-meta-list { list-style: none; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.pdp-meta-list {
+  list-style: none; margin: 16px 0 0; padding: 16px 18px 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
 .pdp-meta-list li { display: flex; justify-content: space-between; gap: 16px; font-size: 13.5px; padding: 6px 0; }
+.pdp-meta-list li + li { border-top: 1px dashed var(--line); }
 .pdp-meta-list li span:first-child { color: var(--muted); }
 .pdp-meta-list li span:last-child, .pdp-meta-list li a { font-weight: 600; }
 
@@ -444,18 +448,49 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .sum-note { font-size: 12px; color: var(--muted); text-align: center; margin: 12px 0 0; }
 
 /* ---------- rendered content ---------- */
+.content-layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 36px; align-items: start; padding-bottom: 30px; }
+.content-main { min-width: 0; }
+.content-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 38px 44px; box-shadow: var(--shadow);
+}
+.content-side { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 18px; }
+.side-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px 24px; box-shadow: var(--shadow-sm);
+}
+.side-card h3 { font-size: 17px; margin: 0 0 10px; }
+.side-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.55; }
+.side-card-green { background: var(--brand-soft); border-color: #dcebc2; }
+.side-card-green p { color: var(--ink-2); }
+.side-btn {
+  display: block; text-align: center; background: var(--brand); color: #fff !important;
+  font-weight: 700; font-size: 14px; padding: 11px; border-radius: 10px; margin-bottom: 12px;
+  transition: background .15s;
+}
+.side-btn:hover { background: var(--brand-dark); text-decoration: none; }
+.side-link {
+  display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-2);
+  padding: 7px 0; border-bottom: 1px dashed var(--line);
+}
+.side-link:last-child { border-bottom: 0; }
+.side-link:hover { color: var(--brand-deep); text-decoration: none; }
 .content-body { font-size: 15.5px; }
 .content-body h1,.content-body h2,.content-body h3,.content-body h4 { font-family: var(--display); text-transform: uppercase; }
-.content-body h2,.content-body h3 { font-size: 22px; }
+.content-body h2 { font-size: 24px; margin: 34px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.content-body h3 { font-size: 20px; margin: 26px 0 10px; }
 .content-body h1 { font-size: 30px; }
 .content-body h4 { font-size: 18px; }
+.content-body > p:first-child, .content-card > .content-body > p:first-child { margin-top: 0; }
+.content-body p { margin: 0 0 14px; }
+.content-body ul,.content-body ol { margin: 0 0 18px; }
+.content-body li { margin-bottom: 6px; }
 .content-body img { border-radius: 10px; margin: 12px 0; }
 .content-body table { border-collapse: collapse; width: 100%; margin: 16px 0; }
 .content-body th,.content-body td { border: 1px solid var(--line); padding: 9px 13px; text-align: left; }
 .content-body th { background: #f6f8f0; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
 .content-body blockquote { border-left: 3px solid var(--brand); margin: 16px 0; padding: 4px 18px; color: var(--muted); }
 .content-body ul,.content-body ol { padding-left: 22px; }
-.content-body li { margin-bottom: 4px; }
 .content-body a { font-weight: 600; }
 .content-body hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 .content-body .btn,.content-body .button,.content-body a.button {
@@ -595,6 +630,9 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
   .acct-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
+  .content-layout { grid-template-columns: 1fr; }
+  .content-side { position: static; }
+  .content-card { padding: 26px 22px; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-card { display: none; }
   .pdp { grid-template-columns: 1fr; gap: 30px; }

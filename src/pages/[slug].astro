@@ -7,10 +7,38 @@ export function getStaticPaths() {
 }
 
 const { page } = Astro.props;
+const isPolicy = /policy|terms|disclaimer|disclosure|return|verification/i.test(page.slug);
 ---
 <Base title={`${page.title} | Top Antivirus Sales`}>
   <div class="page-head"><h1>{page.title}</h1></div>
-  <div class="content-body">
-    <Fragment set:html={page.content} />
+  <div class="content-layout">
+    <article class="content-main">
+      <div class="content-card content-body">
+        <Fragment set:html={page.content} />
+      </div>
+    </article>
+    <aside class="content-side">
+      <div class="side-card">
+        <h3>💬 Need Help?</h3>
+        <p>Questions about your order, a license, or this page? Our team is happy to help.</p>
+        <a class="side-btn" href="/contact-us/">Contact Us</a>
+        <a class="side-link" href="tel:+18449667866">📞 +1 (844) 966-7866</a>
+        <a class="side-link" href="mailto:contact@topantivirussales.com">✉️ contact@topantivirussales.com</a>
+      </div>
+      <div class="side-card">
+        <h3>📦 Quick Links</h3>
+        <a class="side-link" href="/how-digital-delivery-works/">How Digital Delivery Works</a>
+        <a class="side-link" href="/return-policy/">Refund &amp; Return Policy</a>
+        <a class="side-link" href="/faqs/">Frequently Asked Questions</a>
+        <a class="side-link" href="/deals/">Browse Current Deals</a>
+        <a class="side-link" href="/shop/">Shop All Products</a>
+      </div>
+      {isPolicy && (
+        <div class="side-card side-card-green">
+          <h3>🛡️ Independent Reseller</h3>
+          <p>Top Antivirus Sales is an independent online software license reseller — not the manufacturer or official support department of the software brands we sell.</p>
+        </div>
+      )}
+    </aside>
   </div>
 </Base>
