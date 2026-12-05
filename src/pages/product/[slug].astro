@@ -94,7 +94,7 @@ const jsonLd = {
   },
 };
 ---
-<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || plainLong || `${p.name} — digital license, instant email delivery.`).slice(0, 155)}>
+<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || plainLong || `${p.name} — digital license, instant email delivery.`).slice(0, 155)} ogImage={img?.src}>
   <nav class="crumbs">
     <a href="/">Home</a> / <a href="/shop/">Shop</a>
     {cat && <> / <a href={cat.url}>{cat.name}</a></>}

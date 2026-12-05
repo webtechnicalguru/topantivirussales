@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 const all = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
 const crossSell = [...all.filter(p => p.onSale), ...all.filter(p => !p.onSale)].slice(0, 4);
 ---
-<Base title="Order Confirmed | Top Antivirus Sales">
+<Base title="Order Confirmed | Top Antivirus Sales" noindex={true}>
   <div class="page-head"><h1>Thank You for Your Order</h1></div>
   <div class="content-body">
     <div id="order-status">

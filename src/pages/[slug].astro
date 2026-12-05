@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const isPolicy = /policy|terms|disclaimer|disclosure|return|verification/i.test(page.slug);
 ---
-<Base title={`${page.title} | Top Antivirus Sales`}>
+<Base title={`${page.title} | Top Antivirus Sales`} description={`${page.title} — Top Antivirus Sales. Digital software licenses with instant email delivery and secure PayPal checkout for USA & Canada.`.slice(0, 160)}>
   <div class="page-head"><h1>{page.title}</h1></div>
   <div class="content-layout">
     <article class="content-main">

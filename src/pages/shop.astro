@@ -11,7 +11,7 @@ const onSaleCount = products.filter(p => p.onSale).length;
 const catCounts = new Map<string, number>();
 for (const p of products) for (const c of p.categories) catCounts.set(c, (catCounts.get(c) || 0) + 1);
 ---
-<Base title={`Shop — ${products.length} Antivirus & Security Products | Top Antivirus Sales`}>
+<Base title={`Shop — ${products.length} Antivirus & Security Products | Top Antivirus Sales`} description={`Browse ${products.length} genuine digital antivirus, VPN and security software licenses. Instant email delivery, secure PayPal checkout for USA & Canada.`}>
   <div class="page-head">
     <h1>Shop All Products</h1>
     <p class="sub">{products.length} digital software licenses — {onSaleCount} on sale. Instant email delivery.</p>
