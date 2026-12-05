@@ -61,13 +61,13 @@ for (const members of families.values()) {
     const badge = specParts(p.name || '');
     const out = `/uploads/generated/${s}.png`;
 
-    // Badge sizing: ~52% of width, font scales with image height.
-    const fontSize = Math.max(20, Math.min(64, Math.round(H * 0.11)));
-    const padX = Math.round(fontSize * 0.9), padY = Math.round(fontSize * 0.55);
-    const estW = badge.length * fontSize * 0.56 + padX * 2;
-    const badgeW = Math.min(Math.round(W * 0.6), Math.round(estW));
-    const badgeH = Math.round(fontSize * 1.85);
-    const x = Math.round(W * 0.035), y = H - badgeH - Math.round(H * 0.045);
+    // Compact badge sizing: small corner chip, ~7.5% of image height.
+    const fontSize = Math.max(15, Math.min(34, Math.round(H * 0.075)));
+    const padX = Math.round(fontSize * 0.8), padY = Math.round(fontSize * 0.45);
+    const estW = badge.length * fontSize * 0.54 + padX * 2;
+    const badgeW = Math.min(Math.round(W * 0.42), Math.round(estW));
+    const badgeH = Math.round(fontSize * 1.7);
+    const x = Math.round(W * 0.025), y = H - badgeH - Math.round(H * 0.03);
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
       <defs>

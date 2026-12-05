@@ -162,6 +162,7 @@ const jsonLd = {
           <button id="add-cart" class="btn-add-cart">Add to Cart</button>
           <button id="buy-now" class="btn-buy-now">Buy Now</button>
         </div>
+        <div id="pdp-pp" class="pp-buttons"></div>
       )}
 
       <div class="pdp-wishcmp">
@@ -221,6 +222,7 @@ const jsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
+  <script is:inline src="/paypal-checkout.js"></script>
   <script define:vars={{
     slug: p.slug,
     name: p.name,
@@ -275,6 +277,21 @@ const jsonLd = {
 
       var sbBtn = document.getElementById('sb-buy-now');
       if (sbBtn) sbBtn.addEventListener('click', function () { startCheckout(sbBtn); });
+
+      // Standard PayPal buttons — official PayPal UI with guest checkout.
+      var ppEl = document.getElementById('pdp-pp');
+      if (ppEl && window.TASPayPal) {
+        TASPayPal.mount(ppEl, {
+          label: 'buynow',
+          getItems: function () { return [{ slug: slug, qty: parseInt(qty.value, 10) || 1 }]; },
+          getCoupon: function () { return coupon || undefined; },
+          onReady: function () {
+            if (buyBtn) buyBtn.style.display = 'none';
+            var sb = document.querySelector('.pdp-stickybar');
+            if (sb) sb.style.display = 'none';
+          },
+        });
+      }
     })();
   </script>
 </Base>

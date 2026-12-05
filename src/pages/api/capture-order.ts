@@ -60,11 +60,23 @@ export const POST: APIRoute = async ({ request }) => {
     if (!orderID) return new Response(JSON.stringify({ error: 'Missing orderID' }), { status: 400 });
 
     const { token, api } = await getAccessToken();
-    const res = await fetch(`${api}/v2/checkout/orders/${orderID}/capture`, {
+    let res = await fetch(`${api}/v2/checkout/orders/${orderID}/capture`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     });
-    const order = await res.json();
+    let order = await res.json();
+
+    // Idempotent: if the order was already captured (e.g. SDK onApprove +
+    // success-page re-check, or a page refresh), fetch it and report success.
+    if (!res.ok && /ORDER_ALREADY_CAPTURED|CAPTURE/i.test(JSON.stringify(order))) {
+      const get = await fetch(`${api}/v2/checkout/orders/${orderID}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (get.ok) {
+        order = await get.json();
+        res = new Response(null, { status: 200 });
+      }
+    }
     if (!res.ok) return new Response(JSON.stringify({ error: order }), { status: 502 });
 
     const unit = order.purchase_units?.[0];

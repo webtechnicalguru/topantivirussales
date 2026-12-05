@@ -1060,3 +1060,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 @media (prefers-reduced-motion: reduce) {
   .exit-card, .exit-modal.open { animation: none; }
 }
+
+/* ===== paypal buttons ===== */
+.pp-buttons { margin: 14px 0 4px; max-width: 420px; }
+.pp-buttons:empty { display: none; }

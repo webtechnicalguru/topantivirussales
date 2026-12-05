@@ -24,7 +24,8 @@ import Base from '../layouts/Base.astro';
           <button id="coupon-apply" type="button">Apply</button>
         </div>
         <p class="coupon-msg" id="coupon-msg"></p>
-        <button id="checkout-btn" class="btn-checkout">Place Order</button>
+        <div id="pp-buttons" class="pp-buttons"></div>
+        <button id="checkout-btn" class="btn-checkout" style="display:none">Place Order</button>
         <p class="sum-note">🔒 Secure checkout via PayPal — no account needed. PayPal will ask for your name, email, phone and address.</p>
         <p class="sum-note">🔒 Secure payment via PayPal. License keys are emailed after payment.</p>
       </aside>
@@ -32,6 +33,7 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <script is:inline src="/cart.js"></script>
+  <script is:inline src="/paypal-checkout.js"></script>
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
       var wrap = document.getElementById('cart-wrap');
@@ -109,6 +111,26 @@ import Base from '../layouts/Base.astro';
         else if (act === 'remove') TASCart.remove(slug);
         render();
       });
+
+      // Standard PayPal checkout buttons (JS SDK) — official PayPal UI with
+      // guest checkout, replacing the bare redirect.
+      var ppMounted = false;
+      function mountPayPal() {
+        var el = document.getElementById('pp-buttons');
+        var fb = document.getElementById('checkout-btn');
+        if (!el || ppMounted) return;
+        ppMounted = true;
+        TASPayPal.mount(el, {
+          label: 'paypal',
+          getItems: function () {
+            return TASCart.items().map(function (i) { return { slug: i.slug, qty: i.qty }; });
+          },
+          getCoupon: function () { return couponApplied || undefined; },
+          onReady: function () { if (fb) fb.style.display = 'none'; },
+          onError: function () { ppMounted = false; if (fb) fb.style.display = ''; },
+        });
+      }
+      mountPayPal();
 
       document.getElementById('checkout-btn').addEventListener('click', function () {
         var items = TASCart.items().map(function (i) { return { slug: i.slug, qty: i.qty }; });
