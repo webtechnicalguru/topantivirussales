@@ -104,7 +104,30 @@ const footerCols = [
       </a>
       <a class="header-cta header-cta-alt" href="tel:+18449667866">📞 +1 (844) 966-7866</a>
       <a class="header-cta" href="/shop/">Shop Now →</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav">
+      <a href="/">Home</a>
+      <a href="/shop/">Shop All Products</a>
+      <details class="mnav-drop">
+        <summary>Shop by Brand</summary>
+        <div class="mnav-sub">
+          {categories.map(c => <a href={c.url}>{c.name}</a>)}
+        </div>
+      </details>
+      <a href="/deals/">Deals</a>
+      <a href="/faqs/">FAQ</a>
+      <a href="/contact-us/">Contact Us</a>
+      <div class="mnav-sep"></div>
+      <div class="mnav-group-label">My Account</div>
+      <a href="/my-account/">Dashboard</a>
+      <a href="/my-account/#orders">Orders</a>
+      <a href="/wishlist/">Wishlist</a>
+      <a href="/compare/">Compare Products</a>
+      <div class="mnav-sep"></div>
+      <a class="mnav-cta" href="tel:+18449667866">📞 Call +1 (844) 966-7866</a>
+      <a class="mnav-cta mnav-cta-green" href="/shop/">Shop Now →</a>
+    </nav>
   </header>
 
   <main class="wrap">
@@ -166,6 +189,25 @@ const footerCols = [
   </aside>
 
   <script src="/cart.js" defer></script>
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var menu = document.getElementById('mobile-nav');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function () {
+        var open = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? '✕' : '☰';
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.textContent = '☰';
+        });
+      });
+    })();
+  </script>
   <script src="//code.jivosite.com/widget/T8n6ojftvl" async></script>
 </body>
 </html>
