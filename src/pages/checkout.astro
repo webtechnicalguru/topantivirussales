@@ -10,9 +10,10 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <div id="checkout-wrap" style="display:none">
-    <div class="cart-layout">
-      <div>
+    <div class="checkout-layout">
+      <div class="co-card">
         <h3 class="co-h">Your Details</h3>
+        <p class="co-sub">Tell us where to send your license — delivery is by email within ~15 minutes of payment.</p>
         <form id="co-form" novalidate>
           <div class="cf-row">
             <div class="cf-field">
@@ -55,12 +56,12 @@ import Base from '../layouts/Base.astro';
               <input id="co-zip" type="text" required maxlength="20" autocomplete="postal-code" />
             </div>
           </div>
-          <p class="sum-note" style="margin-top:4px">Your license key will be sent to the email above after payment — usually within ~15 minutes.</p>
+          <p class="sum-note" style="margin-top:4px">🔒 Your details are only used to deliver your license and confirm your order.</p>
         </form>
       </div>
 
-      <aside class="cart-summary">
-        <h3>Order Summary</h3>
+      <aside class="co-card co-summary">
+        <h3 class="co-h">Order Summary</h3>
         <div id="co-items"></div>
         <div class="sum-row"><span>Subtotal</span><b id="co-subtotal">$0.00</b></div>
         <div class="sum-row" id="co-discount-row" style="display:none"><span>Discount (SAVE5)</span><b id="co-discount" style="color:var(--sale)">−$0.00</b></div>

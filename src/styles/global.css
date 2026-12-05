@@ -1064,3 +1064,19 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 /* ===== paypal buttons ===== */
 .pp-buttons { margin: 14px 0 4px; max-width: 420px; }
 .pp-buttons:empty { display: none; }
+
+/* ===== checkout page — two equal columns ===== */
+.checkout-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-top: 10px; }
+.co-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 30px 32px; box-shadow: var(--shadow);
+}
+.co-card.co-summary { display: flex; flex-direction: column; }
+.co-h { margin: 0 0 6px; font-size: 21px; }
+.co-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 20px; line-height: 1.55; }
+.checkout-layout .cf-field { margin-bottom: 14px; }
+.checkout-layout .cf-row { gap: 14px; }
+.checkout-layout .sum-row { padding: 8px 0; }
+@media (max-width: 960px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+}
