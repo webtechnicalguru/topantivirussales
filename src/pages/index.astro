@@ -20,6 +20,9 @@ const deals = onSale.slice(0, 8);
 const bestsellerPool = shuffled.filter(p => !deals.includes(p));
 const bestsellers = bestsellerPool.slice(0, 8);
 const heroItems = bestsellerPool.slice(8, 12);
+const spotlight = deals[0] || shuffled[0];
+const minis = heroItems.slice(0, 2);
+const marqueeBrands = [...categories.map(c => c.name), ...categories.map(c => c.name)];
 const totalProducts = products.length;
 ---
 <Base title="Top Antivirus Sales — Digital Antivirus & Security Licenses">
@@ -41,15 +44,35 @@ const totalProducts = products.length;
           <div class="stat"><b>100%</b><span>Digital delivery</span></div>
         </div>
       </div>
-      <div class="hero-card">
-        <div style="font-size:13px;font-weight:700;color:#86efac;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Trending now</div>
-        {heroItems.map(p => (
-          <a class="hc-row" href={p.url} style="text-decoration:none;color:inherit">
-            {p.images[0] && <img class="hc-img" src={p.images[0].src} alt="" />}
-            <span class="hc-name">{p.name}</span>
-            <span class="hc-price">${p.price}</span>
+      <div class="hero-stage">
+        <a class="hero-spot" href={spotlight.url}>
+          <div class="hs-visual">
+            {spotlight.images[0] && <img src={spotlight.images[0].src} alt={spotlight.images[0].alt || spotlight.name} />}
+            {spotlight.onSale && <span class="hs-sale">Sale</span>}
+          </div>
+          <div class="hs-info">
+            <span class="hs-brand">{categories.find(c => spotlight.categories?.includes(c.slug))?.name || 'Top pick'}</span>
+            <span class="hs-name">{spotlight.name}</span>
+            <span class="hs-price">
+              <b>${spotlight.price}</b>
+              {spotlight.regularPrice && spotlight.regularPrice !== spotlight.price && <del>${spotlight.regularPrice}</del>}
+            </span>
+          </div>
+        </a>
+        {minis.map((p, i) => (
+          <a class={`hero-mini m${i + 1}`} href={p.url}>
+            {p.images[0] && <img src={p.images[0].src} alt="" />}
+            <span class="hm-name">{p.name}</span>
+            <b class="hm-price">${p.price}</b>
           </a>
         ))}
+        <div class="hero-float f1"><span>⚡</span> License key in ~15 min</div>
+        <div class="hero-float f2"><span>🔒</span> Secure PayPal checkout</div>
+      </div>
+    </div>
+    <div class="brand-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {marqueeBrands.map(b => <span>{b}</span>)}
       </div>
     </div>
   </section>
