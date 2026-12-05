@@ -74,13 +74,6 @@ const jsonLd = {
       <div class="pdp-media-frame">
         {img && <img src={img.src} alt={img.alt || p.name} />}
       </div>
-      <ul class="pdp-meta-list">
-        {p.sku && <li><span>SKU</span><span>{p.sku}</span></li>}
-        {cat && <li><span>Brand</span><a href={cat.url}>{cat.name}</a></li>}
-        <li><span>Delivery</span><span>Email — ~15 min</span></li>
-        <li><span>Payment</span><span>Secure PayPal</span></li>
-        <li><span>Region</span><span>USA &amp; Canada</span></li>
-      </ul>
     </div>
 
     <!-- RIGHT: buy box -->
@@ -144,6 +137,15 @@ const jsonLd = {
         <div><span>✅</span>Digital license key</div>
       </div>
     </div>
+
+    <!-- META: under image on desktop, below buy box on mobile -->
+    <ul class="pdp-meta-list">
+      {p.sku && <li><span>SKU</span><span>{p.sku}</span></li>}
+      {cat && <li><span>Brand</span><a href={cat.url}>{cat.name}</a></li>}
+      <li><span>Delivery</span><span>Email — ~15 min</span></li>
+      <li><span>Payment</span><span>Secure PayPal</span></li>
+      <li><span>Region</span><span>USA &amp; Canada</span></li>
+    </ul>
   </div>
 
   <!-- DESCRIPTION: full width -->

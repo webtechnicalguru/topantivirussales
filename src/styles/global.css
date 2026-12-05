@@ -295,9 +295,11 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 
 /* ---------- product detail (Shopify-style) ---------- */
 .pdp {
-  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  column-gap: 48px; row-gap: 26px;
   margin: 8px 0 20px; align-items: stretch;
 }
+.pdp-meta-list { grid-column: 1; }
 .pdp-media { display: flex; flex-direction: column; min-width: 0; }
 .pdp-media-frame {
   background: linear-gradient(160deg, #fbfcf7, #eef2e4); border: 1px solid var(--line);
