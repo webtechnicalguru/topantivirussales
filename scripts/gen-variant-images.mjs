@@ -75,12 +75,19 @@ for (const members of families.values()) {
     const badge = specParts(p.name || '');
     const out = `/uploads/generated/${s}.png`;
 
-    // Small badge: ~3.6% of image height, hard-capped, tight padding.
-    const fontSize = Math.max(11, Math.min(17, Math.round(H * 0.036)));
-    const padX = Math.round(fontSize * 0.6), padY = Math.round(fontSize * 0.34);
-    const estW = badge.length * fontSize * 0.56 + padX * 2;
-    const badgeW = Math.min(Math.round(W * 0.34), Math.round(estW));
-    const badgeH = Math.round(fontSize * 1.55);
+    // Small badge: ~3.2% of image height. Width is measured from the text
+    // and the font shrinks until the whole label fits inside the chip —
+    // no clipped edges.
+    let fontSize = Math.max(10, Math.min(15, Math.round(H * 0.032)));
+    let padX, estW, badgeW, badgeH;
+    for (let guard = 0; guard < 8; guard++) {
+      padX = Math.round(fontSize * 0.6);
+      estW = badge.length * fontSize * 0.68 + padX * 2 + 10;
+      badgeW = Math.min(Math.round(W * 0.46), Math.ceil(estW));
+      if (estW <= W * 0.46 || fontSize <= 10) break;
+      fontSize -= 1;
+    }
+    badgeH = Math.round(fontSize * 1.55);
     const x = Math.round(W * 0.02), y = H - badgeH - Math.round(H * 0.025);
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
