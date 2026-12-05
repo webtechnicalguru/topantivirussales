@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
+const env = (k: string) => (process.env[k] || (import.meta.env as any)[k] || '') as string;
+
 const esc = (s: string) =>
   String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -14,15 +16,15 @@ export const POST: APIRoute = async ({ request }) => {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return new Response(JSON.stringify({ error: 'Invalid email address' }), { status: 400 });
     }
-    const key = import.meta.env.RESEND_API_KEY;
+    const key = env('RESEND_API_KEY');
     if (!key) return new Response(JSON.stringify({ error: 'Email service not configured' }), { status: 500 });
 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: import.meta.env.EMAIL_FROM || 'Top Antivirus Sales <contact@topantivirussales.com>',
-        to: [import.meta.env.ORDER_NOTIFY_EMAIL || 'contact@topantivirussales.com'],
+        from: env('EMAIL_FROM') || 'Top Antivirus Sales <contact@topantivirussales.com>',
+        to: [env('ORDER_NOTIFY_EMAIL') || 'contact@topantivirussales.com'],
         reply_to: email,
         subject: `Contact form: ${esc(name).slice(0, 80)}`,
         html: `<h2>New contact form message</h2>

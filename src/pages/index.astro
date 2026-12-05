@@ -5,10 +5,21 @@ import { getCollection } from 'astro:content';
 import categories from '../data/categories.json';
 
 const products = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
-const onSale = products.filter(p => p.onSale);
+
+// Deterministic pseudo-random order (FNV-1a hash of slug) so homepage
+// sections mix brands instead of listing alphabetically (all Avast first).
+const hash = (s: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+};
+const shuffled = [...products].sort((a, b) => hash(a.slug) - hash(b.slug));
+
+const onSale = shuffled.filter(p => p.onSale);
 const deals = onSale.slice(0, 8);
-const bestsellers = products.slice(0, 8);
-const heroItems = (onSale.length ? onSale : products).slice(0, 4);
+const bestsellerPool = shuffled.filter(p => !deals.includes(p));
+const bestsellers = bestsellerPool.slice(0, 8);
+const heroItems = bestsellerPool.slice(8, 12);
 const totalProducts = products.length;
 ---
 <Base title="Top Antivirus Sales — Digital Antivirus & Security Licenses">

@@ -12,7 +12,7 @@ const { brand } = Astro.props;
 const items = (await getCollection('products'))
   .filter(e => e.data.brands.includes(brand.slug))
   .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
-const site = 'https://topantivirussales.com';
+const site = 'https://www.topantivirussales.com';
 const crumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

@@ -66,7 +66,10 @@ import Base from '../layouts/Base.astro';
             }
             else { statusEl.innerHTML = '<p>Payment status: ' + (o.status || 'pending') + '. If you completed payment, your license will arrive by email shortly.</p>'; doneEl.style.display = 'block'; statusEl.style.display = 'none'; }
           })
-          .catch(function () { showDone(); });
+          .catch(function () {
+            statusEl.innerHTML = '<p>We could not confirm your payment automatically. If you completed payment, your license key will arrive by email within ~15 minutes — please check your inbox and spam folder, or contact us at <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a>.</p>';
+            doneEl.style.display = 'block'; statusEl.style.display = 'none';
+          });
       } else {
         showDone();
       }

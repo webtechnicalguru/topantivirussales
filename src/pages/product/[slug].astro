@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { product: p } = Astro.props;
 const cat = categories.find(c => p.categories.includes(c.slug));
 const img = p.images[0];
-const site = 'https://topantivirussales.com';
+const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const plainLong = (p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

@@ -4,8 +4,8 @@ backend:
   branch: main
   auth_type: implicit
 
-site_url: https://topantivirussales.com
-logo_url: https://topantivirussales.com/favicon.svg
+site_url: https://www.topantivirussales.com
+logo_url: https://www.topantivirussales.com/favicon.svg
 
 media_folder: public/uploads
 public_folder: /uploads

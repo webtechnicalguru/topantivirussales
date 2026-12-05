@@ -25,4 +25,4 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://topantivirussales.com/sitemap.xml
+Sitemap: https://www.topantivirussales.com/sitemap.xml

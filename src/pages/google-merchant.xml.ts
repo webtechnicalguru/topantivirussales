@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import categories from '../data/categories.json';
 import brands from '../data/brands.json';
 
-const SITE = 'https://topantivirussales.com';
+const SITE = 'https://www.topantivirussales.com';
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

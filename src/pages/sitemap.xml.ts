@@ -5,7 +5,7 @@ import pages from '../data/pages.json';
 import tags from '../data/tags.json';
 import brands from '../data/brands.json';
 
-const SITE = 'https://topantivirussales.com';
+const SITE = 'https://www.topantivirussales.com';
 
 function urlEntry(loc: string, lastmod?: string, priority = '0.6') {
   return `  <url><loc>${SITE}${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<priority>${priority}</priority></url>`;

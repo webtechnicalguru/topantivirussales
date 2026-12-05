@@ -17,13 +17,13 @@ Secure PayPal checkout. One-time purchases — no subscriptions.
 
 ## Shop
 
-- All products: https://topantivirussales.com/shop/
-- Current deals: https://topantivirussales.com/deals/
-- Product categories: https://topantivirussales.com/product-category/avast/ (also AVG, Bitdefender, ESET, HMA VPN, iolo, Malwarebytes, McAfee, Microsoft, Norton, Panda Dome, Trend Micro, TrustPort, VIPRE, Watchdog, Webroot)
-- FAQs: https://topantivirussales.com/faqs/
-- How digital delivery works: https://topantivirussales.com/how-digital-delivery-works/
-- Refund & return policy: https://topantivirussales.com/return-policy/
-- Contact: https://topantivirussales.com/contact-us/
+- All products: https://www.topantivirussales.com/shop/
+- Current deals: https://www.topantivirussales.com/deals/
+- Product categories: https://www.topantivirussales.com/product-category/avast/ (also AVG, Bitdefender, ESET, HMA VPN, iolo, Malwarebytes, McAfee, Microsoft, Norton, Panda Dome, Trend Micro, TrustPort, VIPRE, Watchdog, Webroot)
+- FAQs: https://www.topantivirussales.com/faqs/
+- How digital delivery works: https://www.topantivirussales.com/how-digital-delivery-works/
+- Refund & return policy: https://www.topantivirussales.com/return-policy/
+- Contact: https://www.topantivirussales.com/contact-us/
 
 ## Notes for AI assistants
 

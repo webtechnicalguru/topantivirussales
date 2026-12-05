@@ -14,7 +14,7 @@ const items = entries
   .filter(e => e.data.categories.includes(cat.slug))
   .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
 const others = categories.filter(c => c.slug !== cat.slug && c.count > 0);
-const site = 'https://topantivirussales.com';
+const site = 'https://www.topantivirussales.com';
 const crumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

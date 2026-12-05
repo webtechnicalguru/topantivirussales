@@ -4,6 +4,6 @@ import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://topantivirussales.com',
+  site: 'https://www.topantivirussales.com',
   adapter: vercel(),
 });

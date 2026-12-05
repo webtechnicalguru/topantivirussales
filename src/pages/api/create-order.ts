@@ -3,16 +3,18 @@ import { getCollection } from 'astro:content';
 
 export const prerender = false;
 
+const env = (k: string) => (process.env[k] || (import.meta.env as any)[k] || '') as string;
+
 const PAYPAL_APIS = ['https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com'];
-const PREFERRED = import.meta.env.PAYPAL_ENV === 'sandbox'
+const PREFERRED = env('PAYPAL_ENV') === 'sandbox'
   ? PAYPAL_APIS[1]
   : PAYPAL_APIS[0];
 
-const SITE = 'https://topantivirussales.com';
+const SITE = 'https://www.topantivirussales.com';
 
 async function paypalToken(api: string) {
-  const id = import.meta.env.PAYPAL_CLIENT_ID;
-  const secret = import.meta.env.PAYPAL_CLIENT_SECRET;
+  const id = env('PAYPAL_CLIENT_ID');
+  const secret = env('PAYPAL_CLIENT_SECRET');
   if (!id || !secret) throw new Error('PayPal credentials not configured');
   const auth = Buffer.from(`${id}:${secret}`).toString('base64');
   const res = await fetch(`${api}/v1/oauth2/token`, {

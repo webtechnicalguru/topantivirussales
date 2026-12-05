@@ -192,10 +192,10 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .link-more:hover { color: var(--brand-dark); }
 
 /* ---------- category tiles ---------- */
-.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+.cat-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
 .cat-tile {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 24px 14px; text-align: center; color: var(--ink); font-weight: 700; font-size: 14.5px;
+  padding: 20px 10px; text-align: center; color: var(--ink); font-weight: 700; font-size: 14px;
   transition: transform .18s, box-shadow .18s, border-color .18s;
 }
 .cat-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #cfe3a4; text-decoration: none; color: var(--ink); }
@@ -692,6 +692,16 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 }
 
 
+@media (max-width: 1400px) {
+  .cat-grid { grid-template-columns: repeat(6, 1fr); }
+}
+@media (max-width: 1100px) {
+  .cat-grid { grid-template-columns: repeat(4, 1fr); }
+  .cat-tile { padding: 16px 8px; font-size: 13px; }
+}
+@media (max-width: 640px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 1280px) {
   .main-nav > a, .nav-drop > summary { padding: 9px 10px; font-size: 13.5px; }
 }

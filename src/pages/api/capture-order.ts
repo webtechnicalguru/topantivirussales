@@ -2,14 +2,16 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
+const env = (k: string) => (process.env[k] || (import.meta.env as any)[k] || '') as string;
+
 const PAYPAL_APIS = ['https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com'];
-const PREFERRED = import.meta.env.PAYPAL_ENV === 'sandbox'
+const PREFERRED = env('PAYPAL_ENV') === 'sandbox'
   ? PAYPAL_APIS[1]
   : PAYPAL_APIS[0];
 
 async function paypalToken(api: string) {
-  const id = import.meta.env.PAYPAL_CLIENT_ID;
-  const secret = import.meta.env.PAYPAL_CLIENT_SECRET;
+  const id = env('PAYPAL_CLIENT_ID');
+  const secret = env('PAYPAL_CLIENT_SECRET');
   const auth = Buffer.from(`${id}:${secret}`).toString('base64');
   const res = await fetch(`${api}/v1/oauth2/token`, {
     method: 'POST',
@@ -34,13 +36,13 @@ async function getAccessToken() {
 }
 
 async function sendEmail(to: string, subject: string, html: string) {
-  const key = import.meta.env.RESEND_API_KEY;
+  const key = env('RESEND_API_KEY');
   if (!key) return;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: import.meta.env.EMAIL_FROM || 'Top Antivirus Sales <contact@topantivirussales.com>',
+      from: env('EMAIL_FROM') || 'Top Antivirus Sales <contact@topantivirussales.com>',
       to: [to],
       subject,
       html,
@@ -80,7 +82,7 @@ export const POST: APIRoute = async ({ request }) => {
     if (status === 'completed') {
       // Alert the store owner so the license can be fulfilled manually.
       sendEmail(
-        import.meta.env.ORDER_NOTIFY_EMAIL || 'contact@topantivirussales.com',
+        env('ORDER_NOTIFY_EMAIL') || 'contact@topantivirussales.com',
         `New order ${orderID} — ${productName}`,
         `<h2>New PayPal order received</h2>
          <p><strong>Product:</strong> ${esc(productName)}<br/>
