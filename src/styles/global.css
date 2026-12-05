@@ -79,7 +79,6 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
   transition: transform .15s, background .15s; white-space: nowrap;
 }
 .header-cta:hover { background: var(--brand-dark); transform: translateY(-1px); text-decoration: none; }
-.header-phone { display: none; }
 .header-cta-alt {
   background: #1d2413 !important; box-shadow: 0 6px 18px rgba(0,0,0,.25) !important;
 }
@@ -532,8 +531,6 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 }
 .footer-logo { height: 52px; width: auto; display: block; }
 .footer-grid address { color: #9aa48f; }
-.footer-brand { font-family: var(--display); font-size: 22px; font-weight: 700; color: #fff; text-transform: uppercase; }
-.footer-brand span { color: var(--brand); }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; font-size: 13px;
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
