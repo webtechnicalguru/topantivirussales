@@ -7,7 +7,9 @@ import { execSync } from 'child_process';
 import sharp from 'sharp';
 
 const DIR = 'src/content/products';
-const OUT = 'public/uploads/generated';
+// v2 dir: /uploads/* is served with a 1-year immutable cache, so each
+// regeneration needs a fresh URL or browsers keep the old badge image.
+const OUT = 'public/uploads/generated/v2';
 fs.mkdirSync(OUT, { recursive: true });
 
 const slugOf = (url) => (String(url).match(/\/product\/([^/?#]+)/) || [])[1] || '';
@@ -73,7 +75,7 @@ for (const members of families.values()) {
   for (const s of list) {
     const p = prods[s];
     const badge = specParts(p.name || '');
-    const out = `/uploads/generated/${s}.png`;
+    const out = `/uploads/generated/v2/${s}.png`;
 
     // Small badge: ~3.2% of image height. Width is measured from the text
     // and the font shrinks until the whole label fits inside the chip —
