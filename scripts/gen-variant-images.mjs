@@ -3,6 +3,7 @@
 // onto a copy of the base image and points each product's images[0] at it.
 import fs from 'fs';
 import path from 'path';
+import { execSync } from 'child_process';
 import sharp from 'sharp';
 
 const DIR = 'src/content/products';
@@ -45,9 +46,22 @@ let generated = 0, skipped = 0;
 for (const members of families.values()) {
   const list = [...members].filter(s => prods[s]);
   const imgs = list.map(s => (prods[s].images?.[0]?.src || ''));
-  // Skip families that already have distinct imagery.
-  if (new Set(imgs).size > 1) { skipped++; continue; }
-  const base = imgs[0];
+  // Skip families with genuinely distinct supplier imagery. Generated
+  // badge images count as "same family" so they can be regenerated.
+  const nonGen = imgs.filter(i => i && !i.includes('/generated/'));
+  const allGenerated = imgs.length > 0 && imgs.every(i => i.includes('/generated/'));
+  if (new Set(imgs).size > 1 && nonGen.length > 1 && !allGenerated) { skipped++; continue; }
+  // Recover the ORIGINAL shared base image: current images[0] may already
+  // point at a generated badge file, so read the pre-badge JSON from git.
+  let base = nonGen[0] || '';
+  const p0file = prods[list[0]]?.file || `${list[0]}.json`;
+  if (!base) {
+    try {
+      const old = execSync(`git show 15f1e24~1:src/content/products/${p0file}`, { encoding: 'utf8' });
+      const oldImgs = (JSON.parse(old).images || []).map(i => i.src || '');
+      base = oldImgs.find(i => i && i.startsWith('/uploads/') && !i.includes('/generated/')) || oldImgs[0] || '';
+    } catch { /* fall through */ }
+  }
   if (!base || !base.startsWith('/uploads/')) { skipped++; continue; }
   const basePath = path.join('public', base);
   if (!fs.existsSync(basePath)) { skipped++; continue; }
@@ -61,13 +75,13 @@ for (const members of families.values()) {
     const badge = specParts(p.name || '');
     const out = `/uploads/generated/${s}.png`;
 
-    // Compact badge sizing: small corner chip, ~7.5% of image height.
-    const fontSize = Math.max(15, Math.min(34, Math.round(H * 0.075)));
-    const padX = Math.round(fontSize * 0.8), padY = Math.round(fontSize * 0.45);
-    const estW = badge.length * fontSize * 0.54 + padX * 2;
-    const badgeW = Math.min(Math.round(W * 0.42), Math.round(estW));
-    const badgeH = Math.round(fontSize * 1.7);
-    const x = Math.round(W * 0.025), y = H - badgeH - Math.round(H * 0.03);
+    // Small badge: ~3.6% of image height, hard-capped, tight padding.
+    const fontSize = Math.max(11, Math.min(17, Math.round(H * 0.036)));
+    const padX = Math.round(fontSize * 0.6), padY = Math.round(fontSize * 0.34);
+    const estW = badge.length * fontSize * 0.56 + padX * 2;
+    const badgeW = Math.min(Math.round(W * 0.34), Math.round(estW));
+    const badgeH = Math.round(fontSize * 1.55);
+    const x = Math.round(W * 0.02), y = H - badgeH - Math.round(H * 0.025);
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
       <defs>
