@@ -14,6 +14,7 @@ collections:
     label: Products
     label_singular: Product
     folder: src/content/products
+    format: json
     create: true
     slug: "{{slug}}"
     summary: "{{fields.name}} — ${{fields.price}}"
