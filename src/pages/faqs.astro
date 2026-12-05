@@ -87,23 +87,46 @@ const jsonLd = {
     <p class="sub">Everything you need to know about ordering, digital delivery, licenses, and refunds.</p>
   </div>
 
-  <div class="faq-groups">
-    {faqs.map(group => (
-      <section class="faq-group">
-        <h2 class="faq-cat">{group.cat}</h2>
-        <div class="faq-list">
-          {group.items.map((item, idx) => (
-            <div class="faq-item" data-open={idx === 0 && group.cat === 'Ordering & Digital Delivery' ? '1' : '0'}>
-              <button class="faq-q" aria-expanded={idx === 0 && group.cat === 'Ordering & Digital Delivery' ? 'true' : 'false'}>
-                <span>{item.q}</span>
-                <span class="faq-chev">▾</span>
-              </button>
-              <div class="faq-a"><div class="faq-a-inner">{item.a}</div></div>
-            </div>
+  <div class="content-layout">
+    <article class="content-main">
+      <div class="content-card content-body">
+        <div class="faq-groups">
+          {faqs.map(group => (
+            <section class="faq-group">
+              <h2 class="faq-cat">{group.cat}</h2>
+              <div class="faq-list">
+                {group.items.map((item, idx) => (
+                  <div class="faq-item" data-open={idx === 0 && group.cat === 'Ordering & Digital Delivery' ? '1' : '0'}>
+                    <button class="faq-q" aria-expanded={idx === 0 && group.cat === 'Ordering & Digital Delivery' ? 'true' : 'false'}>
+                      <span>{item.q}</span>
+                      <span class="faq-chev">▾</span>
+                    </button>
+                    <div class="faq-a"><div class="faq-a-inner">{item.a}</div></div>
+                  </div>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
-      </section>
-    ))}
+      </div>
+    </article>
+    <aside class="content-side">
+      <div class="side-card">
+        <h3>💬 Questions?</h3>
+        <p>Questions about your order, a license, or this page? Our team is happy to help.</p>
+        <a class="side-btn" href="/contact-us/">Contact Us</a>
+        <a class="side-link" href="tel:+18449667866">📞 +1 (844) 966-7866</a>
+        <a class="side-link" href="mailto:contact@topantivirussales.com">✉️ contact@topantivirussales.com</a>
+      </div>
+      <div class="side-card">
+        <h3>📦 Quick Links</h3>
+        <a class="side-link" href="/how-digital-delivery-works/">How Digital Delivery Works</a>
+        <a class="side-link" href="/return-policy/">Refund &amp; Return Policy</a>
+        <a class="side-link" href="/faqs/">Frequently Asked Questions</a>
+        <a class="side-link" href="/deals/">Browse Current Deals</a>
+        <a class="side-link" href="/shop/">Shop All Products</a>
+      </div>
+    </aside>
   </div>
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
