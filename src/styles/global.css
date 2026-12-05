@@ -135,7 +135,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
     radial-gradient(900px 480px at 82% -20%, rgba(131,183,53,.32), transparent 62%),
     radial-gradient(720px 420px at 6% 115%, rgba(131,183,53,.16), transparent 60%),
     linear-gradient(155deg, #0c0e09 0%, #171d10 52%, #10150a 100%);
-  padding: 52px var(--wrap-pad) 60px;
+  padding: 40px var(--wrap-pad) 48px;
 }
 .hero::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -185,7 +185,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .hero-stats { display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
 .hero-stats .stat b { display: block; font-family: var(--display); font-size: 32px; font-weight: 700; color: #fff; text-transform: uppercase; }
 .hero-stats .stat span { font-size: 13px; color: #93a086; }
-.hero-stage { position: relative; min-height: 380px; }
+.hero-stage { position: relative; min-height: 340px; }
 .hero-spot {
   position: relative; z-index: 2; display: flex; align-items: stretch; gap: 0;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);

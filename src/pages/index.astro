@@ -19,7 +19,6 @@ const onSale = shuffled.filter(p => p.onSale);
 const deals = onSale.slice(0, 8);
 const bestsellerPool = shuffled.filter(p => !deals.includes(p));
 const bestsellers = bestsellerPool.slice(0, 8);
-const marqueeBrands = [...categories.map(c => c.name), ...categories.map(c => c.name)];
 const minis = [
   { icon: '🛡', label: 'Antivirus', sub: 'All major brands', href: '/shop/' },
   { icon: '🔐', label: 'VPN & Privacy', sub: 'Secure browsing', href: '/deals/' },
@@ -107,11 +106,6 @@ const totalProducts = products.length;
         ))}
         <div class="hero-float f1"><span>⚡</span> License key in ~15 min</div>
         <div class="hero-float f2"><span>🔒</span> Secure PayPal checkout</div>
-      </div>
-    </div>
-    <div class="brand-marquee" aria-hidden="true">
-      <div class="marquee-track">
-        {marqueeBrands.map(b => <span>{b}</span>)}
       </div>
     </div>
   </section>
