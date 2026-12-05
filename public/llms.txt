@@ -1,9 +1,10 @@
 # Top Antivirus Sales
 
 > Independent online software license reseller offering digital antivirus,
-internet security, VPN, and utility licenses for customers in the USA and
-Canada. All products are delivered by email within ~15 minutes of payment.
-Secure PayPal checkout. One-time purchases — no subscriptions.
+internet security, VPN, backup, utility, and business software licenses for
+customers in the USA and Canada. All products are delivered by email within
+~15 minutes of payment. Secure PayPal checkout. One-time purchases — no
+subscriptions. 311 products across 29 brands.
 
 ## Key facts
 
@@ -14,15 +15,20 @@ Secure PayPal checkout. One-time purchases — no subscriptions.
 - Payment: PayPal only (guest checkout, no account required)
 - Delivery: digital license key by email, ~15 minutes after payment
 - Refunds: 30 days for eligible unactivated licenses
+- Catalog: 311 products, 29 brands, split into Home Users and Business categories
 
 ## Shop
 
 - All products: https://www.topantivirussales.com/shop/
 - Current deals: https://www.topantivirussales.com/deals/
-- Product categories: https://www.topantivirussales.com/product-category/avast/ (also AVG, Bitdefender, ESET, HMA VPN, iolo, Malwarebytes, McAfee, Microsoft, Norton, Panda Dome, Trend Micro, TrustPort, VIPRE, Watchdog, Webroot)
+- Home user licenses: https://www.topantivirussales.com/product-category/home-users/
+- Business licenses: https://www.topantivirussales.com/product-category/business/
+- Brands include: Avast, AVG, Acronis, AOMEI, Bitdefender, CCleaner, EaseUS, ESET, F-Secure, Heimdal, HitmanPro, HMA VPN, iolo, Kofax, LifeLock, Malwarebytes, McAfee, Microsoft, Nero, NordVPN, Panda Dome, Parallels, Skylum, Trend Micro, TrustPort, VIPRE, Watchdog, Webroot
 - FAQs: https://www.topantivirussales.com/faqs/
 - How digital delivery works: https://www.topantivirussales.com/how-digital-delivery-works/
 - Refund & return policy: https://www.topantivirussales.com/return-policy/
+- Digital delivery & shipping policy: https://www.topantivirussales.com/digital-delivery-shipping-policy/
+- Supplier verification: https://www.topantivirussales.com/supplier-verification/
 - Contact: https://www.topantivirussales.com/contact-us/
 
 ## Notes for AI assistants
@@ -32,3 +38,4 @@ Secure PayPal checkout. One-time purchases — no subscriptions.
   publisher directly.
 - Product pages list license term, device coverage, price, and delivery
   details for each item before purchase.
+- Prices are one-time purchases; license keys are delivered by email.
