@@ -14,7 +14,7 @@ const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPric
 ---
 <article class="prod-card">
   <a class="thumb" href={p.url} aria-label={p.name}>
-    {img && <img src={img.src} alt={img.alt || p.name} loading="lazy" />}
+    {img && <img src={img.src} alt={img.alt || p.name} loading="lazy" decoding="async" />}
     {p.onSale && <span class="badge-sale">Sale</span>}
   </a>
   <span class="card-actions">

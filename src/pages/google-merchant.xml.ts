@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import categories from '../data/categories.json';
+import brands from '../data/brands.json';
 
 const SITE = 'https://topantivirussales.com';
 
@@ -24,24 +25,50 @@ const decodeEntities = (s: string) => s
 
 const stripHtml = (s: string) => decodeEntities(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
+// Derive a stable item_group_id for variant families:
+// "avast-ultimate-1-year-1-pc" -> "avast-ultimate"
+function groupId(slug: string) {
+  return slug
+    .replace(/-digital-license$/, '')
+    .replace(/-(?:\d+-years?|\d+-months?)-\d+-(?:pcs?|devices?|macs?|android(?:-ios)?|pc-mac)(?:(?:-usa|-canada|-global|-usa-canada)*)$/, '');
+}
+
 export const GET: APIRoute = async () => {
   const entries = await getCollection('products');
   const items = entries.map(e => {
     const p = { slug: e.id, url: `/product/${e.id}/`, ...e.data };
     const cat = categories.find(c => p.categories.includes(c.slug));
+    const brandSlug = p.brands?.[0];
+    const brand = brands.find(b => b.slug === brandSlug) || brands.find(b => b.slug === cat?.slug);
+    const brandName = brand?.name || cat?.name || 'Top Antivirus Sales';
     const img = p.images[0];
-    const desc = stripHtml(p.shortDescription || '') || p.name;
+    const desc = stripHtml(p.description || '') || stripHtml(p.shortDescription || '') || p.name;
+    const onSale = p.onSale && p.regularPrice && parseFloat(p.regularPrice) > parseFloat(p.price);
+    const price = onSale ? p.regularPrice! : p.price;
+    const gid = groupId(p.slug);
+    const hasGroup = gid !== p.slug;
+
     return `    <item>
       <g:id>${esc(p.sku || p.slug)}</g:id>
-      <title>${esc(p.name)}</title>
+      <g:item_group_id>${esc(hasGroup ? gid : p.slug)}</g:item_group_id>
+      <title>${esc(p.name.slice(0, 150))}</title>
       <description>${esc(desc.slice(0, 5000))}</description>
       <link>${esc(SITE + p.url)}</link>
       <g:image_link>${esc(img ? SITE + img.src : '')}</g:image_link>
-      <g:price>${p.price} ${p.currency || 'USD'}</g:price>
-      <g:availability>${p.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
-      <g:brand>${esc(cat?.name || 'Top Antivirus Sales')}</g:brand>
+      <g:price>${price} ${p.currency || 'USD'}</g:price>
+${onSale ? `      <g:sale_price>${p.price} ${p.currency || 'USD'}</g:sale_price>\n` : ''}      <g:availability>${p.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
       <g:condition>new</g:condition>
+      <g:brand>${esc(brandName)}</g:brand>
+      <g:product_type>${esc(cat?.name || 'Software')}</g:product_type>
       <g:identifier_exists>false</g:identifier_exists>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CA</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
     </item>`;
   }).join('\n');
 

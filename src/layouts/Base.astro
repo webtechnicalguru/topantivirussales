@@ -12,6 +12,35 @@ const site = 'https://topantivirussales.com';
 const canonical = new URL(path, site).href;
 
 const year = new Date().getFullYear();
+const ogImage = site + '/logo.png';
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Top Antivirus Sales',
+  url: site + '/',
+  logo: ogImage,
+  email: 'contact@topantivirussales.com',
+  telephone: '+1-844-966-7866',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '202 Main Street',
+    addressLocality: 'Wasco',
+    addressRegion: 'OR',
+    postalCode: '97065',
+    addressCountry: 'US',
+  },
+};
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Top Antivirus Sales',
+  url: site + '/',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: site + '/shop/?q={search_term_string}' },
+    'query-input': 'required name=search_term_string',
+  },
+};
 const footerCols = [
   {
     title: 'Shop',
@@ -55,13 +84,23 @@ const footerCols = [
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" href="/logo.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://code.jivosite.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.paypal.com" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#83b735" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Top Antivirus Sales" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
 </head>
 <body>
   <div class="announce">

@@ -12,6 +12,16 @@ const { brand } = Astro.props;
 const items = (await getCollection('products'))
   .filter(e => e.data.brands.includes(brand.slug))
   .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const site = 'https://topantivirussales.com';
+const crumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Shop', item: site + '/shop/' },
+    { '@type': 'ListItem', position: 3, name: brand.name, item: site + `/brand/${brand.slug}/` },
+  ],
+};
 ---
 <Base title={`${brand.name} Products — Digital Licenses | Top Antivirus Sales`}>
   <nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{brand.name}</span></nav>
@@ -26,4 +36,5 @@ const items = (await getCollection('products'))
   ) : (
     <div class="empty-state">No products found for this brand.</div>
   )}
+  <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
 </Base>
