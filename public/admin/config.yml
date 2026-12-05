@@ -2,10 +2,9 @@ backend:
   name: github
   repo: webtechnicalguru/topantivirussales
   branch: main
-  auth_type: implicit
 
 site_url: https://www.topantivirussales.com
-logo_url: https://www.topantivirussales.com/favicon.svg
+logo_url: https://www.topantivirussales.com/logo.png
 
 media_folder: public/uploads
 public_folder: /uploads
