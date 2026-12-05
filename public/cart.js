@@ -176,6 +176,23 @@
   document.addEventListener('DOMContentLoaded', counts);
   document.addEventListener('tas:changed', counts);
 
+  // delegated quick-add on product cards
+  document.addEventListener('click', function (e) {
+    var qa = e.target.closest('[data-quick-add]');
+    if (!qa) return;
+    e.preventDefault(); e.stopPropagation();
+    var item = {
+      slug: qa.dataset.slug, name: qa.dataset.name, price: qa.dataset.price,
+      img: qa.dataset.img || '', url: qa.dataset.url || ('/product/' + qa.dataset.slug + '/'),
+    };
+    store.cartAdd(item);
+    qa.classList.add('added');
+    var old = qa.textContent;
+    qa.textContent = '✓ Added';
+    setTimeout(function () { qa.classList.remove('added'); qa.textContent = old; }, 1600);
+    document.dispatchEvent(new CustomEvent('tas:item-added'));
+  });
+
   // delegated wishlist/compare toggles
   document.addEventListener('click', function (e) {
     var wb = e.target.closest('[data-wish-btn]');

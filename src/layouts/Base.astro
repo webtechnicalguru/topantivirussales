@@ -232,6 +232,12 @@ const footerCols = [
   <script src="/cart.js" defer></script>
   <script is:inline>
     (function () {
+      var header = document.querySelector('.site-header');
+      if (header) {
+        var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
       var btn = document.getElementById('nav-toggle');
       var menu = document.getElementById('mobile-nav');
       if (!btn || !menu) return;

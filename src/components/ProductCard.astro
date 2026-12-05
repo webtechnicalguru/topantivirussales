@@ -26,6 +26,13 @@ const lowStock = p.inStock && !isNaN(stockNum) && stockNum > 0 && stockNum <= 5;
   <div class="body">
     {cat && <span class="brand-tag">{cat.name}</span>}
     <a class="name" href={p.url}>{p.name}</a>
+    {p.inStock ? (
+      <button class="quick-add" data-quick-add data-slug={p.slug} data-name={p.name} data-price={p.price} data-img={img ? img.src : ''} data-url={p.url}>
+        Add to Cart
+      </button>
+    ) : (
+      <a class="quick-add" href={p.url} style="display:block;text-align:center;line-height:38px">View Options</a>
+    )}
     <div class="foot">
       <span class="price"><span class="cur">$</span>{p.price}{regular && <del>{regular}</del>}</span>
       {p.inStock && <span class={`stock ${lowStock ? 'low' : ''}`}>{lowStock ? `Only ${stockNum} left` : (p.stockText || 'In stock')}</span>}
