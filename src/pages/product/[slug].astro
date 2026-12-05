@@ -18,9 +18,16 @@ const img = p.images[0];
 const stockNum = parseInt((p.stockText || '').match(/\d+/)?.[0] || '', 10);
 const lowStock = p.inStock && !isNaN(stockNum) && stockNum > 0 && stockNum <= 5;
 
-// Variant options sorted by a stable rank (duration, then device count) so the
-// pill order is identical on every sibling product page — the active option
-// stays in place instead of jumping to the front.
+const all = (await getCollection('products')).map(e => ({ slug: e.id, ...e.data }));
+const bySlug = new Map(all.map(x => [x.slug, x]));
+
+// Variant options sorted by a stable rank computed from each target product's
+// own name (duration, then device count), tiebroken by slug — so the pill order
+// is byte-for-byte identical on every sibling product page and the active
+// option never changes position.
+function specOf(name: string) {
+  return ((name.match(/(\d+\s*[-\s]?(?:years?|yrs?|months?)[^([]*|\d+\s*[-\s]?(?:devices?|pcs?|macs?)[^([]*)/i)?.[0] || name).trim().replace(/\s*-\s*$/, ''));
+}
 function optRank(label: string) {
   const l = label.toLowerCase();
   const d = l.match(/(\d+)\s*(year|yr|month|mo)/);
@@ -28,17 +35,27 @@ function optRank(label: string) {
   const dev = l.match(/(\d+)\s*(device|pc|mac)/);
   return months * 100 + (dev ? parseInt(dev[1], 10) : 0);
 }
-const currentLabel = ((p.name.match(/(\d+\s*[-\s]?(?:years?|yrs?|months?)[^([]*|\d+\s*[-\s]?(?:devices?|pcs?|macs?)[^([]*)/i)?.[0] || 'Current').trim().replace(/\s*-\s*$/, ''));
+function slugOf(url: string) {
+  const m = String(url).match(/\/product\/([^/?#]+)/);
+  return m ? m[1] : '';
+}
+const currentLabel = specOf(p.name) || 'Current';
 const options = [
-  { label: currentLabel, price: p.price, url: p.url, current: true },
-  ...(p.variants || []).map((v: any) => ({ label: v.label, price: v.price, url: v.url, current: false })),
-].sort((a, b) => optRank(a.label) - optRank(b.label) || a.label.localeCompare(b.label));
+  { label: currentLabel, price: p.price, url: p.url, current: true, key: p.slug, spec: currentLabel },
+  ...(p.variants || []).map((v: any) => {
+    const s = slugOf(v.url);
+    const target = s ? bySlug.get(s) : undefined;
+    return {
+      label: v.label, price: v.price, url: v.url, current: false, key: s || v.url,
+      spec: target ? specOf(target.name) : specOf(v.label || ''),
+    };
+  }),
+].sort((a, b) => optRank(a.spec) - optRank(b.spec) || a.key.localeCompare(b.key));
 const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const plainLong = (p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-const all = (await getCollection('products')).map(e => ({ slug: e.id, ...e.data }));
 const related = all
   .filter(x => x.slug !== p.slug && x.categories.some(c => p.categories.includes(c)))
   .sort((a, b) => hashStr(a.slug) - hashStr(b.slug))
