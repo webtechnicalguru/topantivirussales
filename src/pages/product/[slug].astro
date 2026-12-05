@@ -181,6 +181,7 @@ const jsonLd = {
       if (addBtn) addBtn.addEventListener('click', function () {
         var q = parseInt(qty.value, 10) || 1;
         TASCart.add({ slug: item.slug, name: item.name, price: item.price, img: item.img, url: item.url, qty: q });
+        document.dispatchEvent(new CustomEvent('tas:item-added'));
         var orig = addBtn.textContent;
         addBtn.textContent = '✓ Added';
         setTimeout(function () { addBtn.textContent = orig; }, 1600);

@@ -107,6 +107,72 @@
   }
   window.TASCounts = counts;
 
+  // ---------- mini cart drawer ----------
+  function drawerEls() {
+    return {
+      overlay: document.getElementById('drawer-overlay'),
+      drawer: document.getElementById('cart-drawer'),
+      items: document.getElementById('drawer-items'),
+      total: document.getElementById('drawer-total'),
+      close: document.getElementById('drawer-close'),
+      continue: document.getElementById('drawer-continue'),
+    };
+  }
+  function money(n) { return '$' + n.toFixed(2); }
+  function renderDrawer() {
+    var el = drawerEls();
+    if (!el.drawer) return;
+    var items = store.cartItems();
+    if (!items.length) {
+      el.items.innerHTML = '<p class="drawer-empty">Your cart is empty.</p>';
+      el.total.textContent = '$0.00';
+      return;
+    }
+    el.items.innerHTML = items.map(function (it) {
+      return '<div class="drawer-item">' +
+        '<a href="' + it.url + '"><img src="' + it.img + '" alt="" loading="lazy" /></a>' +
+        '<div class="di-info"><a href="' + it.url + '">' + it.name + '</a>' +
+        '<span>' + money(parseFloat(it.price)) + ' × ' + it.qty + '</span></div>' +
+        '<b>' + money(parseFloat(it.price) * it.qty) + '</b>' +
+      '</div>';
+    }).join('');
+    el.total.textContent = money(store.cartTotal());
+  }
+  window.TASDrawer = {
+    open: function () {
+      var el = drawerEls();
+      if (!el.drawer) return;
+      renderDrawer();
+      el.drawer.classList.add('open');
+      el.overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    },
+    close: function () {
+      var el = drawerEls();
+      if (!el.drawer) return;
+      el.drawer.classList.remove('open');
+      el.overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    },
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var el = drawerEls();
+    if (!el.drawer) return;
+    if (el.close) el.close.addEventListener('click', window.TASDrawer.close);
+    if (el.overlay) el.overlay.addEventListener('click', window.TASDrawer.close);
+    if (el.continue) el.continue.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.TASDrawer.close();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') window.TASDrawer.close();
+    });
+    // open drawer automatically when an item is added to cart
+    document.addEventListener('tas:item-added', function () { window.TASDrawer.open(); });
+  });
+
   document.addEventListener('DOMContentLoaded', counts);
   document.addEventListener('tas:changed', counts);
 

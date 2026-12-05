@@ -2,15 +2,16 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
-const PAYPAL_API = import.meta.env.PAYPAL_ENV === 'live'
-  ? 'https://api-m.paypal.com'
-  : 'https://api-m.sandbox.paypal.com';
+const PAYPAL_APIS = ['https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com'];
+const PREFERRED = import.meta.env.PAYPAL_ENV === 'sandbox'
+  ? PAYPAL_APIS[1]
+  : PAYPAL_APIS[0];
 
-async function getAccessToken() {
+async function paypalToken(api: string) {
   const id = import.meta.env.PAYPAL_CLIENT_ID;
   const secret = import.meta.env.PAYPAL_CLIENT_SECRET;
   const auth = Buffer.from(`${id}:${secret}`).toString('base64');
-  const res = await fetch(`${PAYPAL_API}/v1/oauth2/token`, {
+  const res = await fetch(`${api}/v1/oauth2/token`, {
     method: 'POST',
     headers: {
       Authorization: `Basic ${auth}`,
@@ -18,8 +19,18 @@ async function getAccessToken() {
     },
     body: 'grant_type=client_credentials',
   });
+  if (!res.ok) throw new Error('PayPal auth failed: ' + res.status);
   const data = await res.json();
   return data.access_token as string;
+}
+
+async function getAccessToken() {
+  const others = PAYPAL_APIS.filter(a => a !== PREFERRED);
+  try {
+    return { token: await paypalToken(PREFERRED), api: PREFERRED };
+  } catch (e) {
+    return { token: await paypalToken(others[0]), api: others[0] };
+  }
 }
 
 async function sendEmail(to: string, subject: string, html: string) {
@@ -46,8 +57,8 @@ export const POST: APIRoute = async ({ request }) => {
     const { orderID } = await request.json();
     if (!orderID) return new Response(JSON.stringify({ error: 'Missing orderID' }), { status: 400 });
 
-    const token = await getAccessToken();
-    const res = await fetch(`${PAYPAL_API}/v2/checkout/orders/${orderID}/capture`, {
+    const { token, api } = await getAccessToken();
+    const res = await fetch(`${api}/v2/checkout/orders/${orderID}/capture`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     });

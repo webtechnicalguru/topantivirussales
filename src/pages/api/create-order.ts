@@ -3,18 +3,19 @@ import { getCollection } from 'astro:content';
 
 export const prerender = false;
 
-const PAYPAL_API = import.meta.env.PAYPAL_ENV === 'live'
-  ? 'https://api-m.paypal.com'
-  : 'https://api-m.sandbox.paypal.com';
+const PAYPAL_APIS = ['https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com'];
+const PREFERRED = import.meta.env.PAYPAL_ENV === 'sandbox'
+  ? PAYPAL_APIS[1]
+  : PAYPAL_APIS[0];
 
 const SITE = 'https://topantivirussales.com';
 
-async function getAccessToken() {
+async function paypalToken(api: string) {
   const id = import.meta.env.PAYPAL_CLIENT_ID;
   const secret = import.meta.env.PAYPAL_CLIENT_SECRET;
   if (!id || !secret) throw new Error('PayPal credentials not configured');
   const auth = Buffer.from(`${id}:${secret}`).toString('base64');
-  const res = await fetch(`${PAYPAL_API}/v1/oauth2/token`, {
+  const res = await fetch(`${api}/v1/oauth2/token`, {
     method: 'POST',
     headers: {
       Authorization: `Basic ${auth}`,
@@ -25,6 +26,17 @@ async function getAccessToken() {
   if (!res.ok) throw new Error('PayPal auth failed: ' + res.status);
   const data = await res.json();
   return data.access_token as string;
+}
+
+async function getAccessToken() {
+  const others = PAYPAL_APIS.filter(a => a !== PREFERRED);
+  try {
+    return { token: await paypalToken(PREFERRED), api: PREFERRED };
+  } catch (e) {
+    // Fall back to the other PayPal environment if credentials were
+    // issued for it (covers PAYPAL_ENV being unset or misconfigured).
+    return { token: await paypalToken(others[0]), api: others[0] };
+  }
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -57,9 +69,9 @@ export const POST: APIRoute = async ({ request }) => {
       ? lines[0].name.slice(0, 127)
       : `${lines.length} items: ${lines.map(l => l.name).join(', ').slice(0, 100)}`;
 
-    const token = await getAccessToken();
+    const { token, api } = await getAccessToken();
     const origin = request.headers.get('origin') || SITE;
-    const res = await fetch(`${PAYPAL_API}/v2/checkout/orders`, {
+    const res = await fetch(`${api}/v2/checkout/orders`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
