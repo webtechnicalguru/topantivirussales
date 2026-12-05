@@ -37,8 +37,6 @@
     { "source": "/wp-content/uploads/:path*", "destination": "/uploads/:path*", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },
-    { "source": "/brand/panda-dome", "destination": "/product-category/panda-dom/", "permanent": true },
-    { "source": "/brand/panda-dome/", "destination": "/product-category/panda-dom/", "permanent": true },
     { "source": "/brand/:path*", "destination": "/product-category/:path*", "permanent": true }
   ]
 }
