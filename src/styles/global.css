@@ -895,6 +895,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
     transform: translate(-50%, -50%); color: var(--brand-deep); font-weight: 800;
     font-size: 13.5px; text-decoration: none; white-space: nowrap; letter-spacing: .01em;
   }
+  .header-actions { margin-left: auto; }
   .nav-toggle { display: inline-flex; }
   .mobile-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 70;
