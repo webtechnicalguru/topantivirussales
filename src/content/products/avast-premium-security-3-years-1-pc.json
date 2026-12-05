@@ -1,0 +1,64 @@
+{
+ "name": "Avast Premium Security 3-Years / 1-PC (Digital License)",
+ "sku": "AVA-PRE20T36ENK-01",
+ "type": "simple",
+ "description": "<h2>Avast Premium Security 3-Years / 1-PC (Digital License)</h2>\n<p><strong>Avast Premium Security</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Avast Premium antivirus with Smart Scan and CyberCapture</li>\n  <li>Ransomware Shield, Firewall and Webcam Shield included</li>\n  <li>Real Site verifies banking and shopping websites are genuine</li>\n  <li>SafePrice browser extension finds better deals automatically</li>\n  <li>Covers Windows and Android under one license</li>\n</ul>\n<p>Avast Premium Security 3-Years / 1-PC is a genuine Avast digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>Overview</h3>\n<p>Avast Premium Security Unparalleled protection that takes care of every little detail – including a proper Data Shredder, to help you get rid of files for good. Intelligent antivirus Detects all kinds of nasty threats, from viruses to malware. Yes, even spyware, ransomware, and phishing attacks. Smart Scan The ultimate time-saver. Check your PC and network for all kinds of issues in just one easy click.</p>\n<p>Home Network Security Is your router set up properly? We’ll tell you. Otherwise, anyone can break into your network and anything connected to it (like your computer, phone, or printer). Browser Cleanup Get rid of mystery toolbars, add-ons, and extensions that were installed without you noticing – and without your permission.</p>\n<p>Firewall You lock your front door to keep thieves out of your home – so why should your computer be any different? Firewall keeps you safe from all kinds of intruders. Passwords Too many passwords, none of which are safe? It’s fairly common. Remember just one, and Passwords will take care of the rest. Sandbox Ever downloaded a file from a shady server and suspected it’s trouble?</p>\n<p>Test files in a sealed space first, and keep the rest of your PC safe. PREVENTIVE MEASURES Automatic Software Updater The Internet is full of extensive guides on how to exploit security issues in outdated software. The key is to be faster than hackers. Automatically. Data Shredder Do you share your PC, have it repaired, or are about to sell it? It’s easy to recover deleted files that are for your eyes only.</p>\n<p>Wipe them for good. SAFE PAYMENTS AND BANKING SecureDNS Your router settings can be changed to connect you to a fake site. Why? So hackers can steal your banking details. SecureDNS keeps your online banking safe. Anti-spam Spam isn’t just annoying. It can be dangerous, too. Premium keeps you – and your money – safe from threats like phishing emails. SafeZone Pay and bank safely, without anyone seeing your details.</p>\n<p>SafeZone creates a protective space that hackers - and anyone else – can’t access. CONVENIENCE In-product support Having trouble with your Avast? You don’t have to search far and wide to get help. Just send us a message from your very own Premium Avast Account All your Avast-protected devices in one handy place. Manage your licenses, locate your mobile devices, and stay super-organized the easy way.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 1 Pc</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Premium Security 3-Years / 1-PC</strong> — Avast Premium Security digital license for 3 Years / 1 Pc.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "149.91",
+ "regularPrice": "159.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/avast-premium-security-3-years-1-pc.png",
+   "alt": "Avast Premium Security 3-Years / 1-PC (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "avast",
+  "home-users"
+ ],
+ "tags": [
+  "avast-premium-security"
+ ],
+ "brands": [
+  "avast"
+ ],
+ "variants": [
+  {
+   "label": "2 Years 10 Devices",
+   "url": "/product/avast-premium-security-2-years-10-devices/",
+   "price": "167.81"
+  },
+  {
+   "label": "2 Years 1 PC",
+   "url": "/product/avast-premium-security-2-years-1-pc/",
+   "price": "130.24"
+  },
+  {
+   "label": "3 Years 10 Devices",
+   "url": "/product/avast-premium-security-3-years-10-devices/",
+   "price": "256.44"
+  },
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avast-premium-security-1-year-1-pc/",
+   "price": "55.99"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/avast-premium-security-1-year-3-devices/",
+   "price": "71.99"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/avast-premium-security-1-year-5-devices/",
+   "price": "76.79"
+  }
+ ]
+}

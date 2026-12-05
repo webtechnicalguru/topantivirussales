@@ -1,0 +1,44 @@
+{
+ "name": "McAfee AntiVirus 1-Year / 10-Device (Digital License)",
+ "sku": "MAVEMM0110RAA-IN",
+ "type": "simple",
+ "description": "<h2>McAfee AntiVirus 1-Year / 10-Device (Digital License)</h2>\n<p><strong>McAfee AntiVirus</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus engine blocks viruses, ransomware, spyware and phishing</li>\n  <li>Real-time protection scans files, downloads, emails and removable media</li>\n  <li>Safe browsing and anti-fraud tools warn about malicious websites</li>\n  <li>Automatic updates keep protection current against the latest threats</li>\n</ul>\n<p>McAfee AntiVirus 1-Year / 10-Device is a genuine McAfee digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>Overview</h3>\n<p>Protect Against Viruses and Malware Our powerful combination of performance, accuracy, and reinforcing protections keeps criminals away from your PC and data. NEW Unobtrusive, High Speed Scanning Engine— From startup to on-access scans, get high performance to minimize scan times and extend battery life. NEW Vulnerability Scanner— Find and seal up holes in Windows and your favorite browsers and applications.</p>\n<p>Real-time Antimalware— Block threats like viruses, Trojans, and spyware in your files, email, and web downloads using instant risk assessments through the cloud. Adaptive Two-Way Firewall— Let our advanced firewall with buffer overflow protection prevent software from exploiting your OS or stealing information, even in hotspots.</p>\n<p>NEW Malicious Ad Protection— Block cybercrime networks and their malicious ads and hidden iFrame code from loading and infecting your PC. ENHANCED Digital Data Shredder— Destroy sensitive data and erase cookies, memory, cache, browser history, and more. IMPROVED Safe Socializing, Searching, and Shopping— Click with confidence because you know which sites are safe.</p>\n<p>BETTER Anti-bot Protection— Block contact with criminals’ computers based on the very latest research and reputation. NEW Home Screen— Navigate easily through common security tasks with a redesigned home screen that supports touch-friendly devices. ENHANCED Reports— Quickly understand how your protections are securing your data and system.</p>\n<p>PC Tune-up— Remove unused applications, cached browser files, and other junk to speed up your PC.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>McAfee AntiVirus 1-Year / 10-Device</strong> — McAfee AntiVirus digital license for 1 Year / 10 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "59.82",
+ "regularPrice": "64.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/mcafee-antivirus-1-year-10-device.png",
+   "alt": "McAfee AntiVirus 1-Year / 10-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "mcafee",
+  "home-users"
+ ],
+ "tags": [
+  "mcafee-antivirus"
+ ],
+ "brands": [
+  "mcafee"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/mcafee-antivirus-1-year-1-pc/",
+   "price": "39.99"
+  },
+  {
+   "label": "3 Year 1 PC",
+   "url": "/product/mcafee-antivirus-3-year-1-pc/",
+   "price": "59.99"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "name": "Avast Ultimate 1-Year / 10-Device (Digital License)",
+ "sku": "AUB-0010-12",
+ "type": "simple",
+ "description": "<h2>Avast Ultimate 1-Year / 10-Device (Digital License)</h2>\n<p><strong>Avast Ultimate</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>All Avast Premium features plus Cleanup and Speed Up tools</li>\n  <li>Built-in SecureLine VPN for private browsing anywhere</li>\n  <li>AntiTrack Premium masks your digital fingerprint</li>\n  <li>Password protection and Wi-Fi security scanner</li>\n  <li>One license covers PC, Mac, Android and iOS</li>\n</ul>\n<p>Avast Ultimate 1-Year / 10-Device is a genuine Avast digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Ultimate 1-Year / 10-Device</strong> — Avast Ultimate digital license for 1 Year / 10 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "110.67",
+ "regularPrice": "119.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/avast-ultimate-1-year-10-device.png",
+   "alt": "Avast Ultimate 1-Year / 10-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "avast",
+  "home-users"
+ ],
+ "tags": [
+  "avast-ultimate"
+ ],
+ "brands": [
+  "avast"
+ ],
+ "variants": [
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/avast-ultimate-2-year-10-device/",
+   "price": "207.78"
+  },
+  {
+   "label": "3 Year 10 Devices",
+   "url": "/product/avast-ultimate-3-year-10-device/",
+   "price": "310.90"
+  },
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avast-ultimate-1-year-1-pc/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 3 Devices",
+   "url": "/product/avast-ultimate-1-year-3-device/",
+   "price": "84.79"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/avast-ultimate-1-year-5-device/",
+   "price": "87.99"
+  },
+  {
+   "label": "2 Year 1 PC",
+   "url": "/product/avast-ultimate-2-year-1-pc/",
+   "price": "59.99"
+  }
+ ]
+}

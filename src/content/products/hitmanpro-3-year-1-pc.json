@@ -1,0 +1,33 @@
+{
+ "name": "HitmanPro 3-Year / 1-PC (Digital License)",
+ "sku": "HMP3Y1U",
+ "type": "simple",
+ "description": "<h2>HitmanPro 3-Year / 1-PC (Digital License)</h2>\n<p><strong>HitmanPro</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>HitmanPro on-demand malware scanner and remover</li>\n  <li>Finds and removes deeply hidden threats others miss</li>\n  <li>Cloud-based verdicts catch the newest malware</li>\n  <li>Kickstart on USB rescues unbootable infected PCs</li>\n  <li>30-day money-back guarantee on licenses</li>\n</ul>\n<p>HitmanPro 3-Year / 1-PC is a genuine HitmanPro digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>Overview</h3>\n<p>Second Opinion Malware Scanner If your child is not feeling well and you suspect he or she has a virus infection you're going to visit your doctor. But what do you do when the doctor tells you that he cannot find anything but your child still does not feel very well? Of course, you go to visit another doctor for a second opinion. This is the same what HitmanPro does for your computer.</p>\n<p>HitmanPro is a second opinion scanner, designed to rescue your computer from malware (viruses, trojans, rootkits, etc.) that have infected your computer despite all the security measures you have taken (such as anti virus software, firewalls, etc.). Why A Second Opinion?</p>\n<p>Research shows that computers are still run a chance of getting infected because the existing anti virus program is not giving you a 100% protection. \"32% of computers infected, despite presence of anti virus program.\" Just relying on a single vendor is not sufficient to completely protect you. You do need a second source to make sure you are secure.</p>\n<p>But in most cases, installing a second anti virus program is not a viable solution. Two programs are effecting the performance of the computer dramatically, and sometimes even conflict causing the computer to crash. HitmanPro is designed to work alongside existing security programs without any conflicts.</p>\n<p>It scans the computer quickly (less than 5 minutes) and does not slow down the computer (except for the few minutes it is scanning). HitmanPro does not need to be installed. It can be run straight from a USB flash drive, a CD/DVD, local or network attached hard drive. Behavioural Scan SurfRight has done an extensive research of malware files to determine the common characteristics (behaviour) of malware.</p>\n<p>The HitmanPro client uses this research in its Behavioural Scan, when it scans the computer for virus activities or suspicious files that have the characteristics of malware. Scan Cloud For the files that are classified as suspicious, the HitmanPro client sends a request to the Scan Cloud for confirmation if these files are indeed malicious.</p>\n<p>The Scan Cloud is a cluster of multiple computers, residing on the Internet. The Scan Cloud will respond to this request with the answer: Safe Malicious Unknown When the file is unknown, the HitmanPro client uploads the file to the Scan Cloud where the file is scanned using the anti virus programs of 5 different vendors. Each of these anti virus programs analyzes the file and responds with \"safe\" or \"malicious\".</p>\n<p>Malware Removal When the file is classified as malicious by the Scan Cloud, the HitmanPro client is placing the infection into quarantine. Various techniques ensure that all infections are completely removed without false positives.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Year</li>\n  <li><strong>Coverage:</strong> 1 Pc</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>HitmanPro 3-Year / 1-PC</strong> — HitmanPro digital license for 3 Year / 1 Pc.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "46.40",
+ "regularPrice": "49.95",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/hitmanpro-3-year-1-pc.png",
+   "alt": "HitmanPro 3-Year / 1-PC (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "hitmanpro",
+  "home-users"
+ ],
+ "tags": [
+  "hitmanpro"
+ ],
+ "brands": [
+  "hitmanpro"
+ ],
+ "variants": []
+}

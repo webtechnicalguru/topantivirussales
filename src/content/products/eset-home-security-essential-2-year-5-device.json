@@ -1,0 +1,89 @@
+{
+ "name": "ESET Home Security Essential 2-Year / 5-Device (Digital License)",
+ "sku": "EHSE-N2-05-USAX",
+ "type": "simple",
+ "description": "<h2>ESET Home Security Essential 2-Year / 5-Device (Digital License)</h2>\n<p><strong>ESET Home Security Essential</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Multi-layered malware detection with machine-learning heuristics</li>\n  <li>Ransomware shield and exploit blocker protect documents and system files</li>\n  <li>Password manager and basic data breach checker included</li>\n  <li>Lightweight agent — minimal impact on PC performance</li>\n  <li>Parental controls and webcam protection on supported devices</li>\n</ul>\n<p>ESET Home Security Essential 2-Year / 5-Device is a genuine ESET digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>Overview</h3>\n<p>ESET HOME Security Essential delivers comprehensive protection for your digital life, all built on ESET’s legendary antivirus technology. Secure your smart home, shield your webcam, benefit from safer browsing and online banking, and more. This solution includes Anti-Theft to easily lock and locate devices, and monthly security reports. Protection made simple.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Year</li>\n  <li><strong>Coverage:</strong> 5 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA</li>\n</ul>",
+ "shortDescription": "<p><strong>ESET Home Security Essential 2-Year / 5-Device</strong> — ESET Home Security Essential digital license for 2 Year / 5 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA region.</p>",
+ "price": "89.19",
+ "regularPrice": "97.49",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/eset-home-security-essential-2-year-5-device.png",
+   "alt": "ESET Home Security Essential 2-Year / 5-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "eset",
+  "home-users"
+ ],
+ "tags": [
+  "eset-home-security-essential"
+ ],
+ "brands": [
+  "eset"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/eset-home-security-essential-1-year-10-device/",
+   "price": "88.12"
+  },
+  {
+   "label": "2 Year 1 Devices",
+   "url": "/product/eset-home-security-essential-2-year-1-device/",
+   "price": "70.69"
+  },
+  {
+   "label": "2 Year 3 Devices",
+   "url": "/product/eset-home-security-essential-2-year-3-device/",
+   "price": "83.29"
+  },
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/eset-home-security-essential-2-year-10-device/",
+   "price": "128.53"
+  },
+  {
+   "label": "3 Year 1 Devices",
+   "url": "/product/eset-home-security-essential-3-year-1-device/",
+   "price": "94.53"
+  },
+  {
+   "label": "3 Year 3 Devices",
+   "url": "/product/eset-home-security-essential-3-year-3-device/",
+   "price": "118.01"
+  },
+  {
+   "label": "3 Year 5 Devices",
+   "url": "/product/eset-home-security-essential-3-year-5-device/",
+   "price": "139.37"
+  },
+  {
+   "label": "3 Year 10 Devices",
+   "url": "/product/eset-home-security-essential-3-year-10-device/",
+   "price": "185.04"
+  },
+  {
+   "label": "1 Year 1 Devices",
+   "url": "/product/eset-home-security-essential-1-year-1-device/",
+   "price": "49.99"
+  },
+  {
+   "label": "1 Year 3 Devices",
+   "url": "/product/eset-home-security-essential-1-year-3-device/",
+   "price": "79.99"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/eset-home-security-essential-1-year-5-device/",
+   "price": "89.99"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "name": "AVG Secure VPN 1-Year / 10-Devices (Digital License)",
  "sku": "15772",
  "type": "simple",
- "description": "<h2>AVG Secure VPN 1-Year / 10-Devices</h2>\n<p>AVG Secure VPN encrypts your connection to keep your browsing private on any network.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Bank-grade encryption on public and home Wi-Fi</li>\n  <li>Servers in dozens of countries for faster connections</li>\n  <li>No-logs policy for your browsing activity</li>\n  <li>Works on up to the licensed number of devices</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "description": "<h2>AVG Secure VPN 1-Year / 10-Devices</h2>\n<p>AVG Secure VPN encrypts your connection to keep your browsing private on any network.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Bank-grade encryption on public and home Wi-Fi</li>\n  <li>Servers in dozens of countries for faster connections</li>\n  <li>No-logs policy for your browsing activity</li>\n  <li>Works on up to the licensed number of devices</li>\n</ul>\n<h3>Overview</h3>\n<p>AVG Secure VPN AVG Secure VPN Virtual Private Network (VPN) gives you a secure and private connection to unrestricted internet access. It does that by encrypting your connection so nobody can snoop on your online activity. The result? Secure and private access to any site — anywhere, anytime. That’s your favourite sites, shows and subscription services all with uncensored access.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
  "shortDescription": "<p><strong>AVG Secure VPN 1-Year / 10-Devices</strong> — AVG Secure VPN encrypts your connection to keep your browsing private on any network.</p>\n<p>Digital license for 1 Year covering 10-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
  "price": "35.99",
  "regularPrice": "79.99",
@@ -42,8 +42,8 @@
  "variants": [
   {
    "label": "2 Year 10 Devices",
-   "url": "/product/avg-secure-vpn-2-year-10-device/",
-   "price": "138.76"
+   "url": "/product/avg-secure-vpn-2-year-10-devices/",
+   "price": "136.23"
   }
  ]
 }

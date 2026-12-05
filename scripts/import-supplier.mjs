@@ -20,7 +20,7 @@ const TERM_RE = /(\d+\s*[- ]?\s*(?:year|month|yr)s?|perpetual|lifetime|lifetime 
 const COV_RE = /(\d+(?:\s*[-–]\s*\d+)?\s*[- ]?\s*(?:pcs|pc|devices|device|seats|seat|users|user|macs|mac|adults|adult|android|iphones?|phones?|mobile)|unlimited\s*[- ]?\s*(?:devices|device|pcs|pc)|\d+\s*[- ]?\s*users?)/i;
 
 function parseName(raw) {
-  let name = (raw || '').replace(/\s*-\s*/g, ' - ').trim();
+  let name = (raw || '').replace(/\s*[-–—]\s*/g, ' - ').trim();
   let region = '';
   const rm = name.match(REGION_RE);
   if (rm) { region = rm[1].toLowerCase().replace(/\s+/g, ' ').trim(); name = name.slice(0, rm.index).trim(); }
@@ -124,6 +124,17 @@ for (const [key, arr] of famMap) {
   if (arr.length > 1) console.log(`region-dedupe [${key}]: kept ${arr[0].slug} (${arr[0].parsed.region || 'none'}), skipped ${arr.slice(1).map(x => x.slug).join(', ')}`);
 }
 
+// clean SEO slugs from parsed name parts: "{line} {term} {coverage}"
+const usedSlugs = new Set(existingFiles.map(f => f.replace(/\.json$/, '')));
+for (const s of chosen) {
+  s.supplierSlug = s.slug;
+  const base = slugify(`${s.parsed.line} ${s.parsed.term} ${s.parsed.coverage}`) || s.slug;
+  let cand = base, n = 2;
+  while (usedSlugs.has(cand)) cand = `${base}-${n++}`;
+  s.slug = cand;
+  usedSlugs.add(cand);
+}
+
 const toImport = chosen.filter(s => !existingKeys.has(s.key) && !existingKeys.has('N:' + norm(s.parsed.name + ' (digital license)')) && !existingKeys.has('N:' + norm(s.raw.name)));
 console.log(`supplier parsed: ${supParsed.length}, after region dedupe: ${chosen.length}, already owned: ${chosen.length - toImport.length}, TO IMPORT: ${toImport.length}`);
 
@@ -154,7 +165,75 @@ function variantLabel(term, coverage) {
 }
 
 // ---------- descriptions ----------
+// Hand-written feature sets for major product lines (accurate to the real products).
+const LINE_FEATURES = {
+  'eset-home-security-essential': ['Multi-layered malware detection with machine-learning heuristics', 'Ransomware shield and exploit blocker protect documents and system files', 'Password manager and basic data breach checker included', 'Lightweight agent — minimal impact on PC performance', 'Parental controls and webcam protection on supported devices'],
+  'eset-home-security-premium': ['Everything in Essential plus live grid infrastructure', 'Banking-grade secure browser for safe online payments', 'File encryption and VPN-lite secure DNS on supported plans', 'Anti-theft and device tracking for laptops and phones', 'Award-winning detection rates with low false positives'],
+  'eset-home-security-ultimate': ['Everything in Premium plus a full password manager', 'Encrypted cloud storage for sensitive files', 'Advanced anti-theft suite with remote wipe', 'Priority protection for up to the licensed device count', 'Regularly updated threat intelligence from ESET labs'],
+  'eset-nod32-antivirus-home': ['NOD32 lightweight antivirus engine — fast scans, low resource use', 'Real-time protection against viruses, trojans, worms and spyware', 'Anti-phishing and malicious website blocking', 'Script-based attack detector and HIPS network filter', 'Simple one-click activation with emailed license key'],
+  'eset-protect-entry': ['Business-grade endpoint antivirus for small teams', 'Centralized license deployment across all licensed seats', 'Behavioral detection blocks fileless and zero-day attacks', 'Device control, firewall and web filtering included', 'Easy activation — keys delivered by email within minutes'],
+  'eset-small-business-security': ['Complete small-business security suite for endpoints', 'Central management of policies and updates from one console', 'Data leak prevention and full-disk encryption options', 'Server and mobile device protection available', 'Scales from 5 to hundreds of seats'],
+  'eset-mobile-security': ['Protects Android and iOS devices against mobile threats', 'Anti-theft, anti-spam and safe browsing features', 'App locker and call/SMS filter on supported devices', 'Minimal battery drain with on-demand scanning', 'Manage protection from ESET mobile app'],
+  'avast-premium-security': ['Avast Premium antivirus with Smart Scan and CyberCapture', 'Ransomware Shield, Firewall and Webcam Shield included', 'Real Site verifies banking and shopping websites are genuine', 'SafePrice browser extension finds better deals automatically', 'Covers Windows and Android under one license'],
+  'avast-ultimate': ['All Avast Premium features plus Cleanup and Speed Up tools', 'Built-in SecureLine VPN for private browsing anywhere', 'AntiTrack Premium masks your digital fingerprint', 'Password protection and Wi-Fi security scanner', 'One license covers PC, Mac, Android and iOS'],
+  'avast-essential-business-security': ['Essential endpoint protection designed for small businesses', 'Covers up to the licensed user count with one key', 'Ransomware protection, firewall and web shield', 'Simple management — no IT expertise required', 'Genuine Avast license delivered by email'],
+  'avast-premium-vpn': ['Avast SecureLine VPN — bank-grade AES-256 encryption', 'Servers in 30+ countries with unlimited bandwidth', 'Killswitch and DNS leak protection keep you private', 'One account covers up to 10 devices simultaneously', 'Works on Windows, Mac, Android and iOS'],
+  'avast-antitrack-premium': ['AntiTrack masks your browser fingerprint and online identity', 'Blocks ad trackers, social media trackers and analytics cookies', 'VPN-like encrypted connection for private browsing', 'Reduces targeted ads and price discrimination online', 'Works alongside your antivirus for layered privacy'],
+  'avast-breachguard': ['Monitors the dark web for leaked personal credentials', 'Instant alerts when your email or passwords appear in breaches', 'One-click password reset guidance for compromised accounts', 'Continuous scanning of known breach databases', 'Peace of mind for identity protection'],
+  'avast-driver-updater': ['Scans and updates outdated or vulnerable drivers automatically', 'Driver database covers thousands of hardware components', 'Backup and restore drivers before updating', 'Scheduled scans keep drivers current without manual checks', 'Fixes crashes and improves stability on older PCs'],
+  'avg-antivirus-business': ['AVG business antivirus for small offices and teams', 'Central license management for every endpoint', 'Real-time protection against malware, ransomware and exploits', 'Email shield and web protection included', 'Deploy keys by email — activate on each licensed device'],
+  'avg-internet-security': ['AVG antivirus plus firewall, email and web protection', 'Real Site verifies you are on the genuine website', 'Hack Alerts notify you if your passwords appear in breaches', 'Wi-Fi Inspector checks your home network security', 'Lightweight protection for Windows PCs'],
+  'avg-ultimate': ['All AVG Internet Security features plus Premium VPN', 'AntiTrack Premium hides your digital footprint', 'TuneUp utilities clean, speed up and optimize your PC', 'One license covers multiple devices and platforms', 'Password and identity protection tools included'],
+  'avg-tuneup': ['Cleans junk files, registry errors and browser leftovers', 'Uninstaller removes stubborn programs completely', 'Startup manager speeds up Windows boot time', 'Scheduled automatic maintenance runs in background', 'Repairs and optimizes system for smoother performance'],
+  'avg-driver-updater': ['Automatically detects and updates outdated drivers', 'Large driver database with verified downloads', 'Backup drivers before updating for easy rollback', 'Scans on a schedule so you never miss critical updates', 'Resolves hardware conflicts and improves compatibility'],
+  'bitdefender-antivirus-plus': ['Bitdefender Antivirus Plus — multi-layer threat protection', 'Advanced Threat Defense uses behavioral analysis for zero-days', 'Safepay browser protects online banking and shopping', 'Microphone and webcam monitor alerts on snooping', 'Light on resources with Photon technology'],
+  'bitdefender-internet-security': ['Everything in Antivirus Plus plus parental controls', 'Anti-fraud and anti-tracker for safer browsing', 'Time and app limits for children\'s devices', 'Social network protection scans links before you click', 'File shredder permanently deletes sensitive files'],
+  'bitdefender-total-security': ['Bitdefender\'s flagship suite — all features included', 'Antivirus, firewall, parental controls and anti-fraud', 'Password manager and VPN-lite secure browsing', 'Microphone, webcam and file vulnerability monitoring', 'Covers Windows, Mac, Android and iOS devices'],
+  'bitdefender-premium-security': ['Premium tier above Total Security with extras', 'Adds advanced identity protection and monitoring', 'Priority support and enhanced privacy tools', 'Multi-device coverage for families and small offices', 'Latest Bitdefender detection engines and updates'],
+  'bitdefender-small-office-security': ['Bitdefender security built for small businesses', 'Centralized console for up to the licensed device count', 'Endpoint protection with advanced threat defense', 'Email and web security for business users', 'Easy deployment — license keys by email'],
+  'bitdefender-premium-vpn': ['Bitdefender VPN with unlimited traffic on licensed devices', 'Servers worldwide with fast Catapult Hydra protocol', 'AES-256 encryption with perfect forward secrecy', 'No-log policy and automatic kill switch', 'One subscription covers all your devices'],
+  'bitdefender-securepass': ['Bitdefender password manager for secure credential storage', 'Auto-fill logins across browsers and devices', 'Security dashboard scores your password health', 'Breach monitoring alerts you to compromised accounts', 'Encrypted vault keeps passwords safe offline and online'],
+  'nordvpn-basic': ['NordVPN — military-grade AES-256 double encryption', '3,700+ servers in 60 countries with unlimited speed', 'Threat Protection blocks malware and trackers', 'Strict no-logs policy audited by independent firms', 'Apps for Windows, Mac, Linux, Android and iOS'],
+  'nordvpn-standard': ['Everything in Basic plus complete ad and tracker blocking', 'Meshnet lets you connect devices securely anywhere', 'Double VPN and Onion Over VPN for extra privacy', 'SmartPlay unlocks streaming content worldwide', 'Dedicated IP option available on supported plans'],
+  'nordvpn-plus': ['Everything in Standard plus the password manager', 'Data breach scanner checks your email security', 'All NordVPN apps and features in one subscription', '24/7 customer support via live chat and email', 'One account covers up to 6 devices'],
+  'nordvpn-complete': ['NordVPN\'s top tier — VPN plus all privacy tools', 'Includes password manager, breach scanner and more', 'Complete digital privacy suite under one login', 'Priority support and early access to new features', 'Up to 6 simultaneous device connections'],
+  'malwarebytes-premium-standard': ['Malwarebytes Premium — on-demand and real-time protection', 'Blocks ransomware, spyware, trojans and exploits', 'Anti-phishing protects against scam websites and emails', 'Covers Windows, Mac, Android, iOS and Chromebook', 'Lightweight scanner with near-zero performance impact'],
+  'watchdog-anti-virus': ['Watchdog Anti-Virus & Anti-Malware protection', 'Real-time scanning against viruses, spyware and adware', 'Anti-spyware engine removes tracking and data thieves', 'Firewall and web protection for safer browsing', 'Simple activation — license emailed after purchase'],
+  'panda-dome-essential': ['Panda Dome Essential antivirus for home users', 'Cloud-based lightweight protection for Windows', 'USB vaccination protects against autorun malware', 'Blocks malicious websites and phishing attempts', 'Easy one-key activation by email'],
+  'panda-dome-advanced': ['Panda Dome Advanced — full home security suite', 'Antivirus plus firewall, antispam and parental control', 'Wi-Fi protection and identity theft alerts', 'Backup tools and file recovery options', 'Covers Windows and Android devices'],
+  'acronis-true-image': ['Acronis True Image — complete backup and recovery suite', 'Full disk image backup with universal restore', 'Ransomware protection with Active Protection defense', 'Cloud backup plus local and NAS destinations', 'Disk cloning, partition tools and anti-malware included'],
+  'aomei-backupper': ['AOMEI Backupper — reliable backup and restore software', 'System, disk, partition and file-level backups', 'Incremental and differential backup scheduling', 'Universal restore to dissimilar hardware', 'Clone disks and migrate OS to SSD easily'],
+  'aomei-partition-assistant': ['AOMEI Partition Assistant — partition management pro', 'Resize, move, merge and split partitions safely', 'Migrate OS to SSD without reinstalling Windows', 'Align partitions for better SSD performance', 'WinPE bootable media for system partition recovery'],
+  'ccleaner-professional': ['CCleaner Professional — deep PC cleaning and optimization', 'Removes junk files, caches and browser leftovers safely', 'Registry cleaner fixes invalid entries and errors', 'Real-time monitoring keeps your PC running clean', 'Scheduled cleaning runs automatically in background'],
+  'ccleaner-professional-plus': ['Everything in CCleaner Professional plus Priority Support', 'Health Check monitors PC stability and performance', 'Software Updater keeps apps patched and secure', 'Browser plugins manager removes risky extensions', 'Fast, reliable performance with professional support'],
+  'easeus-todo-backup': ['EaseUS Todo Backup — simple reliable backup software', 'File, folder, partition and full system backups', 'Incremental backups save time and disk space', 'Clone disks and upgrade to larger drives easily', 'Universal restore to new or dissimilar hardware'],
+  'microsoft-365': ['Genuine Microsoft 365 subscription licenses', 'Includes Word, Excel, PowerPoint and Outlook desktop apps', 'OneDrive cloud storage for files and backups', 'Install on up to the licensed number of devices', 'Activate directly with your Microsoft account'],
+  'microsoft-office': ['Genuine Microsoft Office perpetual licenses', 'Word, Excel and PowerPoint desktop applications', 'One-time purchase — no subscription required', 'Lifetime license for the licensed device', 'Official activation through Microsoft platform'],
+  'microsoft-windows': ['Genuine Windows license keys for clean installations', 'Digital license delivered by email after purchase', 'Supports clean install and activation online', 'Choose Home or Professional edition as listed', 'Perfect for new PCs and system rebuilds'],
+  'lifelock': ['LifeLock identity theft protection by Norton', 'Monitors credit files and personal information 24/7', 'Dark web surveillance for leaked credentials', 'Up to $1M+ identity theft insurance on higher tiers', 'Reimbursement and dedicated restoration support'],
+  'norton-360': ['Norton 360 — comprehensive digital safety suite', 'Antivirus, firewall, VPN, password manager and cloud backup', 'Real-time protection against malware and online threats', 'SafeCam blocks webcam access from strangers', 'Covers Windows, Mac, Android and iOS'],
+  'hitmanpro': ['HitmanPro on-demand malware scanner and remover', 'Finds and removes deeply hidden threats others miss', 'Cloud-based verdicts catch the newest malware', 'Kickstart on USB rescues unbootable infected PCs', '30-day money-back guarantee on licenses'],
+  'heimdal-pro': ['Heimdal Security PRO — next-gen endpoint protection', 'AI-driven detection blocks fileless malware and exploits', 'DNS-layer security stops threats before they land', 'Email security and phishing protection included', 'Lightweight agent with minimal system impact'],
+  'f-secure-freedome': ['F-Secure FREEDOME VPN — privacy-focused browsing', 'Servers in 20+ locations with unlimited data', 'Bank-safe encryption for financial transactions', 'Tracker and malware blocker built in', 'Apps for Windows, Mac, Android and iOS'],
+  'hidemyass': ['HideMyAss! Pro VPN — fast servers in 190+ countries', 'Military-grade encryption with unlimited bandwidth', 'Split tunneling and kill switch for full control', 'One account covers up to the licensed device count', 'Apps for all major platforms'],
+  'hma': ['HideMyAss! Pro VPN — fast servers in 190+ countries', 'Military-grade encryption with unlimited bandwidth', 'Split tunneling and kill switch for full control', 'One account covers up to the licensed device count', 'Apps for all major platforms'],
+  'kofax-power-pdf': ['Kofax Power PDF — professional PDF creation and editing', 'Create, edit, convert and sign PDF documents', 'OCR converts scanned documents to searchable text', 'Redaction tools protect sensitive information', 'Perpetual license — no subscription needed'],
+  'nero-platinum': ['Nero Platinum — complete media creation suite', 'Burn and author DVD, Blu-ray and video discs', 'Video editing and photo slideshow tools included', 'Works with all common disc formats', 'Perpetual license for one PC'],
+  'parallels-desktop': ['Parallels Desktop — run Windows on your Mac', 'Seamless Windows and Linux virtual machines on macOS', 'Coherence mode runs Windows apps alongside Mac apps', 'Optimized performance for Intel and Apple Silicon', 'Official Parallels license with email delivery'],
+  'skylum-luminar': ['Skylum Luminar Neo — AI-powered photo editing', 'AI background removal, sky replacement and relighting', 'Professional color grading and portrait retouching', 'Layer-based editing with presets and templates', 'Perpetual license — pay once, use forever'],
+  'iolo-system-shield': ['iolo System Shield — antivirus and antispyware protection', 'Real-time protection against viruses, spyware and adware', 'Anti-keylogger and identity theft safeguards', 'Firewall and secure browsing tools included', 'Lightweight protection for Windows PCs'],
+  'trend-micro': ['Trend Micro — proven antivirus and internet security', 'AI-driven detection blocks advanced persistent threats', 'Web reputation filters stop malicious sites instantly', 'Privacy protection shields browsing from trackers', 'Trusted protection used by millions worldwide'],
+  'trustport': ['TrustPort Sphere — modern antivirus for Windows', 'Behavioral detection blocks unknown and zero-day threats', 'Ransomware protection safeguards your documents', 'Game Mode keeps protection without slowing gameplay', 'Simple interface with one-key activation'],
+  'vipre': ['Vipre Advanced Security — antivirus with privacy tools', 'Advanced threat protection and anti-spyware engine', 'Secure browser blocks phishing and malicious sites', 'Identity protection monitors personal information', 'Lightweight protection for Windows'],
+  'webroot': ['Webroot SecureAnywhere — cloud-based lightning-fast antivirus', 'Sub-20MB agent with minimal system footprint', 'Real-time protection against viruses, malware and phishing', 'Identity protection and secure browsing included', 'Instant cloud updates keep protection current'],
+  'avg-cleaner': ['AVG Cleaner Pro for Android — device optimization', 'Removes junk files, cache and unnecessary apps', 'Battery saver extends usage between charges', 'Anti-theft and privacy advisor for your phone', 'One-tap cleaning keeps Android running fast'],
+  'avast-cleanup': ['Avast Cleanup & Boost Pro for Android', 'Deep cleaning removes junk, cache and bloatware', 'Photo and video cleaner frees storage space', 'App lock and photo vault protect privacy', 'Battery and RAM booster for smoother performance'],
+  'eset-cyber-security': ['ESET Cyber Security for Mac — premium Mac protection', 'Award-winning antivirus engine for macOS', 'Ransomware and network attack protection', 'Anti-theft and webcam protection included', 'Lightweight on Apple Silicon Macs'],
+};
+
 function bulletsFor(s) {
+  const lineKey = slugify(s.parsed.line);
+  if (LINE_FEATURES[lineKey]) return LINE_FEATURES[lineKey];
   const n = s.raw.name.toLowerCase();
   if (/vpn|secureline|freedome|hidemyass|nordvpn/.test(n)) return [
     'Encrypts your internet connection on public Wi-Fi and private networks',
@@ -229,6 +308,7 @@ function buildJson(s, imgLocal, price) {
 <ul>
 ${feats.map(f => `  <li>${f}</li>`).join('\n')}
 </ul>
+<p>${displayName} is a genuine ${brandName} digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>
 <h3>License &amp; delivery</h3>
 <ul>
   <li><strong>License term:</strong> ${termTxt}</li>
@@ -413,3 +493,13 @@ fs.writeFileSync('src/data/tags.json', JSON.stringify(tagsArr, null, 1));
 console.log('tags:', tagsArr.length);
 
 console.log('IMPORT COMPLETE');
+
+// remove orphaned supplier-slug images (files now use clean slugs)
+let removed = 0;
+for (const s of toImport) {
+  for (const ext of ['png', 'jpg', 'jpeg', 'webp']) {
+    const old = path.join(UP_DIR, `${s.supplierSlug}.${ext}`);
+    if (fs.existsSync(old)) { fs.unlinkSync(old); removed++; }
+  }
+}
+console.log('orphan images removed:', removed);

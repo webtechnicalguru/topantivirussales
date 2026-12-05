@@ -1,0 +1,59 @@
+{
+ "name": "Bitdefender Small Office Security 1-Year / 20-Device (Digital License)",
+ "sku": "5949958021994",
+ "type": "simple",
+ "description": "<h2>Bitdefender Small Office Security 1-Year / 20-Device (Digital License)</h2>\n<p><strong>Bitdefender Small Office Security</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Bitdefender security built for small businesses</li>\n  <li>Centralized console for up to the licensed device count</li>\n  <li>Endpoint protection with advanced threat defense</li>\n  <li>Email and web security for business users</li>\n  <li>Easy deployment — license keys by email</li>\n</ul>\n<p>Bitdefender Small Office Security 1-Year / 20-Device is a genuine Bitdefender digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 20 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Bitdefender Small Office Security 1-Year / 20-Device</strong> — Bitdefender Small Office Security digital license for 1 Year / 20 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "235.48",
+ "regularPrice": "249.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/bitdefender-small-office-security-1-year-20-device.png",
+   "alt": "Bitdefender Small Office Security 1-Year / 20-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "bitdefender",
+  "business"
+ ],
+ "tags": [
+  "bitdefender-small-office-security"
+ ],
+ "brands": [
+  "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "2 Year 5 Devices",
+   "url": "/product/bitdefender-small-office-security-2-year-5-device/",
+   "price": "157.01"
+  },
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/bitdefender-small-office-security-2-year-10-device/",
+   "price": "231.80"
+  },
+  {
+   "label": "2 Year 20 Devices",
+   "url": "/product/bitdefender-small-office-security-2-year-20-device/",
+   "price": "372.27"
+  },
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/bitdefender-small-office-security-1-year-10-device/",
+   "price": "99.99"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/bitdefender-small-office-security-1-year-5-device/",
+   "price": "89.99"
+  }
+ ]
+}

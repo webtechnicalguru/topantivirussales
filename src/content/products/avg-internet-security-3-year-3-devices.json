@@ -3,7 +3,7 @@
  "name": "AVG Internet Security 3-Year / 3-Devices (Digital License)",
  "sku": "15788",
  "type": "simple",
- "description": "<h2>AVG Internet Security 3-Year / 3-Devices</h2>\n<p>AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus and anti-malware protection</li>\n  <li>SafePrice browser extension warns about unsafe shopping sites</li>\n  <li>Webcam Shield blocks unauthorized camera access</li>\n  <li>Enhanced firewall for safer online activity</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 3-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "description": "<h2>AVG Internet Security 3-Year / 3-Devices</h2>\n<p>AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus and anti-malware protection</li>\n  <li>SafePrice browser extension warns about unsafe shopping sites</li>\n  <li>Webcam Shield blocks unauthorized camera access</li>\n  <li>Enhanced firewall for safer online activity</li>\n</ul>\n<h3>Overview</h3>\n<p>AVG Internet Security - 3-Year / 3-Devices AVG Protection covers 3 devices Protects PC, Mac®, and AndroidTM devices Manage them all from a single screen Remotely scan from any PC or Android</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 3-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
  "shortDescription": "<p><strong>AVG Internet Security 3-Year / 3-Devices</strong> — AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<p>Digital license for 3 Years covering 3-Devices. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
  "price": "99.99",
  "regularPrice": "179.99",
@@ -57,8 +57,8 @@
   },
   {
    "label": "2 Year 10 Devices",
-   "url": "/product/avg-internet-security-2year-10devices/",
-   "price": "126.65"
+   "url": "/product/avg-internet-security-2-year-10-devices/",
+   "price": "123.64"
   },
   {
    "label": "3 Year 1 PC",
@@ -67,8 +67,8 @@
   },
   {
    "label": "3 Year 10 Devices",
-   "url": "/product/avg-internet-security-3year-10devices/",
-   "price": "188.39"
+   "url": "/product/avg-internet-security-3-year-10-devices/",
+   "price": "183.77"
   }
  ]
 }

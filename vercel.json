@@ -5,38 +5,581 @@
     {
       "source": "/uploads/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/fonts/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/_astro/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/cart.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
       ]
     }
   ],
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "(.*)\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*)\\.vercel\\.app"
+        }
+      ],
       "destination": "https://www.topantivirussales.com/$1",
       "permanent": true
     },
-    { "source": "/wp-content/uploads/:path*", "destination": "/uploads/:path*", "permanent": true },
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/home/", "destination": "/", "permanent": true },
-    { "source": "/brand/:path*", "destination": "/product-category/:path*", "permanent": true }
+    {
+      "source": "/product/malwarebytes-premium-1-year-3-device-digital-license",
+      "destination": "/product/malwarebytes-premium-standard-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/malwarebytes-premium-1-year-3-device-digital-license/",
+      "destination": "/product/malwarebytes-premium-standard-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/avg-ultimate-1-year-2-devices-digital-license",
+      "destination": "/product/avg-ultimate-1-year-2-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/avg-ultimate-1-year-2-devices-digital-license/",
+      "destination": "/product/avg-ultimate-1-year-2-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-for-mac-1-year-1-mac-usa-canada",
+      "destination": "/product/bitdefender-antivirus-for-mac-1-year-1-mac",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-for-mac-1-year-1-mac-usa-canada/",
+      "destination": "/product/bitdefender-antivirus-for-mac-1-year-1-mac",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-for-mac-1-year-3-mac-usa-canada",
+      "destination": "/product/bitdefender-antivirus-for-mac-1-year-3-mac",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-for-mac-1-year-3-mac-usa-canada/",
+      "destination": "/product/bitdefender-antivirus-for-mac-1-year-3-mac",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-plus-1-year-1-pc-usa-canada",
+      "destination": "/product/bitdefender-antivirus-plus-1-year-1-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-plus-1-year-1-pc-usa-canada/",
+      "destination": "/product/bitdefender-antivirus-plus-1-year-1-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-plus-1-year-3-pc-usa-canada",
+      "destination": "/product/bitdefender-antivirus-plus-1-year-3-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-antivirus-plus-1-year-3-pc-usa-canada/",
+      "destination": "/product/bitdefender-antivirus-plus-1-year-3-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-family-pack-1-year-15-devices-usa-canada",
+      "destination": "/product/bitdefender-family-pack-1-year-15-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-family-pack-1-year-15-devices-usa-canada/",
+      "destination": "/product/bitdefender-family-pack-1-year-15-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-1-year-1-pc-usa-canada",
+      "destination": "/product/bitdefender-internet-security-1-year-1-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-1-year-1-pc-usa-canada/",
+      "destination": "/product/bitdefender-internet-security-1-year-1-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-1-year-3-pc-usa-canada",
+      "destination": "/product/bitdefender-internet-security-1-year-3-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-1-year-3-pc-usa-canada/",
+      "destination": "/product/bitdefender-internet-security-1-year-3-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-small-office-security-1-year-10-device-usa-canada",
+      "destination": "/product/bitdefender-small-office-security-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-small-office-security-1-year-10-device-usa-canada/",
+      "destination": "/product/bitdefender-small-office-security-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-small-office-security-1-year-5-device-usa-canada",
+      "destination": "/product/bitdefender-small-office-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-small-office-security-1-year-5-device-usa-canada/",
+      "destination": "/product/bitdefender-small-office-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-1-year-5-device-usa-canada",
+      "destination": "/product/bitdefender-total-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-1-year-5-device-usa-canada/",
+      "destination": "/product/bitdefender-total-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-cyber-security-for-mac-1-year-1-mac-usa",
+      "destination": "/product/eset-cyber-security-for-mac-1-year-1-mac",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-cyber-security-for-mac-1-year-1-mac-usa/",
+      "destination": "/product/eset-cyber-security-for-mac-1-year-1-mac",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-essential-1-year-1-device-usa-canada",
+      "destination": "/product/eset-home-security-essential-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-essential-1-year-1-device-usa-canada/",
+      "destination": "/product/eset-home-security-essential-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-essential-1-year-3-device-usa-canada",
+      "destination": "/product/eset-home-security-essential-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-essential-1-year-3-device-usa-canada/",
+      "destination": "/product/eset-home-security-essential-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-essential-1-year-5-device-usa-canada",
+      "destination": "/product/eset-home-security-essential-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-essential-1-year-5-device-usa-canada/",
+      "destination": "/product/eset-home-security-essential-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-premium-1-year-1-device-usa-canada",
+      "destination": "/product/eset-home-security-premium-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-premium-1-year-1-device-usa-canada/",
+      "destination": "/product/eset-home-security-premium-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-premium-1-year-3-device-usa-canada",
+      "destination": "/product/eset-home-security-premium-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-premium-1-year-3-device-usa-canada/",
+      "destination": "/product/eset-home-security-premium-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-premium-1-year-5-device-usa-canada",
+      "destination": "/product/eset-home-security-premium-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-home-security-premium-1-year-5-device-usa-canada/",
+      "destination": "/product/eset-home-security-premium-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-1-year-1-device-usa-canada",
+      "destination": "/product/eset-nod32-antivirus-home-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-1-year-1-device-usa-canada/",
+      "destination": "/product/eset-nod32-antivirus-home-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-1-year-3-device-usa-canada",
+      "destination": "/product/eset-nod32-antivirus-home-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-1-year-3-device-usa-canada/",
+      "destination": "/product/eset-nod32-antivirus-home-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-1-year-5-device-usa-canada",
+      "destination": "/product/eset-nod32-antivirus-home-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-1-year-5-device-usa-canada/",
+      "destination": "/product/eset-nod32-antivirus-home-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-small-business-security-1-year-10-devices-usa-canada",
+      "destination": "/product/eset-small-business-security-1-year-10-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-small-business-security-1-year-10-devices-usa-canada/",
+      "destination": "/product/eset-small-business-security-1-year-10-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-small-business-security-1-year-5-device-usa-canada",
+      "destination": "/product/eset-small-business-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-small-business-security-1-year-5-device-usa-canada/",
+      "destination": "/product/eset-small-business-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-premium-family-1-year-unlimited-devices-usa",
+      "destination": "/product/mcafee-premium-family-1-year-unlimited-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-premium-family-1-year-unlimited-devices-usa/",
+      "destination": "/product/mcafee-premium-family-1-year-unlimited-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-premium-individual-1-year-unlimited-devices-usa",
+      "destination": "/product/mcafee-premium-individual-1-year-unlimited-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-premium-individual-1-year-unlimited-devices-usa/",
+      "destination": "/product/mcafee-premium-individual-1-year-unlimited-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-1-year-3-device-usa-canada",
+      "destination": "/product/norton-360-deluxe-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-1-year-3-device-usa-canada/",
+      "destination": "/product/norton-360-deluxe-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-1-year-5-device-usa-canada",
+      "destination": "/product/norton-360-deluxe-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-1-year-5-device-usa-canada/",
+      "destination": "/product/norton-360-deluxe-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026-with-lifelock-select-1-year-5-device-usa",
+      "destination": "/product/norton-360-deluxe-2026-with-lifelock-select-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026-with-lifelock-select-1-year-5-device-usa/",
+      "destination": "/product/norton-360-deluxe-2026-with-lifelock-select-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-with-lifelock-select-1-year-5-device-usa-canada",
+      "destination": "/product/norton-360-deluxe-with-lifelock-select-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-with-lifelock-select-1-year-5-device-usa-canada/",
+      "destination": "/product/norton-360-deluxe-with-lifelock-select-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-premium-1-year-10-device-usa-canada",
+      "destination": "/product/norton-360-premium-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-premium-1-year-10-device-usa-canada/",
+      "destination": "/product/norton-360-premium-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-standard-1-year-1-device-usa-canada",
+      "destination": "/product/norton-360-standard-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-standard-1-year-1-device-usa-canada/",
+      "destination": "/product/norton-360-standard-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-secure-vpn-1-year-5-device-usa-canada",
+      "destination": "/product/norton-secure-vpn-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-secure-vpn-1-year-5-device-usa-canada/",
+      "destination": "/product/norton-secure-vpn-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-small-business-premium-1-year-10-device-usa-canada",
+      "destination": "/product/norton-small-business-premium-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-small-business-premium-1-year-10-device-usa-canada/",
+      "destination": "/product/norton-small-business-premium-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/vipre-advanced-security-1-year-1-device-global",
+      "destination": "/product/vipre-advanced-security-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/vipre-advanced-security-1-year-1-device-global/",
+      "destination": "/product/vipre-advanced-security-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-family-pack-2-years-15-devices-usa-canada",
+      "destination": "/product/bitdefender-family-pack-2-years-15-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-family-pack-2-years-15-devices-usa-canada/",
+      "destination": "/product/bitdefender-family-pack-2-years-15-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-2-years-3-pc-usa-canada",
+      "destination": "/product/bitdefender-internet-security-2-years-3-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-2-years-3-pc-usa-canada/",
+      "destination": "/product/bitdefender-internet-security-2-years-3-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-2-years-5-pc-usa-canada",
+      "destination": "/product/bitdefender-internet-security-2-years-5-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-internet-security-2-years-5-pc-usa-canada/",
+      "destination": "/product/bitdefender-internet-security-2-years-5-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-2-years-5-device-usa-canada",
+      "destination": "/product/bitdefender-total-security-2-years-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-2-years-5-device-usa-canada/",
+      "destination": "/product/bitdefender-total-security-2-years-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-total-protection-1-year-1-device-usa",
+      "destination": "/product/mcafee-total-protection-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-total-protection-1-year-1-device-usa/",
+      "destination": "/product/mcafee-total-protection-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-total-protection-1-year-5-devices-usa",
+      "destination": "/product/mcafee-total-protection-1-year-5-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-total-protection-1-year-5-devices-usa/",
+      "destination": "/product/mcafee-total-protection-1-year-5-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-utilities-ultimate-1-year-10-pc-global",
+      "destination": "/product/norton-utilities-ultimate-1-year-10-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-utilities-ultimate-1-year-10-pc-global/",
+      "destination": "/product/norton-utilities-ultimate-1-year-10-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/avg-tuneup-1-year-10-pcs",
+      "destination": "/product/avg-tuneup-1-year-10-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/avg-tuneup-1-year-10-pcs/",
+      "destination": "/product/avg-tuneup-1-year-10-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-1-device",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-1-device/",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-10-device",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-10-device/",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-3-device",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-3-device/",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-5-device",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-2-years-5-device/",
+      "destination": "/product/eset-nod32-antivirus-home-2-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-3-years-1-device",
+      "destination": "/product/eset-nod32-antivirus-home-3-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-3-years-1-device/",
+      "destination": "/product/eset-nod32-antivirus-home-3-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-3-years-10-device",
+      "destination": "/product/eset-nod32-antivirus-home-3-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-3-years-10-device/",
+      "destination": "/product/eset-nod32-antivirus-home-3-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-3-years-3-device",
+      "destination": "/product/eset-nod32-antivirus-home-3-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-nod32-antivirus-home-3-years-3-device/",
+      "destination": "/product/eset-nod32-antivirus-home-3-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-internet-security-1-year-10-devices",
+      "destination": "/product/mcafee-internet-security-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-internet-security-1-year-10-devices/",
+      "destination": "/product/mcafee-internet-security-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:path*",
+      "destination": "/uploads/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/brand/:path*",
+      "destination": "/product-category/:path*",
+      "permanent": true
+    }
   ]
 }

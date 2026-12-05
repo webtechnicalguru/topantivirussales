@@ -2,7 +2,7 @@
  "name": "AVG Internet Security 3-Year / 1-PC (Digital License)",
  "sku": "IST3601EN-OK",
  "type": "simple",
- "description": "<h2>AVG Internet Security 3-Year / 1-PC (Digital License)</h2>\n<p><strong>AVG Internet Security</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Award-winning antivirus engine blocks viruses, ransomware, spyware and phishing</li>\n  <li>Real-time protection scans files, downloads, emails and removable media</li>\n  <li>Safe browsing and anti-fraud tools warn about malicious websites</li>\n  <li>Automatic updates keep protection current against the latest threats</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Year</li>\n  <li><strong>Coverage:</strong> 1 Pc</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "description": "<h2>AVG Internet Security 3-Year / 1-PC (Digital License)</h2>\n<p><strong>AVG Internet Security</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>AVG antivirus plus firewall, email and web protection</li>\n  <li>Real Site verifies you are on the genuine website</li>\n  <li>Hack Alerts notify you if your passwords appear in breaches</li>\n  <li>Wi-Fi Inspector checks your home network security</li>\n  <li>Lightweight protection for Windows PCs</li>\n</ul>\n<p>AVG Internet Security 3-Year / 1-PC is a genuine AVG digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>Overview</h3>\n<p>Protection that actually speeds up your PC Some security products slow down your PC; AVG Internet Security speeds it up, by accelerating the download of content-rich files. Faster system start-up and support for Flash and HD video means you can enjoy online video like YouTube faster than ever before. AVG Accelerator AVG Accelerator maximises your computer's connectivity to deliver content faster.</p>\n<p>It accelerates the download of binary files and minimizes the hangs and delays while watching videos on YouTube. AVG Accelerator is enabled as a default setting when you switch on. AVG System Tools AVG's System Tools monitors your PC to allow you to turn off unneeded applications that auto-run at Windows start-up - plus the System Monitor option also provides information about which processes are running.</p>\n<p>Using this tool, you can make informed decisions about the trust level inside your computer and the safety of your files.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Year</li>\n  <li><strong>Coverage:</strong> 1 Pc</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
  "shortDescription": "<p><strong>AVG Internet Security 3-Year / 1-PC</strong> — AVG Internet Security digital license for 3 Year / 1 Pc.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
  "price": "115.76",
  "regularPrice": "121.99",
@@ -32,13 +32,13 @@
  "variants": [
   {
    "label": "2 Year 10 Devices",
-   "url": "/product/avg-internet-security-2year-10devices/",
-   "price": "126.65"
+   "url": "/product/avg-internet-security-2-year-10-devices/",
+   "price": "123.64"
   },
   {
    "label": "3 Year 10 Devices",
-   "url": "/product/avg-internet-security-3year-10devices/",
-   "price": "188.39"
+   "url": "/product/avg-internet-security-3-year-10-devices/",
+   "price": "183.77"
   },
   {
    "label": "1 Year 1 PC",

@@ -1,0 +1,49 @@
+{
+ "name": "AVG AntiVirus Business 1-Year / 1-4 Seats (Digital License)",
+ "sku": "AVB1YR-1",
+ "type": "simple",
+ "description": "<h2>AVG AntiVirus Business 1-Year / 1-4 Seats (Digital License)</h2>\n<p><strong>AVG AntiVirus Business</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>AVG business antivirus for small offices and teams</li>\n  <li>Central license management for every endpoint</li>\n  <li>Real-time protection against malware, ransomware and exploits</li>\n  <li>Email shield and web protection included</li>\n  <li>Deploy keys by email — activate on each licensed device</li>\n</ul>\n<p>AVG AntiVirus Business 1-Year / 1-4 Seats is a genuine AVG digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-4 Seats</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>AVG AntiVirus Business 1-Year / 1-4 Seats</strong> — AVG AntiVirus Business digital license for 1 Year / 1-4 Seats.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "18.17",
+ "regularPrice": "19.60",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/avg-antivirus-business-1-year-1-4-seats.png",
+   "alt": "AVG AntiVirus Business 1-Year / 1-4 Seats (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "avg",
+  "business"
+ ],
+ "tags": [
+  "avg-antivirus-business"
+ ],
+ "brands": [
+  "avg"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 5-19 Seats",
+   "url": "/product/avg-antivirus-business-1-year-5-19-seats/",
+   "price": "16.87"
+  },
+  {
+   "label": "2 Year 1-4 Seats",
+   "url": "/product/avg-antivirus-business-2-year-1-4-seats/",
+   "price": "36.67"
+  },
+  {
+   "label": "3 Year 1-4 Seats",
+   "url": "/product/avg-antivirus-business-3-year-1-4-seats/",
+   "price": "49.79"
+  }
+ ]
+}

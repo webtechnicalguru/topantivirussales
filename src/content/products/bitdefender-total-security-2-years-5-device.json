@@ -1,0 +1,59 @@
+{
+ "name": "Bitdefender Total Security 2-Years / 5-Device (Digital License)",
+ "sku": "XL11052005-EN",
+ "type": "simple",
+ "description": "<h2>Bitdefender Total Security 2-Years / 5-Device (Digital License)</h2>\n<p><strong>Bitdefender Total Security</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Bitdefender's flagship suite — all features included</li>\n  <li>Antivirus, firewall, parental controls and anti-fraud</li>\n  <li>Password manager and VPN-lite secure browsing</li>\n  <li>Microphone, webcam and file vulnerability monitoring</li>\n  <li>Covers Windows, Mac, Android and iOS devices</li>\n</ul>\n<p>Bitdefender Total Security 2-Years / 5-Device is a genuine Bitdefender digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 5 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Bitdefender Total Security 2-Years / 5-Device</strong> — Bitdefender Total Security digital license for 2 Years / 5 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "137.36",
+ "regularPrice": "149.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/bitdefender-total-security-2-years-5-device.png",
+   "alt": "Bitdefender Total Security 2-Years / 5-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "bitdefender",
+  "home-users"
+ ],
+ "tags": [
+  "bitdefender-total-security"
+ ],
+ "brands": [
+  "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 10 Devices",
+   "url": "/product/bitdefender-total-security-1-year-10-device/",
+   "price": "94.51"
+  },
+  {
+   "label": "2 Years 3 Devices",
+   "url": "/product/bitdefender-total-security-2-years-3-device/",
+   "price": "126.37"
+  },
+  {
+   "label": "1 Year 3 Devices",
+   "url": "/product/bitdefender-total-security-1-year-3-device/",
+   "price": "78.94"
+  },
+  {
+   "label": "2 Years 10 Devices",
+   "url": "/product/bitdefender-total-security-2-years-10-device/",
+   "price": "157.60"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/bitdefender-total-security-1-year-5-device/",
+   "price": "79.99"
+  }
+ ]
+}

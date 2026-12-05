@@ -1,0 +1,59 @@
+{
+ "name": "Bitdefender Internet Security 2-Years / 1-PC (Digital License)",
+ "sku": "XL11032001-EN",
+ "type": "simple",
+ "description": "<h2>Bitdefender Internet Security 2-Years / 1-PC (Digital License)</h2>\n<p><strong>Bitdefender Internet Security</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Everything in Antivirus Plus plus parental controls</li>\n  <li>Anti-fraud and anti-tracker for safer browsing</li>\n  <li>Time and app limits for children's devices</li>\n  <li>Social network protection scans links before you click</li>\n  <li>File shredder permanently deletes sensitive files</li>\n</ul>\n<p>Bitdefender Internet Security 2-Years / 1-PC is a genuine Bitdefender digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 1 Pc</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Bitdefender Internet Security 2-Years / 1-PC</strong> — Bitdefender Internet Security digital license for 2 Years / 1 Pc.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "price": "85.31",
+ "regularPrice": "89.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/bitdefender-internet-security-2-years-1-pc.png",
+   "alt": "Bitdefender Internet Security 2-Years / 1-PC (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "bitdefender",
+  "home-users"
+ ],
+ "tags": [
+  "bitdefender-internet-security"
+ ],
+ "brands": [
+  "bitdefender"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 5 PC",
+   "url": "/product/bitdefender-internet-security-1-year-5-pc/",
+   "price": "76.52"
+  },
+  {
+   "label": "2 Years 3 PC",
+   "url": "/product/bitdefender-internet-security-2-years-3-pc/",
+   "price": "112.83"
+  },
+  {
+   "label": "2 Years 5 PC",
+   "url": "/product/bitdefender-internet-security-2-years-5-pc/",
+   "price": "118.11"
+  },
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/bitdefender-internet-security-1-year-1-pc/",
+   "price": "59.99"
+  },
+  {
+   "label": "1 Year 3 PC",
+   "url": "/product/bitdefender-internet-security-1-year-3-pc/",
+   "price": "79.99"
+  }
+ ]
+}

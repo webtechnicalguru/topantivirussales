@@ -36,7 +36,7 @@
  "variants": [
   {
    "label": "1 Year 1 Device – USA",
-   "url": "/product/mcafee-total-protection-1-year-1-device-usa/",
+   "url": "/product/mcafee-total-protection-1-year-1-device/",
    "price": "49.99"
   },
   {
@@ -46,23 +46,13 @@
   },
   {
    "label": "1 Year 5 Devices – USA",
-   "url": "/product/mcafee-total-protection-1-year-5-devices-usa/",
+   "url": "/product/mcafee-total-protection-1-year-5-devices/",
    "price": "49.99"
   },
   {
-   "label": "1 Year 1 Devices",
-   "url": "/product/mcafee-total-protection-1year-1user-new/",
-   "price": "54.19"
-  },
-  {
-   "label": "1 Year 5 Devices",
-   "url": "/product/mcafee-total-protection-1year-5user-new/",
-   "price": "84.70"
-  },
-  {
    "label": "1 Year 3 Devices",
-   "url": "/product/mcafee-total-protection-1year-3user-eu/",
-   "price": "77.20"
+   "url": "/product/mcafee-total-protection-1-year-3-devices/",
+   "price": "77.40"
   }
  ]
 }

@@ -3,7 +3,7 @@
  "name": "Watchdog Anti-Virus 2-Year / 5-PC (Digital License)",
  "sku": "15635",
  "type": "simple",
- "description": "<h2>Watchdog Anti-Virus 2-Year / 5-PC</h2>\n<p>Watchdog Anti-Virus provides essential real-time antivirus protection against common threats.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time virus and malware protection</li>\n  <li>On-demand system scanning</li>\n  <li>Detects trojans, worms, and spyware</li>\n  <li>Simple interface for everyday protection</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 5-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "description": "<h2>Watchdog Anti-Virus 2-Year / 5-PC</h2>\n<p>Watchdog Anti-Virus provides essential real-time antivirus protection against common threats.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time virus and malware protection</li>\n  <li>On-demand system scanning</li>\n  <li>Detects trojans, worms, and spyware</li>\n  <li>Simple interface for everyday protection</li>\n</ul>\n<h3>Overview</h3>\n<p>Watchdog Anti-Virus Efficient protection by advanced engine against all types of cyber threats.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Years</li>\n  <li><strong>Coverage:</strong> 5-PCs</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
  "shortDescription": "<p><strong>Watchdog Anti-Virus 2-Year / 5-PC</strong> — Watchdog Anti-Virus provides essential real-time antivirus protection against common threats.</p>\n<p>Digital license for 2 Years covering 5-PCs. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
  "price": "39.99",
  "regularPrice": "59.99",
@@ -69,18 +69,18 @@
   },
   {
    "label": "3 Year 1 PC",
-   "url": "/product/watchdog-anti-virus-3year-1pc/",
-   "price": "74.36"
+   "url": "/product/watchdog-anti-virus-3-year-1-pc/",
+   "price": "75.54"
   },
   {
    "label": "3 Year 3 PC",
-   "url": "/product/watchdog-anti-virus-3year-3pc/",
-   "price": "94.09"
+   "url": "/product/watchdog-anti-virus-3-year-3-pc/",
+   "price": "93.57"
   },
   {
    "label": "3 Year 5 PC",
-   "url": "/product/watchdog-anti-virus-3year-5pc/",
-   "price": "110.62"
+   "url": "/product/watchdog-anti-virus-3-year-5-pc/",
+   "price": "113.21"
   }
  ]
 }

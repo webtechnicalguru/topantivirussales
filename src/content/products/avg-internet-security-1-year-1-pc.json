@@ -3,7 +3,7 @@
  "name": "AVG Internet Security – 1-Year / 1-PC (Digital License)",
  "sku": "15752",
  "type": "simple",
- "description": "<h2>AVG Internet Security – 1-Year / 1-PC</h2>\n<p>AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus and anti-malware protection</li>\n  <li>SafePrice browser extension warns about unsafe shopping sites</li>\n  <li>Webcam Shield blocks unauthorized camera access</li>\n  <li>Enhanced firewall for safer online activity</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "description": "<h2>AVG Internet Security – 1-Year / 1-PC</h2>\n<p>AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Real-time antivirus and anti-malware protection</li>\n  <li>SafePrice browser extension warns about unsafe shopping sites</li>\n  <li>Webcam Shield blocks unauthorized camera access</li>\n  <li>Enhanced firewall for safer online activity</li>\n</ul>\n<h3>Overview</h3>\n<p>Protection that actually speeds up your PC Some security products slow down your PC; AVG Internet Security speeds it up, by accelerating the download of content-rich files. Faster system start-up and support for Flash and HD video means you can enjoy online video like YouTube faster than ever before. AVG Accelerator AVG Accelerator maximises your computer's connectivity to deliver content faster.</p>\n<p>It accelerates the download of binary files and minimizes the hangs and delays while watching videos on YouTube. AVG Accelerator is enabled as a default setting when you switch on. AVG System Tools AVG's System Tools monitors your PC to allow you to turn off unneeded applications that auto-run at Windows start-up - plus the System Monitor option also provides information about which processes are running.</p>\n<p>Using this tool, you can make informed decisions about the trust level inside your computer and the safety of your files.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1-PC</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
  "shortDescription": "<p><strong>AVG Internet Security – 1-Year / 1-PC</strong> — AVG Internet Security adds a secure browser, webcam protection, and a firewall on top of AVG’s core antivirus engine.</p>\n<p>Digital license for 1 Year covering 1-PC. License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA and Canada.</p>",
  "price": "49.99",
  "regularPrice": "54.99",
@@ -57,8 +57,8 @@
   },
   {
    "label": "2 Year 10 Devices",
-   "url": "/product/avg-internet-security-2year-10devices/",
-   "price": "126.65"
+   "url": "/product/avg-internet-security-2-year-10-devices/",
+   "price": "123.64"
   },
   {
    "label": "3 Year 1 PC",
@@ -67,8 +67,8 @@
   },
   {
    "label": "3 Year 10 Devices",
-   "url": "/product/avg-internet-security-3year-10devices/",
-   "price": "188.39"
+   "url": "/product/avg-internet-security-3-year-10-devices/",
+   "price": "183.77"
   }
  ]
 }

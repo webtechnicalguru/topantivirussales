@@ -1,0 +1,89 @@
+{
+ "name": "ESET Home Security Premium 1-Year / 10-Device (Digital License)",
+ "sku": "EHSP-N1-10-USAX",
+ "type": "simple",
+ "description": "<h2>ESET Home Security Premium 1-Year / 10-Device (Digital License)</h2>\n<p><strong>ESET Home Security Premium</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Everything in Essential plus live grid infrastructure</li>\n  <li>Banking-grade secure browser for safe online payments</li>\n  <li>File encryption and VPN-lite secure DNS on supported plans</li>\n  <li>Anti-theft and device tracking for laptops and phones</li>\n  <li>Award-winning detection rates with low false positives</li>\n</ul>\n<p>ESET Home Security Premium 1-Year / 10-Device is a genuine ESET digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>Overview</h3>\n<p>ESET HOME Security Premium proactively protects your digital life against ever-evolving threats. Manage passwords, encrypt data and secure online transactions with award-winning antivirus. Easily lock and locate devices, or monitor your security status. Enjoy enhanced privacy with the new Browser Privacy and Security. This solution is feature-rich and light on resources.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA</li>\n</ul>",
+ "shortDescription": "<p><strong>ESET Home Security Premium 1-Year / 10-Device</strong> — ESET Home Security Premium digital license for 1 Year / 10 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA region.</p>",
+ "price": "97.37",
+ "regularPrice": "104.99",
+ "salePrice": null,
+ "onSale": true,
+ "currency": "USD",
+ "stockText": "In stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/eset-home-security-premium-1-year-10-device.png",
+   "alt": "ESET Home Security Premium 1-Year / 10-Device (Digital License) — genuine software box",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "eset",
+  "home-users"
+ ],
+ "tags": [
+  "eset-home-security-premium"
+ ],
+ "brands": [
+  "eset"
+ ],
+ "variants": [
+  {
+   "label": "2 Year 1 Devices",
+   "url": "/product/eset-home-security-premium-2-year-1-device/",
+   "price": "83.62"
+  },
+  {
+   "label": "2 Year 3 Devices",
+   "url": "/product/eset-home-security-premium-2-year-3-device/",
+   "price": "97.74"
+  },
+  {
+   "label": "2 Year 5 Devices",
+   "url": "/product/eset-home-security-premium-2-year-5-device/",
+   "price": "184.91"
+  },
+  {
+   "label": "2 Year 10 Devices",
+   "url": "/product/eset-home-security-premium-2-year-10-device/",
+   "price": "143.61"
+  },
+  {
+   "label": "3 Year 1 Devices",
+   "url": "/product/eset-home-security-premium-3-year-1-device/",
+   "price": "224.53"
+  },
+  {
+   "label": "3 Year 3 Devices",
+   "url": "/product/eset-home-security-premium-3-year-3-device/",
+   "price": "134.86"
+  },
+  {
+   "label": "3 Year 5 Devices",
+   "url": "/product/eset-home-security-premium-3-year-5-device/",
+   "price": "154.18"
+  },
+  {
+   "label": "3 Year 10 Devices",
+   "url": "/product/eset-home-security-premium-3-year-10-device/",
+   "price": "206.09"
+  },
+  {
+   "label": "1 Year 1 Devices",
+   "url": "/product/eset-home-security-premium-1-year-1-device/",
+   "price": "59.99"
+  },
+  {
+   "label": "1 Year 3 Devices",
+   "url": "/product/eset-home-security-premium-1-year-3-device/",
+   "price": "79.99"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/eset-home-security-premium-1-year-5-device/",
+   "price": "99.99"
+  }
+ ]
+}
