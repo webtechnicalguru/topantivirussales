@@ -47,7 +47,45 @@ const totalProducts = products.length;
       <div class="hero-stage">
         <a class="hero-spot" href={spotlight.url}>
           <div class="hs-visual">
-            {spotlight.images[0] && <img src={spotlight.images[0].src} alt={spotlight.images[0].alt || spotlight.name} />}
+            <svg class="hs-art" viewBox="0 0 400 300" role="img" aria-label="Digital license protection illustration">
+              <defs>
+                <linearGradient id="shg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#9ccc58" /><stop offset="1" stop-color="#4e8a1e" />
+                </linearGradient>
+                <linearGradient id="shg2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#b7e08a" /><stop offset="1" stop-color="#83b735" />
+                </linearGradient>
+                <radialGradient id="glow" cx=".5" cy=".45" r=".55">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".5" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="200" cy="140" r="130" fill="url(#glow)" />
+              <!-- orbit rings -->
+              <ellipse cx="200" cy="150" rx="150" ry="52" fill="none" stroke="#dcebc0" stroke-width="1.5" stroke-dasharray="4 7" />
+              <ellipse cx="200" cy="150" rx="118" ry="40" fill="none" stroke="#e8f3d2" stroke-width="1.5" stroke-dasharray="3 6" />
+              <!-- main shield -->
+              <path d="M200 62c38 0 66 10 84 22 10 7 16 14 20 20v66c0 52-40 84-104 108-64-24-104-56-104-108V104c4-6 10-13 20-20 18-12 46-22 84-22z" fill="url(#shg)" />
+              <path d="M200 74c32 0 56 9 72 19 8 6 13 11 17 16v62c0 44-34 72-89 94-55-22-89-50-89-94V109c4-5 9-10 17-16 16-10 40-19 72-19z" fill="url(#shg2)" opacity=".55" />
+              <!-- check -->
+              <path d="M158 152l30 30 56-62" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- floating license card -->
+              <g transform="rotate(-7 322 218)">
+                <rect x="272" y="196" width="112" height="64" rx="12" fill="#fff" stroke="#dcebc0" stroke-width="2" />
+                <rect x="284" y="210" width="42" height="7" rx="3.5" fill="#83b735" />
+                <rect x="284" y="224" width="76" height="6" rx="3" fill="#c9d6ab" />
+                <rect x="284" y="236" width="58" height="6" rx="3" fill="#e2ecd2" />
+              </g>
+              <!-- envelope -->
+              <g transform="rotate(6 92 216)">
+                <rect x="58" y="196" width="70" height="48" rx="10" fill="#fff" stroke="#dcebc0" stroke-width="2" />
+                <path d="M64 204l27 20 27-20" fill="none" stroke="#83b735" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <!-- sparkles -->
+              <path d="M96 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#b7e08a" />
+              <path d="M318 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#83b735" />
+              <circle cx="330" cy="140" r="5" fill="#dcebc0" />
+              <circle cx="72" cy="140" r="4" fill="#e8f3d2" />
+            </svg>
             {spotlight.onSale && <span class="hs-sale">Sale</span>}
           </div>
           <div class="hs-info">
@@ -61,7 +99,7 @@ const totalProducts = products.length;
         </a>
         {minis.map((p, i) => (
           <a class={`hero-mini m${i + 1}`} href={p.url}>
-            {p.images[0] && <img src={p.images[0].src} alt="" />}
+            <span class="hm-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
             <span class="hm-name">{p.name}</span>
             <b class="hm-price">${p.price}</b>
           </a>
