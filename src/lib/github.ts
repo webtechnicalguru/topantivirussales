@@ -48,8 +48,29 @@ export async function getProductFile(slug: string) {
 const EDITABLE = new Set([
   'name', 'sku', 'price', 'regularPrice', 'onSale', 'inStock',
   'stockText', 'currency', 'shortDescription', 'description',
-  'categories', 'brands', 'tags',
+  'categories', 'brands', 'tags', 'images', 'variants',
 ]);
+
+function cleanImages(v: any) {
+  if (!Array.isArray(v)) return [];
+  return v
+    .map((i: any) => ({
+      src: String(i?.src || '').trim(),
+      alt: String(i?.alt || i?.src || '').trim(),
+    }))
+    .filter((i: any) => i.src);
+}
+
+function cleanVariants(v: any) {
+  if (!Array.isArray(v)) return [];
+  return v
+    .map((i: any) => ({
+      label: String(i?.label || '').trim(),
+      url: String(i?.url || '').trim(),
+      price: i?.price != null && i.price !== '' ? String(i.price) : null,
+    }))
+    .filter((i: any) => i.label || i.url);
+}
 
 export async function updateProductFile(slug: string, fields: Record<string, any>, message: string) {
   const file = await getProductFile(slug);
@@ -62,6 +83,8 @@ export async function updateProductFile(slug: string, fields: Record<string, any
     if (['categories', 'brands', 'tags'].includes(k)) {
       v = String(v || '').split(',').map((s: string) => s.trim()).filter(Boolean);
     }
+    if (k === 'images') v = cleanImages(v);
+    if (k === 'variants') v = cleanVariants(v);
     merged[k] = v;
   }
   const body = JSON.stringify(merged, null, 2) + '\n';

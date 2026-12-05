@@ -36,15 +36,58 @@ export const prerender = false;
               '<div class="field"><label>Full description (HTML)</label><textarea id="f-description" style="min-height:260px">' + window.ADMIN.esc(p.description || '') + '</textarea></div>' +
             '</div>' +
           '</div>' +
-          '<div class="toolbar" style="margin-top:8px">' +
+          '<h3 style="margin:8px 0 10px">Product images</h3>' +
+          '<table><thead><tr><th>Image path</th><th>Alt text</th><th></th></tr></thead><tbody id="img-body"></tbody></table>' +
+          '<button class="btn" id="add-img" style="margin-top:8px;background:#1f2937">+ Add image</button>' +
+          '<h3 style="margin:22px 0 10px">Variant options</h3>' +
+          '<table><thead><tr><th>Label</th><th>Product URL</th><th>Price</th><th></th></tr></thead><tbody id="var-body"></tbody></table>' +
+          '<button class="btn" id="add-var" style="margin-top:8px;background:#1f2937">+ Add variant</button>' +
+          '<div class="toolbar" style="margin-top:20px">' +
             '<label style="font-size:14px;font-weight:600"><input type="checkbox" id="f-onSale"' + (p.onSale ? ' checked' : '') + ' /> On sale</label>' +
             '<label style="font-size:14px;font-weight:600"><input type="checkbox" id="f-inStock"' + (p.inStock ? ' checked' : '') + ' /> In stock</label>' +
             '<span style="flex:1"></span>' +
             '<button class="btn" id="save-btn">Save to GitHub</button>' +
             '<span id="save-msg" style="font-size:13px"></span>' +
           '</div>' +
-          '<p style="font-size:12.5px;color:#6b7280;margin-top:14px">Saving commits to <b>main</b> — the site redeploys automatically (~1–2 min). Variants and images are managed in the content files.</p>' +
+          '<p style="font-size:12.5px;color:#6b7280;margin-top:14px">Saving commits to <b>main</b> — the site redeploys automatically (~1–2 min).</p>' +
         '</div>';
+
+      var imgBody = document.getElementById('img-body'), varBody = document.getElementById('var-body');
+      function addImg(src, alt) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><input class="im-src" value="' + window.ADMIN.esc(src || '') + '" placeholder="/uploads/…" style="width:100%" /></td>' +
+          '<td><input class="im-alt" value="' + window.ADMIN.esc(alt || '') + '" style="width:100%" /></td>' +
+          '<td><button type="button" class="btn im-del" style="padding:4px 10px;background:#b3261e">✕</button></td>';
+        tr.querySelector('.im-del').addEventListener('click', function () { tr.remove(); });
+        imgBody.appendChild(tr);
+      }
+      function addVar(label, url, price) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><input class="vr-label" value="' + window.ADMIN.esc(label || '') + '" placeholder="1 Year / 1 Device" style="width:100%" /></td>' +
+          '<td><input class="vr-url" value="' + window.ADMIN.esc(url || '') + '" placeholder="/product/…/" style="width:100%" /></td>' +
+          '<td><input class="vr-price" value="' + window.ADMIN.esc(price || '') + '" placeholder="49.99" style="width:90px" /></td>' +
+          '<td><button type="button" class="btn vr-del" style="padding:4px 10px;background:#b3261e">✕</button></td>';
+        tr.querySelector('.vr-del').addEventListener('click', function () { tr.remove(); });
+        varBody.appendChild(tr);
+      }
+      (p.images || []).forEach(function (i) { addImg(i.src, i.alt); });
+      (p.variants || []).forEach(function (v) { addVar(v.label, v.url, v.price); });
+      document.getElementById('add-img').addEventListener('click', function () { addImg(); });
+      document.getElementById('add-var').addEventListener('click', function () { addVar(); });
+      function collectImages() {
+        return Array.prototype.map.call(imgBody.querySelectorAll('tr'), function (tr) {
+          return { src: tr.querySelector('.im-src').value.trim(), alt: tr.querySelector('.im-alt').value.trim() };
+        }).filter(function (i) { return i.src; });
+      }
+      function collectVariants() {
+        return Array.prototype.map.call(varBody.querySelectorAll('tr'), function (tr) {
+          return {
+            label: tr.querySelector('.vr-label').value.trim(),
+            url: tr.querySelector('.vr-url').value.trim(),
+            price: tr.querySelector('.vr-price').value.trim() || null,
+          };
+        }).filter(function (v) { return v.label || v.url; });
+      }
 
       document.getElementById('save-btn').addEventListener('click', async function () {
         var btn = document.getElementById('save-btn'), msg = document.getElementById('save-msg');
@@ -66,6 +109,8 @@ export const prerender = false;
               description: document.getElementById('f-description').value,
               onSale: document.getElementById('f-onSale').checked,
               inStock: document.getElementById('f-inStock').checked,
+              images: collectImages(),
+              variants: collectVariants(),
             }})
           });
           if (r.ok) { msg.style.color = '#3f7d1e'; msg.textContent = 'Saved ✓ — deploying…'; }
