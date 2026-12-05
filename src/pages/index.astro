@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
 import categories from '../data/categories.json';
+import reviews from '../data/reviews.json';
 
 const products = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
 
@@ -25,6 +26,8 @@ const totalProducts = products.length;
 <Base title="Top Antivirus Sales — Digital Antivirus & Security Licenses">
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
     <div class="wrap hero-grid">
       <div>
         <span class="hero-eyebrow">⚡ Instant email delivery · Secure PayPal checkout</span>
@@ -159,6 +162,27 @@ const totalProducts = products.length;
       </div>
     </div>
   </section>
+
+  <!-- REVIEWS (only shown once real customer reviews exist) -->
+  {reviews.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="section-head">
+        <div>
+          <span class="sec-eyebrow">Reviews</span>
+          <h2>What Customers Say</h2>
+        </div>
+      </div>
+      <div class="review-grid">
+        {reviews.slice(0, 6).map((r: any) => (
+          <div class="review-card">
+            <div class="review-stars">{'★'.repeat(r.rating || 5)}{'☆'.repeat(5 - (r.rating || 5))}</div>
+            <p class="review-text">{r.text}</p>
+            <div class="review-meta"><b>{r.name}</b>{r.product && <span> · {r.product}</span>}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   <!-- CTA -->
   <section class="section" style="padding-top:24px">
