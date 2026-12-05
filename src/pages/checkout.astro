@@ -32,7 +32,7 @@ import Base from '../layouts/Base.astro';
             </div>
             <div class="cf-field">
               <label for="co-country">Country *</label>
-              <select id="co-country" required>
+              <select id="co-country" required autocomplete="country">
                 <option value="US" selected>United States</option>
                 <option value="CA">Canada</option>
               </select>
@@ -118,6 +118,24 @@ import Base from '../layouts/Base.astro';
         document.getElementById('co-discount-row').style.display = disc > 0 ? '' : 'none';
         document.getElementById('co-total').textContent = money(sub - disc);
       }
+
+      // Auto-select country from the customer's location (US/CA store).
+      // Only fills the field if the customer hasn't touched it yet.
+      var countrySel = document.getElementById('co-country');
+      var countryTouched = false;
+      countrySel.addEventListener('change', function () { countryTouched = true; });
+      try {
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var geoTimer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
+        fetch('https://ipapi.co/json/', ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function (r) { return r.json(); })
+          .then(function (g) {
+            if (geoTimer) clearTimeout(geoTimer);
+            var cc = String((g && (g.country_code || g.countryCode)) || '').toUpperCase();
+            if (!countryTouched && (cc === 'US' || cc === 'CA')) countrySel.value = cc;
+          })
+          .catch(function () {});
+      } catch (e) {}
 
       function customer() {
         return {
