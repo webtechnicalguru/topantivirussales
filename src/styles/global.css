@@ -890,6 +890,11 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 }
 @media (max-width: 960px) {
   .main-nav, .header-cta, .header-cta-alt { display: none; }
+  .header-phone {
+    display: inline-flex; align-items: center; position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%); color: var(--brand-deep); font-weight: 800;
+    font-size: 13.5px; text-decoration: none; white-space: nowrap; letter-spacing: .01em;
+  }
   .nav-toggle { display: inline-flex; }
   .mobile-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 70;
@@ -922,10 +927,30 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
   .ci-total { grid-column: 2; text-align: left; }
   .ci-remove { grid-column: 2; justify-self: end; margin-top: -30px; }
 }
+/* ===== mobile hero polish ===== */
+.header-phone { display: none; }
+@media (max-width: 640px) {
+  .hero { padding: 34px var(--wrap-pad) 40px; }
+  .hero h1 { font-size: 30px; }
+  .hero p.lead { font-size: 15.5px; margin-bottom: 24px; }
+  .hero-search { margin-bottom: 6px; }
+  .hero-search input { font-size: 16px; padding: 10px 12px; }
+  .hero-search button { padding: 10px 16px; font-size: 13px; }
+  /* stat badges: one row, compact */
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    margin-top: 30px; padding: 0 2px;
+  }
+  .hero-stats .stat { text-align: center; min-width: 0; }
+  .hero-stats .stat b { font-size: 19px; line-height: 1.1; }
+  .hero-stats .stat span { font-size: 9.5px; line-height: 1.25; display: block; }
+}
+@media (max-width: 360px) {
+  .hero-stats .stat b { font-size: 17px; }
+  .hero-stats .stat span { font-size: 9px; }
+}
 @media (max-width: 640px) {
   .section { padding: 52px 0; }
-  .hero { padding: 60px 0 72px; }
-  .hero-stats { gap: 24px; }
   .steps { grid-template-columns: 1fr; }
   .feat-grid { grid-template-columns: repeat(2, 1fr); }
   .pdd-section { padding: 24px 22px; }
