@@ -663,10 +663,16 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 }
 .pay-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .pay-badge {
-  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
-  font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 6px; color: #cfd6c4;
-  letter-spacing: .03em;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; border-radius: 6px; padding: 4px 9px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
 }
+.pay-badge img { height: 20px; width: auto; display: block; }
+.pay-visa { color: #1a1f71; }
+.pay-mc { color: #eb001b; }
+.pay-amex { color: #2e77bc; }
+.pay-pp { color: #003087; }
+.pay-ap { color: #000; }
 
 /* ---------- card quick actions (wishlist / compare) ---------- */
 .card-actions {
