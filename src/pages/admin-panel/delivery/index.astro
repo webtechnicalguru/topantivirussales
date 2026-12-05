@@ -1,0 +1,46 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+---
+<Admin title="Delivery">
+  <div class="panel">
+    <h2>Pending delivery <small id="pend-count" style="color:#6b7280;font-weight:400"></small></h2>
+    <p style="font-size:13px;color:#6b7280;margin-bottom:12px">Paid/processing orders with no license sent yet — open an order, enter the key, and hit "Send License Email".</p>
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th><th>Placed</th><th></th></tr></thead>
+      <tbody id="pend-body"><tr><td colspan="7" style="color:#6b7280">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Recently delivered <small style="color:#6b7280;font-weight:400">(license sent)</small></h2>
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>License sent</th><th></th></tr></thead>
+      <tbody id="sent-body"><tr><td colspan="5" style="color:#6b7280">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      function row(o, extra) {
+        return '<tr class="clickable" onclick="location.href=\'/admin-panel/orders/' + o.id + '/\'">' +
+          '<td class="mono">' + window.ADMIN.esc(o.id).slice(0, 20) + '</td>' +
+          '<td>' + window.ADMIN.esc(o.customer_name || '—') + '<br><small style="color:#6b7280">' + window.ADMIN.esc(o.customer_email || '') + '</small></td>' +
+          (extra === 'items' ? '<td>' + o.item_count + '</td>' : '') +
+          '<td>' + window.ADMIN.money(o.amount, o.currency) + '</td>' +
+          '<td>' + window.ADMIN.badge(o.status) + '</td>' +
+          (extra === 'items' ? '<td>' + window.ADMIN.dt(o.created_at) + '</td>' : '<td>' + window.ADMIN.dt(o.license_sent_at) + '</td>') +
+          '<td><a class="lk" href="/admin-panel/orders/' + o.id + '/">Open →</a></td></tr>';
+      }
+      var p = await window.ADMIN.api('/api/admin/orders?delivery=pending&limit=200');
+      var pend = p.orders || [];
+      document.getElementById('pend-count').textContent = '(' + pend.length + ')';
+      document.getElementById('pend-body').innerHTML = pend.map(function (o) { return row(o, 'items'); }).join('') ||
+        '<tr><td colspan="7" style="color:#6b7280">Nothing pending — all caught up.</td></tr>';
+      var s = await window.ADMIN.api('/api/admin/orders?delivery=sent&limit=50');
+      var sent = s.orders || [];
+      document.getElementById('sent-body').innerHTML = sent.map(function (o) { return row(o, 'sent'); }).join('') ||
+        '<tr><td colspan="5" style="color:#6b7280">No deliveries yet.</td></tr>';
+    })();
+  </script>
+</Admin>

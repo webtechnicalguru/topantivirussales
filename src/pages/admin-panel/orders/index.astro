@@ -31,7 +31,10 @@ import Admin from '../../../layouts/Admin.astro';
   <script is:inline>
     (async function () {
       if (!await window.ADMIN.init()) return;
+      var params = new URLSearchParams(location.search);
       var q = document.getElementById('q'), st = document.getElementById('status'), body = document.getElementById('orders-body');
+      if (params.get('q')) q.value = params.get('q');
+      if (params.get('status')) st.value = params.get('status');
       async function load() {
         var d = await window.ADMIN.api('/api/admin/orders?status=' + encodeURIComponent(st.value) + '&q=' + encodeURIComponent(q.value));
         var rows = d.orders || [];

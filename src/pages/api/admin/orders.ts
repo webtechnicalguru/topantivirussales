@@ -11,16 +11,22 @@ export const GET: APIRoute = async ({ request }) => {
   if (!(await isAuthed(request).catch(() => false))) return json({ error: 'Unauthorized' }, { status: 401 });
   const url = new URL(request.url);
   const status = url.searchParams.get('status') || '';
+  const method = url.searchParams.get('method') || '';
+  const delivery = url.searchParams.get('delivery') || '';
   const q = (url.searchParams.get('q') || '').trim();
   const limit = Math.min(parseInt(url.searchParams.get('limit') || '100', 10) || 100, 500);
 
   const rows = await sql()`
-    SELECT id, paypal_order_id, payment_method, customer_name, customer_email, item_count,
-           amount, currency, status, license_sent_at, created_at, updated_at
+    SELECT id, paypal_order_id, payment_method, customer_name, customer_email, customer_phone, item_count,
+           amount, currency, status, license_key, license_sent_at, created_at, updated_at
     FROM orders
     WHERE (${status} = '' OR status = ${status})
+      AND (${method} = '' OR COALESCE(payment_method, 'paypal') = ${method})
+      AND (${delivery} != 'pending' OR (license_sent_at IS NULL AND status IN ('paid','processing')))
+      AND (${delivery} != 'sent' OR license_sent_at IS NOT NULL)
       AND (${q} = '' OR customer_email ILIKE ${'%' + q + '%'}
            OR customer_name ILIKE ${'%' + q + '%'}
+           OR customer_phone ILIKE ${'%' + q + '%'}
            OR paypal_order_id ILIKE ${'%' + q + '%'}
            OR id ILIKE ${'%' + q + '%'})
     ORDER BY created_at DESC

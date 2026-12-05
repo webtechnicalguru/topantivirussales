@@ -1,0 +1,43 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+---
+<Admin title="Payments">
+  <div class="cards" id="method-cards"></div>
+  <div class="panel">
+    <h2>By status</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Orders</th><th>Total</th></tr></thead>
+      <tbody id="status-body"><tr><td colspan="3" style="color:#6b7280">Loading…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Recent payments</h2>
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Method</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody id="pay-body"><tr><td colspan="6" style="color:#6b7280">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var d = await window.ADMIN.api('/api/admin/payments');
+      document.getElementById('method-cards').innerHTML = (d.byMethod || []).map(function (m) {
+        return '<div class="stat"><div class="num">' + window.ADMIN.money(m.total, 'USD') + '</div>' +
+          '<div class="lbl">' + window.ADMIN.esc(m.method.replace('_', ' ')) + ' — ' + m.orders + ' orders</div></div>';
+      }).join('') || '<div class="stat"><div class="num">$0.00</div><div class="lbl">No payments yet</div></div>';
+      document.getElementById('status-body').innerHTML = (d.byStatus || []).map(function (s) {
+        return '<tr><td>' + window.ADMIN.badge(s.status) + '</td><td>' + s.orders + '</td><td>' + window.ADMIN.money(s.total, 'USD') + '</td></tr>';
+      }).join('') || '<tr><td colspan="3" style="color:#6b7280">No orders yet.</td></tr>';
+      document.getElementById('pay-body').innerHTML = (d.orders || []).map(function (o) {
+        return '<tr class="clickable" onclick="location.href=\'/admin-panel/orders/' + o.id + '/\'">' +
+          '<td class="mono">' + window.ADMIN.esc(o.id).slice(0, 20) + '</td>' +
+          '<td>' + window.ADMIN.esc(o.customer_name || '—') + '<br><small style="color:#6b7280">' + window.ADMIN.esc(o.customer_email || '') + '</small></td>' +
+          '<td><small>' + window.ADMIN.esc((o.payment_method || 'paypal').replace('_', ' ')) + '</small></td>' +
+          '<td>' + window.ADMIN.money(o.amount, o.currency) + '</td>' +
+          '<td>' + window.ADMIN.badge(o.status) + '</td>' +
+          '<td>' + window.ADMIN.dt(o.created_at) + '</td></tr>';
+      }).join('') || '<tr><td colspan="6" style="color:#6b7280">No payments yet.</td></tr>';
+    })();
+  </script>
+</Admin>

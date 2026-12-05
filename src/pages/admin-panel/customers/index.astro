@@ -1,0 +1,43 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+---
+<Admin title="Customers">
+  <div class="panel">
+    <h2>Customers</h2>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search name, email, phone…" />
+      <span id="count" style="font-size:13px;color:#6b7280"></span>
+    </div>
+    <table>
+      <thead><tr><th>Customer</th><th>Contact</th><th>Orders</th><th>Total spent</th><th>Last order</th></tr></thead>
+      <tbody id="c-body"><tr><td colspan="5" style="color:#6b7280">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var d = await window.ADMIN.api('/api/admin/customers');
+      var rows = d.customers || [];
+      var q = document.getElementById('q'), body = document.getElementById('c-body'), count = document.getElementById('count');
+      function render() {
+        var term = q.value.trim().toLowerCase();
+        var shown = rows.filter(function (r) {
+          return !term || [r.customer_name, r.customer_email, r.customer_phone].join(' ').toLowerCase().indexOf(term) !== -1;
+        });
+        count.textContent = shown.length + ' customers';
+        body.innerHTML = shown.map(function (r) {
+          var email = r.customer_email || '';
+          return '<tr class="clickable" onclick="location.href=\'/admin-panel/orders/?q=\' + encodeURIComponent(\'' + window.ADMIN.esc(email).replace(/'/g, "\\'") + '\')">' +
+            '<td><b>' + window.ADMIN.esc(r.customer_name || '—') + '</b></td>' +
+            '<td><a class="lk" href="mailto:' + window.ADMIN.esc(email) + '">' + window.ADMIN.esc(email || '—') + '</a><br><small style="color:#6b7280">' + window.ADMIN.esc(r.customer_phone || '') + '</small></td>' +
+            '<td>' + r.order_count + '</td>' +
+            '<td>' + window.ADMIN.money(r.total_spent, 'USD') + '</td>' +
+            '<td>' + window.ADMIN.dt(r.last_order_at) + '</td></tr>';
+        }).join('') || '<tr><td colspan="5" style="color:#6b7280">No customers yet.</td></tr>';
+      }
+      q.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</Admin>
