@@ -12,14 +12,18 @@ const { title = 'Admin' } = Astro.props;
   <style is:global>
     * { box-sizing: border-box; margin: 0; }
     body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f4f6f0; color: #1c1f16; }
-    .admin-top { background: #1d2413; color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; gap: 24px; position: sticky; top: 0; z-index: 10; }
-    .admin-top .logo { font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; }
-    .admin-top nav { display: flex; gap: 4px; flex: 1; }
-    .admin-top nav a { color: #c9d4b8; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 8px; }
-    .admin-top nav a:hover, .admin-top nav a.active { background: rgba(255,255,255,.1); color: #fff; }
-    .admin-top .spacer { flex: 1; }
-    .admin-top button { background: #83b735; color: #fff; border: 0; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .admin-top a.view-site { color: #c9d4b8; font-size: 13px; text-decoration: none; }
+    .admin-shell { display: flex; min-height: 100vh; }
+    .admin-side { width: 232px; background: #1d2413; color: #fff; position: fixed; top: 0; bottom: 0; left: 0; display: flex; flex-direction: column; padding: 20px 14px; z-index: 10; }
+    .admin-side .logo { font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; padding: 6px 12px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .admin-side nav { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; flex: 1; }
+    .admin-side nav .sec { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: #7d8a68; padding: 12px 12px 4px; }
+    .admin-side nav a { color: #c9d4b8; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 9px; display: flex; align-items: center; gap: 10px; }
+    .admin-side nav a:hover, .admin-side nav a.active { background: rgba(255,255,255,.1); color: #fff; }
+    .admin-side .side-foot { border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .admin-side .side-foot a { color: #c9d4b8; font-size: 13px; text-decoration: none; padding: 8px 12px; border-radius: 8px; }
+    .admin-side .side-foot a:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .admin-side button { background: #83b735; color: #fff; border: 0; padding: 10px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
+    .admin-body { flex: 1; margin-left: 232px; min-width: 0; }
     .admin-main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 60px; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
     .stat { background: #fff; border: 1px solid #e3e7da; border-radius: 14px; padding: 18px 20px; }
@@ -63,7 +67,17 @@ const { title = 'Admin' } = Astro.props;
     .events li { padding: 8px 0; border-bottom: 1px solid #eef1e6; font-size: 13px; color: #4b5563; }
     .events li b { color: #1d2413; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr; } }
+    @media (max-width: 800px) {
+      .grid-2 { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr; }
+      .admin-shell { flex-direction: column; }
+      .admin-side { position: static; width: 100%; flex-direction: row; align-items: center; padding: 10px 14px; overflow-x: auto; }
+      .admin-side .logo { border-bottom: 0; padding: 6px 10px; white-space: nowrap; }
+      .admin-side nav { flex-direction: row; margin-top: 0; gap: 2px; }
+      .admin-side nav .sec, .admin-side .side-foot a.view-site { display: none; }
+      .admin-side .side-foot { flex-direction: row; border-top: 0; padding-top: 0; margin-left: auto; }
+      .admin-side .side-foot button { width: auto; padding: 8px 14px; }
+      .admin-body { margin-left: 0; }
+    }
     .hidden { display: none !important; }
     .mono { font-family: ui-monospace, monospace; font-size: 12.5px; }
     canvas { width: 100%; height: 160px; }
@@ -71,19 +85,26 @@ const { title = 'Admin' } = Astro.props;
 </head>
 <body>
   <div id="app">
-    <header class="admin-top">
-      <a class="logo" href="/admin-panel/">🛡 TAS Admin</a>
-      <nav>
-        <a href="/admin-panel/" data-nav="dash">Dashboard</a>
-        <a href="/admin-panel/orders/" data-nav="orders">Orders</a>
-        <a href="/admin-panel/products/" data-nav="products">Products</a>
-        <a href="/admin/" target="_blank">Content CMS ↗</a>
-      </nav>
-      <div class="spacer"></div>
-      <a class="view-site" href="/" target="_blank">View site ↗</a>
-      <button id="logout-btn">Logout</button>
-    </header>
-    <main class="admin-main" id="main"></main>
+    <div class="admin-shell">
+      <aside class="admin-side">
+        <a class="logo" href="/admin-panel/">🛡 TAS Admin</a>
+        <nav>
+          <div class="sec">Manage</div>
+          <a href="/admin-panel/" data-nav="dash">Dashboard</a>
+          <a href="/admin-panel/orders/" data-nav="orders">Orders</a>
+          <a href="/admin-panel/products/" data-nav="products">Products</a>
+          <div class="sec">Content</div>
+          <a href="/admin/" target="_blank" data-nav="cms">Pages &amp; Content CMS ↗</a>
+        </nav>
+        <div class="side-foot">
+          <a class="view-site" href="/" target="_blank">View site ↗</a>
+          <button id="logout-btn">Logout</button>
+        </div>
+      </aside>
+      <div class="admin-body">
+        <main class="admin-main" id="main"></main>
+      </div>
+    </div>
   </div>
 
   <div id="login-view" class="login-wrap hidden">
@@ -127,7 +148,7 @@ const { title = 'Admin' } = Astro.props;
         var me = await fetch('/api/admin/login').then(function(r){return r.json();}).catch(function(){return {authed:false};});
         if (!me.authed) { window.ADMIN.showLogin(); return false; }
         window.ADMIN.showApp();
-        document.querySelectorAll('.admin-top nav a').forEach(function(a){
+        document.querySelectorAll('.admin-side nav a').forEach(function(a){
           if (a.getAttribute('href') === window.ADMIN.path || (window.ADMIN.path.startsWith(a.getAttribute('href')) && a.getAttribute('href') !== '/admin-panel/')) a.classList.add('active');
         });
         return true;
