@@ -28,6 +28,12 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(.*)\\.vercel\\.app" }],
+      "destination": "https://www.topantivirussales.com/$1",
+      "permanent": true
+    },
     { "source": "/wp-content/uploads/:path*", "destination": "/uploads/:path*", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },
