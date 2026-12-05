@@ -1,0 +1,37 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+---
+<Admin title="Products">
+  <div class="panel">
+    <h2>Products</h2>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Filter products…" />
+      <span id="count" style="font-size:13px;color:#6b7280"></span>
+    </div>
+    <table>
+      <thead><tr><th>Slug</th><th>Product page</th></tr></thead>
+      <tbody id="plist"><tr><td colspan="2" style="color:#6b7280">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var d = await window.ADMIN.api('/api/admin/products');
+      var rows = d.products || [];
+      var body = document.getElementById('plist'), q = document.getElementById('q'), count = document.getElementById('count');
+      function render() {
+        var term = q.value.trim().toLowerCase();
+        var shown = rows.filter(function (r) { return !term || r.slug.indexOf(term) !== -1; });
+        count.textContent = shown.length + ' of ' + rows.length + ' products';
+        body.innerHTML = shown.map(function (r) {
+          return '<tr><td class="mono">' + window.ADMIN.esc(r.slug) + '</td>' +
+            '<td><a class="lk" href="/admin-panel/products/' + encodeURIComponent(r.slug) + '/">Edit →</a> · ' +
+            '<a class="lk" href="/product/' + r.slug + '/" target="_blank">View ↗</a></td></tr>';
+        }).join('') || '<tr><td colspan="2" style="color:#6b7280">No matches.</td></tr>';
+      }
+      q.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</Admin>

@@ -1,0 +1,77 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+export const prerender = false;
+---
+<Admin title="Edit Product">
+  <div id="editor"><p style="color:#6b7280">Loading…</p></div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var slug = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop());
+      var view = document.getElementById('editor');
+      var d = await window.ADMIN.api('/api/admin/products/' + encodeURIComponent(slug));
+      if (d.error) { view.innerHTML = '<p style="color:#b3261e">' + window.ADMIN.esc(d.error) + '</p>'; return; }
+      var p = d.product;
+      var arr = function (v) { return Array.isArray(v) ? v.join(', ') : ''; };
+
+      view.innerHTML =
+        '<div class="panel"><h2>Edit: ' + window.ADMIN.esc(p.name || slug) + '</h2>' +
+          '<p style="font-size:13px;color:#6b7280;margin-bottom:16px">Slug: <span class="mono">' + window.ADMIN.esc(slug) + '</span> · ' +
+          '<a class="lk" href="/product/' + slug + '/" target="_blank">View live page ↗</a></p>' +
+          '<div class="grid-2">' +
+            '<div>' +
+              '<div class="field"><label>Product name</label><input id="f-name" value="' + window.ADMIN.esc(p.name || '') + '" /></div>' +
+              '<div class="field"><label>SKU</label><input id="f-sku" value="' + window.ADMIN.esc(p.sku || '') + '" /></div>' +
+              '<div class="field"><label>Price (USD)</label><input id="f-price" value="' + window.ADMIN.esc(p.price || '') + '" /></div>' +
+              '<div class="field"><label>Regular price (USD)</label><input id="f-regularPrice" value="' + window.ADMIN.esc(p.regularPrice || '') + '" /></div>' +
+              '<div class="field"><label>Currency</label><input id="f-currency" value="' + window.ADMIN.esc(p.currency || 'USD') + '" /></div>' +
+              '<div class="field"><label>Stock text</label><input id="f-stockText" value="' + window.ADMIN.esc(p.stockText || '') + '" placeholder="e.g. In stock" /></div>' +
+              '<div class="field"><label>Category slugs (comma separated)</label><input id="f-categories" value="' + window.ADMIN.esc(arr(p.categories)) + '" /></div>' +
+              '<div class="field"><label>Brand slugs</label><input id="f-brands" value="' + window.ADMIN.esc(arr(p.brands)) + '" /></div>' +
+              '<div class="field"><label>Tag slugs</label><input id="f-tags" value="' + window.ADMIN.esc(arr(p.tags)) + '" /></div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="field"><label>Short description (HTML)</label><textarea id="f-shortDescription" style="min-height:130px">' + window.ADMIN.esc(p.shortDescription || '') + '</textarea></div>' +
+              '<div class="field"><label>Full description (HTML)</label><textarea id="f-description" style="min-height:260px">' + window.ADMIN.esc(p.description || '') + '</textarea></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="toolbar" style="margin-top:8px">' +
+            '<label style="font-size:14px;font-weight:600"><input type="checkbox" id="f-onSale"' + (p.onSale ? ' checked' : '') + ' /> On sale</label>' +
+            '<label style="font-size:14px;font-weight:600"><input type="checkbox" id="f-inStock"' + (p.inStock ? ' checked' : '') + ' /> In stock</label>' +
+            '<span style="flex:1"></span>' +
+            '<button class="btn" id="save-btn">Save to GitHub</button>' +
+            '<span id="save-msg" style="font-size:13px"></span>' +
+          '</div>' +
+          '<p style="font-size:12.5px;color:#6b7280;margin-top:14px">Saving commits to <b>main</b> — the site redeploys automatically (~1–2 min). Variants and images are managed in the content files.</p>' +
+        '</div>';
+
+      document.getElementById('save-btn').addEventListener('click', async function () {
+        var btn = document.getElementById('save-btn'), msg = document.getElementById('save-msg');
+        btn.disabled = true; msg.style.color = '#6b7280'; msg.textContent = 'Committing…';
+        try {
+          var r = await window.ADMIN.api('/api/admin/products/' + encodeURIComponent(slug), {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fields: {
+              name: document.getElementById('f-name').value,
+              sku: document.getElementById('f-sku').value,
+              price: document.getElementById('f-price').value,
+              regularPrice: document.getElementById('f-regularPrice').value || null,
+              currency: document.getElementById('f-currency').value || 'USD',
+              stockText: document.getElementById('f-stockText').value,
+              categories: document.getElementById('f-categories').value,
+              brands: document.getElementById('f-brands').value,
+              tags: document.getElementById('f-tags').value,
+              shortDescription: document.getElementById('f-shortDescription').value,
+              description: document.getElementById('f-description').value,
+              onSale: document.getElementById('f-onSale').checked,
+              inStock: document.getElementById('f-inStock').checked,
+            }})
+          });
+          if (r.ok) { msg.style.color = '#3f7d1e'; msg.textContent = 'Saved ✓ — deploying…'; }
+          else { msg.style.color = '#b3261e'; msg.textContent = r.error || 'Save failed'; btn.disabled = false; }
+        } catch (e) { msg.style.color = '#b3261e'; msg.textContent = 'Save failed'; btn.disabled = false; }
+      });
+    })();
+  </script>
+</Admin>
