@@ -23,7 +23,13 @@ const plainLong = (p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g,
 const all = (await getCollection('products')).map(e => ({ slug: e.id, ...e.data }));
 const related = all
   .filter(x => x.slug !== p.slug && x.categories.some(c => p.categories.includes(c)))
-  .slice(0, 8);
+  .sort((a, b) => hashStr(a.slug) - hashStr(b.slug))
+  .slice(0, 12);
+function hashStr(s: string) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
 
 const crumbLd = {
   '@context': 'https://schema.org',
@@ -134,34 +140,21 @@ const jsonLd = {
     </div>
   </div>
 
-  <!-- DETAILS: split sections -->
+  <!-- DESCRIPTION: full width -->
   <div class="pdp-details">
-    <section class="pdd-section">
+    <section class="pdd-section pdd-full">
       <h2>Description</h2>
       <div class="content-body">
         {p.shortDescription && <Fragment set:html={p.shortDescription} />}
         <Fragment set:html={p.description} />
       </div>
     </section>
-    <section class="pdd-section">
-      <h2>Additional Information</h2>
-      <table class="spec-table">
-        <tbody>
-          {p.sku && <tr><th>SKU</th><td>{p.sku}</td></tr>}
-          {cat && <tr><th>Brand</th><td><a href={cat.url}>{cat.name}</a></td></tr>}
-          <tr><th>Price</th><td>${p.price}{p.regularPrice && p.regularPrice !== p.price ? ` (was $${p.regularPrice})` : ''}</td></tr>
-          <tr><th>Availability</th><td>{p.inStock ? 'In stock' : 'Out of stock'}</td></tr>
-          <tr><th>Delivery</th><td>Digital license by email, ~15 minutes</td></tr>
-          <tr><th>Region</th><td>USA &amp; Canada</td></tr>
-        </tbody>
-      </table>
-    </section>
   </div>
 
   {related.length > 0 && (
     <section class="related">
       <div class="section-head"><h2>Related Products</h2></div>
-      <div class="prod-grid">
+      <div class="prod-grid rel-grid">
         {related.map(r => <ProductCard product={{ slug: r.slug, url: `/product/${r.slug}/`, ...r }} />)}
       </div>
     </section>
