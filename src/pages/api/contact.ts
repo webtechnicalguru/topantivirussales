@@ -19,12 +19,19 @@ export const POST: APIRoute = async ({ request }) => {
     const key = env('RESEND_API_KEY');
     if (!key) return new Response(JSON.stringify({ error: 'Email service not configured' }), { status: 500 });
 
+    const FROM = env('EMAIL_FROM') || 'Top Antivirus Sales <contact@topantivirussales.com>';
+    const OWNER = env('ORDER_NOTIFY_EMAIL') || 'contact@topantivirussales.com';
+    const CC = 'vijay0262@gmail.com';
+    const toList = [...new Set([OWNER, 'contact@topantivirussales.com'].filter(Boolean))];
+
+    // 1) Notify the store (to contact@ + cc vijay).
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: env('EMAIL_FROM') || 'Top Antivirus Sales <contact@topantivirussales.com>',
-        to: [env('ORDER_NOTIFY_EMAIL') || 'contact@topantivirussales.com'],
+        from: FROM,
+        to: toList,
+        cc: [CC],
         reply_to: email,
         subject: `Contact form: ${esc(name).slice(0, 80)}`,
         html: `<h2>New contact form message</h2>
@@ -39,6 +46,23 @@ export const POST: APIRoute = async ({ request }) => {
       console.error('Resend contact failed:', res.status, await res.text());
       return new Response(JSON.stringify({ error: 'Failed to send message' }), { status: 502 });
     }
+
+    // 2) Confirmation to the customer.
+    fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: FROM,
+        to: [email],
+        subject: 'We received your message — Top Antivirus Sales',
+        html: `<p>Hi ${esc(name)},</p>
+          <p>Thanks for reaching out! We've received your message and will get back to you within <strong>24–48 business hours</strong>.</p>
+          <blockquote style="border-left:3px solid #83b735;padding-left:12px;color:#555">${esc(message).replace(/\n/g, '<br/>')}</blockquote>
+          <p>For urgent order questions, call <a href="tel:+18449667866">+1 (844) 966-7866</a> or email <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a>.</p>
+          <p>— Top Antivirus Sales</p>`,
+      }),
+    }).catch(e => console.error('Resend contact confirm failed:', e));
+
     return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500 });

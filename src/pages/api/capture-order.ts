@@ -35,7 +35,7 @@ async function getAccessToken() {
   }
 }
 
-async function sendEmail(to: string, subject: string, html: string) {
+async function sendEmail(to: string | string[], subject: string, html: string) {
   const key = env('RESEND_API_KEY');
   if (!key) return;
   const res = await fetch('https://api.resend.com/emails', {
@@ -43,7 +43,7 @@ async function sendEmail(to: string, subject: string, html: string) {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: env('EMAIL_FROM') || 'Top Antivirus Sales <contact@topantivirussales.com>',
-      to: [to],
+      to: Array.isArray(to) ? to : [to],
       subject,
       html,
     }),
@@ -105,8 +105,13 @@ export const POST: APIRoute = async ({ request }) => {
       }
 
       // Alert the store owner so the license can be fulfilled manually.
+      const notifyTo = [...new Set([
+        env('ORDER_NOTIFY_EMAIL') || '',
+        'contact@topantivirussales.com',
+        'vijay0262@gmail.com',
+      ].filter(Boolean))];
       sendEmail(
-        env('ORDER_NOTIFY_EMAIL') || 'contact@topantivirussales.com',
+        notifyTo,
         `New order ${orderID} — ${productName}`,
         `<h2>New PayPal order received</h2>
          <p><strong>Product:</strong> ${esc(productName)}<br/>
