@@ -25,19 +25,27 @@ const decodeEntities = (s: string) => s
 
 const stripHtml = (s: string) => decodeEntities(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
-// Derive a stable item_group_id for variant families:
-// "avast-ultimate-1-year-1-pc" -> "avast-ultimate"
-function groupId(slug: string) {
-  return slug
-    .replace(/-digital-license$/, '')
-    .replace(/-(?:\d+-years?|\d+-months?)-\d+-(?:pcs?|devices?|macs?|android(?:-ios)?|pc-mac)(?:(?:-usa|-canada|-global|-usa-canada)*)$/, '');
+// Derive a stable item_group_id for variant families from the product NAME
+// by cutting at the first license-term marker:
+// "Avast Premium Security 1-Year / 1-PC" -> "avast-premium-security"
+// "ESET Protect Entry - 1-Year / 5-10 Seats" -> "eset-protect-entry"
+// "Acronis True Image 2025 - Perpetual / 1-Device" -> "acronis-true-image-2025"
+// Names without a term marker (e.g. "Microsoft Windows 10 Professional - OEM")
+// fall back to their own slug so they never group with other products.
+const slugifyGroup = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function groupId(name: string, slug: string) {
+  const base = name.replace(/\s*\(Digital License\)\s*$/i, '');
+  const m = base.match(/\s*-?\s*\d+\s*-?\s*(?:years?|yrs?|months?)|\s*-?\s*(?:perpetual|lifetime)/i);
+  const line = (m ? base.slice(0, m.index) : base).replace(/[\s\-–—/]+$/, '').trim();
+  const gid = slugifyGroup(line);
+  return { gid: gid || slug, hasGroup: gid !== '' && gid !== slugifyGroup(base) };
 }
 
 export const GET: APIRoute = async () => {
   const entries = await getCollection('products');
   const items = entries.map(e => {
     const p = { slug: e.id, url: `/product/${e.id}/`, ...e.data };
-    const cat = categories.find(c => p.categories.includes(c.slug));
+    const cat = categories.find(c => p.categories.includes(c.slug) && !['home-users', 'business'].includes(c.slug));
     const brandSlug = p.brands?.[0];
     const brand = brands.find(b => b.slug === brandSlug) || brands.find(b => b.slug === cat?.slug);
     const brandName = brand?.name || cat?.name || 'Top Antivirus Sales';
@@ -45,8 +53,7 @@ export const GET: APIRoute = async () => {
     const desc = stripHtml(p.description || '') || stripHtml(p.shortDescription || '') || p.name;
     const onSale = p.onSale && p.regularPrice && parseFloat(p.regularPrice) > parseFloat(p.price);
     const price = onSale ? p.regularPrice! : p.price;
-    const gid = groupId(p.slug);
-    const hasGroup = gid !== p.slug;
+    const { gid, hasGroup } = groupId(p.name, p.slug);
 
     return `    <item>
       <g:id>${esc(p.sku || p.slug)}</g:id>
