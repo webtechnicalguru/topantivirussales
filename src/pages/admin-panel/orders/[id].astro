@@ -27,8 +27,9 @@ export const prerender = false;
                 '<span class="k">Customer</span><span>' + window.ADMIN.esc(o.customer_name || '—') + '</span>' +
                 '<span class="k">Email</span><span><a class="lk" href="mailto:' + window.ADMIN.esc(o.customer_email) + '">' + window.ADMIN.esc(o.customer_email || '—') + '</a></span>' +
                 '<span class="k">Phone</span><span>' + window.ADMIN.esc(o.customer_phone || '—') + '</span>' +
-                '<span class="k">PayPal order</span><span class="mono">' + window.ADMIN.esc(o.paypal_order_id) + '</span>' +
-                '<span class="k">Capture</span><span class="mono">' + window.ADMIN.esc(o.paypal_capture_id || '—') + '</span>' +
+                '<span class="k">Payment</span><span>' + window.ADMIN.esc((o.payment_method || 'paypal').replace('_', ' ')) + '</span>' +
+                (o.paypal_order_id ? '<span class="k">PayPal order</span><span class="mono">' + window.ADMIN.esc(o.paypal_order_id) + '</span>' +
+                '<span class="k">Capture</span><span class="mono">' + window.ADMIN.esc(o.paypal_capture_id || '—') + '</span>' : '') +
                 '<span class="k">Placed</span><span>' + window.ADMIN.dt(o.created_at) + '</span>' +
                 '<span class="k">License sent</span><span>' + (o.license_sent_at ? window.ADMIN.dt(o.license_sent_at) : 'Not sent') + '</span>' +
               '</div>' +

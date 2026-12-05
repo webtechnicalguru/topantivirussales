@@ -1,0 +1,108 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+export const prerender = false;
+---
+<Admin title="New Order">
+  <div class="panel" style="max-width:760px">
+    <h2>New Manual Order</h2>
+    <p style="font-size:13px;color:#6b7280;margin-bottom:16px">
+      For orders placed outside PayPal — WhatsApp, email, phone, bank transfer.
+      The order gets a MAN- ID and appears in the orders list like any other.
+    </p>
+
+    <h3 style="margin:0 0 10px">Customer</h3>
+    <div class="grid-2">
+      <div class="field"><label>Full name</label><input id="c-name" /></div>
+      <div class="field"><label>Email</label><input id="c-email" type="email" /></div>
+      <div class="field"><label>Phone</label><input id="c-phone" /></div>
+      <div class="field"><label>Payment method</label>
+        <select id="c-method">
+          <option value="bank_transfer">Bank transfer</option>
+          <option value="cash">Cash</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="margin:20px 0 10px">Items</h3>
+    <table>
+      <thead><tr><th style="width:55%">Product / description</th><th>Qty</th><th>Unit price</th><th></th></tr></thead>
+      <tbody id="items-body"></tbody>
+    </table>
+    <button class="btn" id="add-item" style="margin-top:8px;background:#1f2937">+ Add item</button>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="field"><label>Total amount (leave blank to auto-sum)</label><input id="c-amount" type="number" step="0.01" min="0" /></div>
+      <div class="field"><label>Currency</label><input id="c-currency" value="USD" maxlength="3" /></div>
+      <div class="field"><label>Status</label>
+        <select id="c-status">
+          <option value="paid" selected>Paid</option>
+          <option value="processing">Processing</option>
+          <option value="delivered">Delivered</option>
+          <option value="refunded">Refunded</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="failed">Failed</option>
+        </select>
+      </div>
+      <div class="field"><label>Internal notes</label><input id="c-notes" placeholder="e.g. paid via Zelle ref #123" /></div>
+    </div>
+
+    <div style="margin-top:20px;display:flex;gap:10px;align-items:center">
+      <button class="btn" id="save-btn">Create Order</button>
+      <span id="msg" style="font-size:13px"></span>
+    </div>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var tbody = document.getElementById('items-body');
+      function addRow() {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><input class="i-name" placeholder="e.g. Avast Premium — 1 Year" /></td>' +
+          '<td><input class="i-qty" type="number" min="1" value="1" style="width:70px" /></td>' +
+          '<td><input class="i-price" type="number" step="0.01" min="0" placeholder="0.00" style="width:100px" /></td>' +
+          '<td><button type="button" class="btn i-del" style="padding:4px 10px;background:#b3261e">✕</button></td>';
+        tr.querySelector('.i-del').addEventListener('click', function () { tr.remove(); });
+        tbody.appendChild(tr);
+      }
+      document.getElementById('add-item').addEventListener('click', addRow);
+      addRow(); addRow();
+
+      document.getElementById('save-btn').addEventListener('click', async function () {
+        var msg = document.getElementById('msg'), btn = document.getElementById('save-btn');
+        var items = Array.prototype.map.call(tbody.querySelectorAll('tr'), function (tr) {
+          return {
+            name: tr.querySelector('.i-name').value.trim(),
+            quantity: tr.querySelector('.i-qty').value,
+            unit_amount: tr.querySelector('.i-price').value,
+          };
+        }).filter(function (i) { return i.name; });
+        if (!items.length) { msg.style.color = '#b3261e'; msg.textContent = 'Add at least one item.'; return; }
+        var amount = document.getElementById('c-amount').value;
+        if (!amount) {
+          amount = items.reduce(function (s, i) { return s + (parseFloat(i.unit_amount) || 0) * (parseInt(i.quantity) || 1); }, 0).toFixed(2);
+        }
+        btn.disabled = true; msg.style.color = '#6b7280'; msg.textContent = 'Creating…';
+        try {
+          var r = await window.ADMIN.api('/api/admin/orders', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              customer_name: document.getElementById('c-name').value,
+              customer_email: document.getElementById('c-email').value,
+              customer_phone: document.getElementById('c-phone').value,
+              payment_method: document.getElementById('c-method').value,
+              items: items,
+              amount: amount,
+              currency: document.getElementById('c-currency').value || 'USD',
+              status: document.getElementById('c-status').value,
+              notes: document.getElementById('c-notes').value,
+            })
+          });
+          if (r.order && r.order.id) { location.href = '/admin-panel/orders/' + encodeURIComponent(r.order.id) + '/'; }
+          else { msg.style.color = '#b3261e'; msg.textContent = r.error || 'Failed to create order'; btn.disabled = false; }
+        } catch (e) { msg.style.color = '#b3261e'; msg.textContent = 'Failed to create order'; btn.disabled = false; }
+      });
+    })();
+  </script>
+</Admin>

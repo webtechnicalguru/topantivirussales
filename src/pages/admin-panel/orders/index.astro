@@ -3,8 +3,14 @@ import Admin from '../../../layouts/Admin.astro';
 ---
 <Admin title="Orders">
   <div class="panel">
-    <h2>Orders</h2>
-    <div class="toolbar">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2 style="margin:0">Orders</h2>
+      <div style="display:flex;gap:8px">
+        <a class="btn" href="/api/admin/orders/export.csv" style="text-decoration:none">⬇ Export CSV</a>
+        <a class="btn" href="/admin-panel/orders/new/" style="text-decoration:none;background:#1f2937">+ New Order</a>
+      </div>
+    </div>
+    <div class="toolbar" style="margin-top:14px">
       <input id="q" type="search" placeholder="Search name, email, order ID…" />
       <select id="status">
         <option value="">All statuses</option>
@@ -17,8 +23,8 @@ import Admin from '../../../layouts/Admin.astro';
       </select>
     </div>
     <table>
-      <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th><th>License</th><th>Date</th></tr></thead>
-      <tbody id="orders-body"><tr><td colspan="7" style="color:#6b7280">Loading…</td></tr></tbody>
+      <thead><tr><th>Order</th><th>Customer</th><th>Method</th><th>Items</th><th>Amount</th><th>Status</th><th>License</th><th>Date</th></tr></thead>
+      <tbody id="orders-body"><tr><td colspan="8" style="color:#6b7280">Loading…</td></tr></tbody>
     </table>
   </div>
 
@@ -33,12 +39,13 @@ import Admin from '../../../layouts/Admin.astro';
           return '<tr class="clickable" onclick="location.href=\'/admin-panel/orders/' + o.id + '/\'">' +
             '<td class="mono">' + window.ADMIN.esc(o.id).slice(0, 20) + '</td>' +
             '<td>' + window.ADMIN.esc(o.customer_name || '—') + '<br><small style="color:#6b7280">' + window.ADMIN.esc(o.customer_email || '') + '</small></td>' +
+            '<td><small>' + window.ADMIN.esc((o.payment_method || 'paypal').replace('_', ' ')) + '</small></td>' +
             '<td>' + o.item_count + '</td>' +
             '<td>' + window.ADMIN.money(o.amount, o.currency) + '</td>' +
             '<td>' + window.ADMIN.badge(o.status) + '</td>' +
             '<td>' + (o.license_sent_at ? '✓ sent' : '—') + '</td>' +
             '<td>' + window.ADMIN.dt(o.created_at) + '</td></tr>';
-        }).join('') || '<tr><td colspan="7" style="color:#6b7280">No orders found.</td></tr>';
+        }).join('') || '<tr><td colspan="8" style="color:#6b7280">No orders found.</td></tr>';
       }
       var t;
       q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(load, 300); });
