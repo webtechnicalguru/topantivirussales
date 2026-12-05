@@ -19,10 +19,12 @@ const onSale = shuffled.filter(p => p.onSale);
 const deals = onSale.slice(0, 8);
 const bestsellerPool = shuffled.filter(p => !deals.includes(p));
 const bestsellers = bestsellerPool.slice(0, 8);
-const heroItems = bestsellerPool.slice(8, 12);
-const spotlight = deals[0] || shuffled[0];
-const minis = heroItems.slice(0, 2);
 const marqueeBrands = [...categories.map(c => c.name), ...categories.map(c => c.name)];
+const minis = [
+  { icon: '🛡', label: 'Antivirus', sub: 'All major brands', href: '/shop/' },
+  { icon: '🔐', label: 'VPN & Privacy', sub: 'Secure browsing', href: '/deals/' },
+  { icon: '⚙', label: 'Tune-Up Tools', sub: 'Speed up your PC', href: '/shop/' },
+];
 const totalProducts = products.length;
 ---
 <Base title="Top Antivirus Sales — Digital Antivirus & Security Licenses">
@@ -45,7 +47,7 @@ const totalProducts = products.length;
         </div>
       </div>
       <div class="hero-stage">
-        <a class="hero-spot" href={spotlight.url}>
+        <a class="hero-spot" href="/deals/">
           <div class="hs-visual">
             <svg class="hs-art" viewBox="0 0 400 300" role="img" aria-label="Digital license protection illustration">
               <defs>
@@ -86,22 +88,21 @@ const totalProducts = products.length;
               <circle cx="330" cy="140" r="5" fill="#dcebc0" />
               <circle cx="72" cy="140" r="4" fill="#e8f3d2" />
             </svg>
-            {spotlight.onSale && <span class="hs-sale">Sale</span>}
           </div>
           <div class="hs-info">
-            <span class="hs-brand">{categories.find(c => spotlight.categories?.includes(c.slug))?.name || 'Top pick'}</span>
-            <span class="hs-name">{spotlight.name}</span>
-            <span class="hs-price">
-              <b>${spotlight.price}</b>
-              {spotlight.regularPrice && spotlight.regularPrice !== spotlight.price && <del>${spotlight.regularPrice}</del>}
-            </span>
+            <span class="hs-brand">Top Antivirus Sales</span>
+            <span class="hs-name">16 Security Brands.<br />One Store. Zero Hassle.</span>
+            <span class="hs-sub">Genuine digital licenses — delivered to your inbox in ~15 minutes.</span>
+            <span class="hs-cta">Shop Today's Deals →</span>
           </div>
         </a>
-        {minis.map((p, i) => (
-          <a class={`hero-mini m${i + 1}`} href={p.url}>
-            <span class="hm-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-            <span class="hm-name">{p.name}</span>
-            <b class="hm-price">${p.price}</b>
+        {minis.map((m, i) => (
+          <a class={`hero-mini m${(i % 2) + 1}`} href={m.href}>
+            <span class="hm-icon hm-generic">{m.icon}</span>
+            <span class="hm-info">
+              <span class="hm-name">{m.label}</span>
+              <span class="hm-sub2">{m.sub}</span>
+            </span>
           </a>
         ))}
         <div class="hero-float f1"><span>⚡</span> License key in ~15 min</div>
