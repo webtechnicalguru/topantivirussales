@@ -105,11 +105,17 @@ const jsonLd = {
 
       {p.variants && p.variants.length > 0 && (
         <div class="variant-block">
-          <span class="variant-label">Options</span>
+          <span class="variant-label">Choose an option</span>
           <div class="variant-pills">
-            <a class="vpill current" href={p.url}>{((p.name.match(/(\d+\s*[-\s]?(?:years?|yrs?|months?)[^([]*|\d+\s*[-\s]?(?:devices?|pcs?|macs?)[^([]*)/i)?.[0] || 'Current').trim().replace(/\s*-\s*$/, ''))}{p.price ? <small> ${p.price}</small> : ''}</a>
+            <a class="vpill current" href={p.url}>
+              <span class="vname">{((p.name.match(/(\d+\s*[-\s]?(?:years?|yrs?|months?)[^([]*|\d+\s*[-\s]?(?:devices?|pcs?|macs?)[^([]*)/i)?.[0] || 'Current').trim().replace(/\s*-\s*$/, ''))}</span>
+              <span class="vprice">${p.price}</span>
+            </a>
             {p.variants.map(v => (
-              <a class="vpill" href={v.url}>{v.label}{v.price ? <small> ${v.price}</small> : ''}</a>
+              <a class="vpill" href={v.url}>
+                <span class="vname">{v.label}</span>
+                <span class="vprice">${v.price}</span>
+              </a>
             ))}
           </div>
         </div>
