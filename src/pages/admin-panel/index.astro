@@ -17,6 +17,13 @@ import Admin from '../../layouts/Admin.astro';
         </table>
       </div>
     </div>
+    <div class="panel" id="searches-panel" style="display:none">
+      <h2>Top Customer Searches</h2>
+      <table>
+        <thead><tr><th>Search term</th><th>Times</th></tr></thead>
+        <tbody id="searches-body"></tbody>
+      </table>
+    </div>
   </div>
 
   <script is:inline>
@@ -44,6 +51,13 @@ import Admin from '../../layouts/Admin.astro';
           '<td>' + window.ADMIN.badge(o.status) + '</td>' +
           '<td>' + window.ADMIN.dt(o.created_at) + '</td></tr>';
       }).join('') || '<tr><td colspan="5" style="color:#6b7280">No orders yet.</td></tr>';
+
+      if (d.topSearches && d.topSearches.length) {
+        document.getElementById('searches-panel').style.display = 'block';
+        document.getElementById('searches-body').innerHTML = d.topSearches.map(function (s) {
+          return '<tr><td>' + window.ADMIN.esc(s.term) + '</td><td>' + s.n + '</td></tr>';
+        }).join('');
+      }
 
       // simple bar chart
       var cv = document.getElementById('rev-chart');

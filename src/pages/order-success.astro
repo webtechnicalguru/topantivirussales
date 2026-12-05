@@ -9,6 +9,14 @@ import Base from '../layouts/Base.astro';
     </div>
 
     <div id="order-done" style="display:none">
+      <div id="order-summary" class="order-summary" style="display:none">
+        <h3 style="margin:0 0 10px">Order Summary</h3>
+        <ul id="order-items" style="list-style:none;padding:0;margin:0 0 12px"></ul>
+        <div class="sum-row total" style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;padding-top:10px;border-top:2px solid var(--line)">
+          <span>Total</span><span id="order-total"></span>
+        </div>
+        <p id="order-email-note" style="font-size:13px;color:var(--muted);margin-top:8px"></p>
+      </div>
       <p>Your payment was successful. <strong>Your license key and activation
       instructions will be emailed to you within approximately 15 minutes.</strong></p>
 
@@ -62,6 +70,18 @@ import Base from '../layouts/Base.astro';
                   email: o.payerEmail || '',
                 });
               } catch (e) {}
+              // order summary
+              if (o.items && o.items.length) {
+                var ul = document.getElementById('order-items');
+                ul.innerHTML = o.items.map(function (i) {
+                  var price = i.unit_amount ? ' — $' + i.unit_amount : '';
+                  return '<li style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px">' +
+                    '<span>' + (i.quantity !== '1' ? i.quantity + '× ' : '') + i.name + '</span><span style="white-space:nowrap;color:var(--muted)">' + price + '</span></li>';
+                }).join('');
+                document.getElementById('order-total').textContent = '$' + o.amount + ' ' + (o.currency || 'USD');
+                if (o.payerEmail) document.getElementById('order-email-note').textContent = 'Confirmation sent to ' + o.payerEmail;
+                document.getElementById('order-summary').style.display = 'block';
+              }
               showDone();
             }
             else { statusEl.innerHTML = '<p>Payment status: ' + (o.status || 'pending') + '. If you completed payment, your license will arrive by email shortly.</p>'; doneEl.style.display = 'block'; statusEl.style.display = 'none'; }

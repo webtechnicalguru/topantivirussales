@@ -15,6 +15,8 @@ export async function getStaticPaths() {
 const { product: p } = Astro.props;
 const cat = categories.find(c => p.categories.includes(c.slug));
 const img = p.images[0];
+const stockNum = parseInt((p.stockText || '').match(/\d+/)?.[0] || '', 10);
+const lowStock = p.inStock && !isNaN(stockNum) && stockNum > 0 && stockNum <= 5;
 const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -88,7 +90,7 @@ const jsonLd = {
       </div>
 
       <div class="pdp-stockline">
-        <span class={`pdp-stock ${p.inStock ? 'in' : 'out'}`}>{p.inStock ? '✓ ' + (p.stockText || 'In stock') : 'Out of stock'}</span>
+        <span class={`pdp-stock ${p.inStock ? (lowStock ? 'low' : 'in') : 'out'}`}>{p.inStock ? (lowStock ? `⚠ Only ${stockNum} left` : '✓ ' + (p.stockText || 'In stock')) : 'Out of stock'}</span>
         <span class="pdp-delivery">⚡ Digital delivery by email</span>
       </div>
 

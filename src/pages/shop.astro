@@ -59,6 +59,19 @@ for (const p of products) for (const c of p.categories) catCounts.set(c, (catCou
       var q = params.get('q');
       if (q) { search.value = q; apply(); }
 
+      // log unique search terms once per session (analytics)
+      var logged = {};
+      try { logged = JSON.parse(sessionStorage.getItem('tas_searched') || '{}'); } catch (e) {}
+      function logTerm(term) {
+        term = term.trim().toLowerCase();
+        if (term.length < 2 || logged[term]) return;
+        logged[term] = 1;
+        try { sessionStorage.setItem('tas_searched', JSON.stringify(logged)); } catch (e) {}
+        fetch('/api/search-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ term: term }) }).catch(function () {});
+      }
+      search.addEventListener('keydown', function (e) { if (e.key === 'Enter') logTerm(search.value); });
+      search.addEventListener('blur', function () { logTerm(search.value); });
+
       function apply() {
         var term = search.value.trim().toLowerCase();
         var visible = [];

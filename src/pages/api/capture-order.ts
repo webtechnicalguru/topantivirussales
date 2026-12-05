@@ -132,6 +132,12 @@ export const POST: APIRoute = async ({ request }) => {
       }
     }
 
+    const responseItems = orderItems.map(i => ({
+      name: i.name,
+      quantity: i.quantity || '1',
+      unit_amount: (i as any).unit_amount?.value || null,
+    }));
+
     return new Response(JSON.stringify({
       status,
       orderID,
@@ -139,6 +145,8 @@ export const POST: APIRoute = async ({ request }) => {
       amount: capture?.amount?.value,
       currency: capture?.amount?.currency_code,
       payerEmail,
+      payerName,
+      items: responseItems,
     }), { headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500 });

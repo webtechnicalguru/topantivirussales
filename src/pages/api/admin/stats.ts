@@ -28,5 +28,9 @@ export const GET: APIRoute = async ({ request }) => {
     FROM orders
     WHERE created_at > now() - interval '30 days'
     GROUP BY 1 ORDER BY 1`;
-  return json({ totals, recent, daily });
+  let topSearches: any[] = [];
+  try {
+    topSearches = await sql()`SELECT term, COUNT(*)::int AS n FROM search_logs GROUP BY term ORDER BY n DESC LIMIT 10`;
+  } catch (e) { /* table may not exist yet */ }
+  return json({ totals, recent, daily, topSearches });
 };

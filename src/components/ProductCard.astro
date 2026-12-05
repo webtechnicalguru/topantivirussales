@@ -11,6 +11,8 @@ const { product: p } = Astro.props;
 const img = p.images[0];
 const cat = categories.find(c => p.categories?.includes(c.slug));
 const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPrice}` : null;
+const stockNum = parseInt((p.stockText || '').match(/\d+/)?.[0] || '', 10);
+const lowStock = p.inStock && !isNaN(stockNum) && stockNum > 0 && stockNum <= 5;
 ---
 <article class="prod-card">
   <a class="thumb" href={p.url} aria-label={p.name}>
@@ -26,7 +28,7 @@ const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPric
     <a class="name" href={p.url}>{p.name}</a>
     <div class="foot">
       <span class="price"><span class="cur">$</span>{p.price}{regular && <del>{regular}</del>}</span>
-      {p.inStock && <span class="stock">{p.stockText || 'In stock'}</span>}
+      {p.inStock && <span class={`stock ${lowStock ? 'low' : ''}`}>{lowStock ? `Only ${stockNum} left` : (p.stockText || 'In stock')}</span>}
     </div>
   </div>
 </article>
