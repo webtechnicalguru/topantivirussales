@@ -53,6 +53,11 @@ const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const plainLong = (p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const metaDesc = (() => {
+  const s = (plainDesc || plainLong || `${p.name} — digital license, instant email delivery.`);
+  if (s.length <= 155) return s;
+  return s.slice(0, 155).replace(/\s+\S*$/, '') + '…';
+})();
 
 const related = all
   .filter(x => x.slug !== p.slug && x.categories.some(c => p.categories.includes(c)))
@@ -94,7 +99,7 @@ const jsonLd = {
   },
 };
 ---
-<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || plainLong || `${p.name} — digital license, instant email delivery.`).slice(0, 155)} ogImage={img?.src}>
+<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={metaDesc} ogImage={img?.src}>
   <nav class="crumbs">
     <a href="/">Home</a> / <a href="/shop/">Shop</a>
     {cat && <> / <a href={cat.url}>{cat.name}</a></>}
