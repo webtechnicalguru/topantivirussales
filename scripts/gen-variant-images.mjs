@@ -88,7 +88,8 @@ for (const members of families.values()) {
       fontSize -= 1;
     }
     badgeH = Math.round(fontSize * 1.55);
-    const x = Math.round(W * 0.02), y = H - badgeH - Math.round(H * 0.025);
+    // Top-right corner chip.
+    const x = W - badgeW - Math.round(W * 0.02), y = Math.round(H * 0.025);
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
       <defs>
