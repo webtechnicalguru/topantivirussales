@@ -34,6 +34,10 @@
             label: opts.label === 'buynow' ? 'buynow' : 'paypal',
           },
           createOrder: function () {
+            if (typeof opts.validate === 'function') {
+              var v = opts.validate();
+              if (v) { alert(v); throw new Error(v); }
+            }
             var items = typeof opts.getItems === 'function' ? opts.getItems() : opts.items;
             if (!items || !items.length) { alert('Your cart is empty.'); throw new Error('empty cart'); }
             return fetch('/api/create-order', {
@@ -50,7 +54,10 @@
             return fetch('/api/capture-order', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ orderID: data.orderID }),
+              body: JSON.stringify({
+                orderID: data.orderID,
+                customer: typeof opts.getCustomer === 'function' ? opts.getCustomer() : undefined,
+              }),
             }).then(function (r) { return r.json(); })
               .then(function (o) {
                 if (o.status === 'completed' || o.captureId) {

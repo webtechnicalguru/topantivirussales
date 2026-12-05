@@ -24,8 +24,7 @@ import Base from '../layouts/Base.astro';
           <button id="coupon-apply" type="button">Apply</button>
         </div>
         <p class="coupon-msg" id="coupon-msg"></p>
-        <div id="pp-buttons" class="pp-buttons"></div>
-        <button id="checkout-btn" class="btn-checkout" style="display:none">Place Order</button>
+        <a id="checkout-btn" class="btn-checkout" href="/checkout/" style="display:block;text-align:center;text-decoration:none">Proceed to Checkout →</a>
         <p class="sum-note">🔒 Secure checkout via PayPal — no account needed. PayPal will ask for your name, email, phone and address.</p>
         <p class="sum-note">🔒 Secure payment via PayPal. License keys are emailed after payment.</p>
       </aside>
@@ -33,7 +32,6 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <script is:inline src="/cart.js"></script>
-  <script is:inline src="/paypal-checkout.js"></script>
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
       var wrap = document.getElementById('cart-wrap');
@@ -112,40 +110,7 @@ import Base from '../layouts/Base.astro';
         render();
       });
 
-      // Standard PayPal checkout buttons (JS SDK) — official PayPal UI with
-      // guest checkout, replacing the bare redirect.
-      var ppMounted = false;
-      function mountPayPal() {
-        var el = document.getElementById('pp-buttons');
-        var fb = document.getElementById('checkout-btn');
-        if (!el || ppMounted) return;
-        ppMounted = true;
-        TASPayPal.mount(el, {
-          label: 'paypal',
-          getItems: function () {
-            return TASCart.items().map(function (i) { return { slug: i.slug, qty: i.qty }; });
-          },
-          getCoupon: function () { return couponApplied || undefined; },
-          onReady: function () { if (fb) fb.style.display = 'none'; },
-          onError: function () { ppMounted = false; if (fb) fb.style.display = ''; },
-        });
-      }
-      mountPayPal();
-
-      document.getElementById('checkout-btn').addEventListener('click', function () {
-        var items = TASCart.items().map(function (i) { return { slug: i.slug, qty: i.qty }; });
-        if (!items.length) return;
-        fetch('/api/create-order', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: items, coupon: couponApplied || undefined })
-        }).then(function (r) { return r.json(); })
-          .then(function (o) {
-            if (!o.id) { alert(o.error || 'Could not start checkout. Please try again.'); return; }
-            window.location.href = 'https://www.paypal.com/checkoutnow?token=' + o.id;
-          })
-          .catch(function () { alert('Checkout failed. Please try again.'); });
-      });
+      // Hide checkout button when cart is empty (render() toggles wrap anyway).
 
       document.addEventListener('cart:changed', render);
       render();

@@ -56,7 +56,7 @@ const esc = (s: string) =>
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const { orderID } = await request.json();
+    const { orderID, customer } = await request.json();
     if (!orderID) return new Response(JSON.stringify({ error: 'Missing orderID' }), { status: 400 });
 
     const { token, api } = await getAccessToken();
@@ -68,6 +68,8 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Idempotent: if the order was already captured (e.g. SDK onApprove +
     // success-page re-check, or a page refresh), fetch it and report success.
+    // Side effects (events, emails) only run on the FIRST capture.
+    let alreadyCaptured = false;
     if (!res.ok && /ORDER_ALREADY_CAPTURED|CAPTURE/i.test(JSON.stringify(order))) {
       const get = await fetch(`${api}/v2/checkout/orders/${orderID}`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -75,6 +77,7 @@ export const POST: APIRoute = async ({ request }) => {
       if (get.ok) {
         order = await get.json();
         res = new Response(null, { status: 200 });
+        alreadyCaptured = true;
       }
     }
     if (!res.ok) return new Response(JSON.stringify({ error: order }), { status: 502 });
@@ -88,8 +91,21 @@ export const POST: APIRoute = async ({ request }) => {
       ? orderItems.map(i => `${i.quantity}× ${i.name}`).join(', ').slice(0, 300)
       : (unit?.description || unit?.custom_id || 'Digital product');
     const amount = `${capture?.amount?.value || unit?.amount?.value} ${capture?.amount?.currency_code || unit?.amount?.currency_code || 'USD'}`;
-    const payerEmail = order.payer?.email_address || '';
-    const payerName = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(' ');
+    const payerEmail = customer?.email || order.payer?.email_address || '';
+    const payerName = customer?.name || [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(' ');
+    const payerPhone = customer?.phone || order.payer?.phone?.phone_number?.national_number || '';
+    const custAddr = customer?.address
+      ? [customer.address, customer.city, customer.state, customer.zip, customer.country === 'CA' ? 'Canada' : 'USA'].filter(Boolean).join(', ')
+      : '';
+    // Persist checkout-form details alongside the PayPal order for admin records.
+    if (customer && (customer.name || customer.email || custAddr)) {
+      try {
+        const { sql } = await import('../../lib/admin');
+        await sql()`INSERT INTO order_events (order_id, event, detail)
+          VALUES (${orderID}, 'checkout_details', ${JSON.stringify(customer)})
+          ON CONFLICT DO NOTHING`.catch(() => {});
+      } catch (e) { /* non-fatal */ }
+    }
 
     if (status === 'completed') {
       // Persist the order to the admin database (non-blocking).
@@ -104,48 +120,52 @@ export const POST: APIRoute = async ({ request }) => {
            customer_phone, items, item_count, amount, currency, status, raw)
           VALUES (${orderID}, ${orderID}, ${capture?.id || null},
                   ${payerName || null}, ${payerEmail || null},
-                  ${order.payer?.phone?.phone_number?.national_number || null},
+                  ${payerPhone || null},
                   ${JSON.stringify(dbItems)}::jsonb, ${itemCount},
                   ${capture?.amount?.value || unit?.amount?.value || null},
                   ${capture?.amount?.currency_code || unit?.amount?.currency_code || 'USD'},
                   'paid', ${JSON.stringify(order)}::jsonb)
           ON CONFLICT (paypal_order_id) DO NOTHING`;
-        await sql()`INSERT INTO order_events (order_id, event, detail)
-          VALUES (${orderID}, 'order_captured', ${amount})`;
+        if (!alreadyCaptured) {
+          await sql()`INSERT INTO order_events (order_id, event, detail)
+            VALUES (${orderID}, 'order_captured', ${amount})`;
+        }
       } catch (e) {
         console.error('Order DB insert failed:', e);
       }
 
-      // Alert the store owner so the license can be fulfilled manually.
-      const notifyTo = [...new Set([
-        env('ORDER_NOTIFY_EMAIL') || '',
-        'contact@topantivirussales.com',
-        'vijay0262@gmail.com',
-      ].filter(Boolean))];
-      sendEmail(
-        notifyTo,
-        `New order ${orderID} — ${productName}`,
-        `<h2>New PayPal order received</h2>
-         <p><strong>Product:</strong> ${esc(productName)}<br/>
-         <strong>Amount:</strong> ${esc(amount)}<br/>
-         <strong>Order ID:</strong> ${esc(orderID)}<br/>
-         <strong>Capture ID:</strong> ${esc(capture?.id || '')}<br/>
-         <strong>Customer:</strong> ${esc(payerName)} &lt;${esc(payerEmail)}&gt;</p>
-         <p>Please send the license key to the customer — delivery is expected within ~15 minutes.</p>`
-      ).catch(() => {});
-
-      // Confirmation to the customer.
-      if (payerEmail) {
+      if (!alreadyCaptured) {
+        // Alert the store owner so the license can be fulfilled manually.
+        const notifyTo = [...new Set([
+          env('ORDER_NOTIFY_EMAIL') || '',
+          'contact@topantivirussales.com',
+          'vijay0262@gmail.com',
+        ].filter(Boolean))];
         sendEmail(
-          payerEmail,
-          'Order confirmed — Top Antivirus Sales',
-          `<p>Hi ${esc(payerName || 'there')},</p>
-           <p>Thank you for your purchase of <strong>${esc(productName)}</strong> (${esc(amount)}).</p>
-           <p>Your license key and activation instructions will arrive in a separate email within approximately <strong>15 minutes</strong>.</p>
-           <p>Please check your <strong>spam, junk, and promotions folders</strong> if you don't see it. Add <strong>contact@topantivirussales.com</strong> to your contacts to ensure delivery.</p>
-           <p>Questions? Contact Mr. Kevin Jensen at <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> or <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
-           <p>— Top Antivirus Sales</p>`
+          notifyTo,
+          `New order ${orderID} — ${productName}`,
+          `<h2>New PayPal order received</h2>
+           <p><strong>Product:</strong> ${esc(productName)}<br/>
+           <strong>Amount:</strong> ${esc(amount)}<br/>
+           <strong>Order ID:</strong> ${esc(orderID)}<br/>
+           <strong>Capture ID:</strong> ${esc(capture?.id || '')}<br/>
+           <strong>Customer:</strong> ${esc(payerName)} &lt;${esc(payerEmail)}&gt;${payerPhone ? '<br/><strong>Phone:</strong> ' + esc(payerPhone) : ''}${custAddr ? '<br/><strong>Address:</strong> ' + esc(custAddr) : ''}</p>
+           <p>Please send the license key to the customer — delivery is expected within ~15 minutes.</p>`
         ).catch(() => {});
+
+        // Confirmation to the customer.
+        if (payerEmail) {
+          sendEmail(
+            payerEmail,
+            'Order confirmed — Top Antivirus Sales',
+            `<p>Hi ${esc(payerName || 'there')},</p>
+             <p>Thank you for your purchase of <strong>${esc(productName)}</strong> (${esc(amount)}).</p>
+             <p>Your license key and activation instructions will arrive in a separate email within approximately <strong>15 minutes</strong>.</p>
+             <p>Please check your <strong>spam, junk, and promotions folders</strong> if you don't see it. Add <strong>contact@topantivirussales.com</strong> to your contacts to ensure delivery.</p>
+             <p>Questions? Contact Mr. Kevin Jensen at <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> or <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
+             <p>— Top Antivirus Sales</p>`
+          ).catch(() => {});
+        }
       }
     }
 

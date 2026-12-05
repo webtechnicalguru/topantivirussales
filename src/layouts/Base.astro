@@ -267,7 +267,7 @@ const footerCols = [
     (function () {
       var modal = document.getElementById('exit-modal');
       if (!modal) return;
-      if (/^\/(cart|order-success|my-account|admin)/.test(location.pathname)) return;
+      if (/^\/(cart|checkout|order-success|my-account|admin)/.test(location.pathname)) return;
       var shown = false;
       function open() {
         if (shown) return;

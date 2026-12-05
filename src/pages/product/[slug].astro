@@ -162,7 +162,6 @@ const jsonLd = {
           <button id="add-cart" class="btn-add-cart">Add to Cart</button>
           <button id="buy-now" class="btn-buy-now">Buy Now</button>
         </div>
-        <div id="pdp-pp" class="pp-buttons"></div>
       )}
 
       <div class="pdp-wishcmp">
@@ -222,7 +221,6 @@ const jsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <script is:inline src="/paypal-checkout.js"></script>
   <script define:vars={{
     slug: p.slug,
     name: p.name,
@@ -252,46 +250,15 @@ const jsonLd = {
         setTimeout(function () { addBtn.textContent = orig; }, 1600);
       });
 
-      var coupon = '';
-      try { coupon = localStorage.getItem('tas_coupon') || ''; } catch (e) {}
-
-      function startCheckout(btn) {
+      // Buy Now → dedicated checkout page (details form, then PayPal).
+      function goCheckout(btn) {
         var q = parseInt(qty.value, 10) || 1;
-        btn.disabled = true;
-        var orig = btn.textContent;
-        btn.textContent = 'Redirecting…';
-        fetch('/api/create-order', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: [{ slug: slug, qty: q }], coupon: coupon || undefined })
-        }).then(function (r) { return r.json(); })
-          .then(function (o) {
-            if (o.approveUrl || o.id) window.location.href = o.approveUrl || ('https://www.paypal.com/checkoutnow?token=' + o.id);
-            else { alert(o.error || 'Checkout failed'); btn.disabled = false; btn.textContent = orig; }
-          })
-          .catch(function () { alert('Checkout failed. Please try again.'); btn.disabled = false; btn.textContent = orig; });
+        window.location.href = '/checkout/?buy=' + encodeURIComponent(slug) + '&qty=' + q;
       }
-
       var buyBtn = document.getElementById('buy-now');
-      if (buyBtn) buyBtn.addEventListener('click', function () { startCheckout(buyBtn); });
-
+      if (buyBtn) buyBtn.addEventListener('click', function () { goCheckout(buyBtn); });
       var sbBtn = document.getElementById('sb-buy-now');
-      if (sbBtn) sbBtn.addEventListener('click', function () { startCheckout(sbBtn); });
-
-      // Standard PayPal buttons — official PayPal UI with guest checkout.
-      var ppEl = document.getElementById('pdp-pp');
-      if (ppEl && window.TASPayPal) {
-        TASPayPal.mount(ppEl, {
-          label: 'buynow',
-          getItems: function () { return [{ slug: slug, qty: parseInt(qty.value, 10) || 1 }]; },
-          getCoupon: function () { return coupon || undefined; },
-          onReady: function () {
-            if (buyBtn) buyBtn.style.display = 'none';
-            var sb = document.querySelector('.pdp-stickybar');
-            if (sb) sb.style.display = 'none';
-          },
-        });
-      }
+      if (sbBtn) sbBtn.addEventListener('click', function () { goCheckout(sbBtn); });
     })();
   </script>
 </Base>
