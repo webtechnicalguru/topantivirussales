@@ -9,10 +9,10 @@ const products = (await getCollection('products'))
   .sort((a, b) => a.name.localeCompare(b.name));
 ---
 <Base title={`Today's Deals — Antivirus & Security Software on Sale | Top Antivirus Sales`}
-      description="Limited-time deals on genuine antivirus, VPN and security software licenses. Instant email delivery, secure PayPal checkout.">
+      description="Discounted antivirus, VPN and security software licenses. Instant email delivery, secure PayPal checkout.">
   <div class="page-head">
     <h1>Today's Deals</h1>
-    <p class="sub">{products.length} products on sale right now — genuine licenses, instant email delivery, secure PayPal checkout.</p>
+    <p class="sub">{products.length} products at discounted prices — digital licenses, instant email delivery, secure PayPal checkout.</p>
   </div>
 
   <div class="prod-grid">

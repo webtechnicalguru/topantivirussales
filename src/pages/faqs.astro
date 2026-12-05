@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+
+const faqs = [
+  {
+    cat: 'Ordering & Digital Delivery',
+    items: [
+      {
+        q: 'How will I receive my product?',
+        a: 'Products are delivered electronically. After your order is processed and payment is verified, your license information and activation instructions are sent to the email address you entered at checkout.',
+      },
+      {
+        q: 'How long does delivery take?',
+        a: 'Most orders are delivered within approximately 15 minutes after successful payment. Some orders may require additional verification, which can take longer.',
+      },
+      {
+        q: 'I didn\u2019t receive my delivery email. What should I do?',
+        a: 'Please check your spam, junk, promotions, and other filtered folders, and search your mailbox for "Top Antivirus Sales". If it is still missing, contact us at contact@topantivirussales.com with your order details and we will review your order.',
+      },
+      {
+        q: 'Will I receive a physical box or CD?',
+        a: 'No. Our products are digital software licenses delivered by email unless a product listing specifically states otherwise.',
+      },
+    ],
+  },
+  {
+    cat: 'Licenses & Activation',
+    items: [
+      {
+        q: 'Are your software licenses genuine?',
+        a: 'Top Antivirus Sales is an independent online software license reseller. We source licenses through established commercial supply channels, and each product page lists the license duration, device limit, and other details for that product before you buy.',
+      },
+      {
+        q: 'Can you help me activate my product?',
+        a: 'Your delivery email includes activation instructions for the product you purchased. For manufacturer account changes, subscription management, or advanced technical issues that require the software publisher\u2019s systems, you may need to contact the publisher directly.',
+      },
+      {
+        q: 'How many devices does my license cover?',
+        a: 'The number of devices varies by product and is shown on each product page and in the variant options. Please verify the device limit before purchasing.',
+      },
+      {
+        q: 'Which regions are supported?',
+        a: 'Products are offered to customers in the United States and Canada. Some products may have additional regional restrictions shown on the product page.',
+      },
+      {
+        q: 'Are you the official website of the software brands you sell?',
+        a: 'No. Top Antivirus Sales is an independent reseller and is not the manufacturer, developer, publisher, or official support department of the software publishers whose products we offer. All trademarks belong to their respective owners.',
+      },
+    ],
+  },
+  {
+    cat: 'Payment, Refunds & Support',
+    items: [
+      {
+        q: 'What payment methods do you accept?',
+        a: 'We accept PayPal at checkout. All payments are processed securely through PayPal.',
+      },
+      {
+        q: 'What is your refund policy?',
+        a: 'You may request a refund within 30 days of purchase for an eligible license that has not been activated, redeemed, or registered. See our Refund & Return Policy for full details.',
+      },
+      {
+        q: 'How can I contact you?',
+        a: 'Email us at contact@topantivirussales.com or call +1 (844) 966-7866 (Monday\u2013Saturday, 9:00 AM\u20136:00 PM PST). You can also use the contact form on our Contact Us page.',
+      },
+      {
+        q: 'Do you offer subscriptions?',
+        a: 'All licenses sold on this site are one-time purchases for the fixed term shown on each product page (for example, 1-year or 3-year). There are no recurring subscriptions.',
+      },
+    ],
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.flatMap(g => g.items.map(i => ({
+    '@type': 'Question',
+    name: i.q,
+    acceptedAnswer: { '@type': 'Answer', text: i.a },
+  }))),
+};
+---
+<Base title="FAQs — Ordering, Delivery, Licenses & Refunds | Top Antivirus Sales" description="Answers about digital license delivery, activation, device limits, PayPal payments, refunds, and how to contact Top Antivirus Sales.">
+  <div class="page-head">
+    <h1>Frequently Asked Questions</h1>
+    <p class="sub">Everything you need to know about ordering, digital delivery, licenses, and refunds.</p>
+  </div>
+
+  <div class="faq-groups">
+    {faqs.map(group => (
+      <section class="faq-group">
+        <h2 class="faq-cat">{group.cat}</h2>
+        <div class="faq-list">
+          {group.items.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 && group.cat === 'Ordering & Digital Delivery' ? '1' : '0'}>
+              <button class="faq-q" aria-expanded={idx === 0 && group.cat === 'Ordering & Digital Delivery' ? 'true' : 'false'}>
+                <span>{item.q}</span>
+                <span class="faq-chev">▾</span>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner">{item.a}</div></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('.faq-item').forEach(function (item) {
+        var btn = item.querySelector('.faq-q');
+        var panel = item.querySelector('.faq-a');
+        function setOpen(open) {
+          item.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+        }
+        btn.addEventListener('click', function () { setOpen(!item.classList.contains('open')); });
+        // init: honor data-open
+        if (item.dataset.open === '1') setOpen(true); else panel.style.maxHeight = '0px';
+      });
+    })();
+  </script>
+</Base>
