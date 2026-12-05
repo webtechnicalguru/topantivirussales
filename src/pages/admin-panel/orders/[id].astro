@@ -1,0 +1,92 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+export const prerender = false;
+---
+<Admin title="Order">
+  <div id="order-view"><p style="color:#6b7280">Loading…</p></div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var id = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop());
+      var view = document.getElementById('order-view');
+      var d = await window.ADMIN.api('/api/admin/orders/' + encodeURIComponent(id));
+      var o = d.order;
+      if (!o) { view.innerHTML = '<p>Order not found.</p>'; return; }
+      var items = (o.items || []).map(function (i) {
+        return '<li>' + window.ADMIN.esc(i.quantity || 1) + '× ' + window.ADMIN.esc(i.name) + (i.unit_amount ? ' — $' + i.unit_amount : '') + '</li>';
+      }).join('');
+
+      view.innerHTML =
+        '<div class="grid-2">' +
+          '<div>' +
+            '<div class="panel"><h2>Order ' + window.ADMIN.esc(o.id) + '</h2>' +
+              '<div class="kv">' +
+                '<span class="k">Status</span><span>' + window.ADMIN.badge(o.status) + '</span>' +
+                '<span class="k">Amount</span><span><b>' + window.ADMIN.money(o.amount, o.currency) + '</b></span>' +
+                '<span class="k">Customer</span><span>' + window.ADMIN.esc(o.customer_name || '—') + '</span>' +
+                '<span class="k">Email</span><span><a class="lk" href="mailto:' + window.ADMIN.esc(o.customer_email) + '">' + window.ADMIN.esc(o.customer_email || '—') + '</a></span>' +
+                '<span class="k">Phone</span><span>' + window.ADMIN.esc(o.customer_phone || '—') + '</span>' +
+                '<span class="k">PayPal order</span><span class="mono">' + window.ADMIN.esc(o.paypal_order_id) + '</span>' +
+                '<span class="k">Capture</span><span class="mono">' + window.ADMIN.esc(o.paypal_capture_id || '—') + '</span>' +
+                '<span class="k">Placed</span><span>' + window.ADMIN.dt(o.created_at) + '</span>' +
+                '<span class="k">License sent</span><span>' + (o.license_sent_at ? window.ADMIN.dt(o.license_sent_at) : 'Not sent') + '</span>' +
+              '</div>' +
+              (items ? '<h2 style="margin-top:18px">Items</h2><ul class="items-list">' + items + '</ul>' : '') +
+            '</div>' +
+            '<div class="panel"><h2>Update</h2>' +
+              '<div class="field"><label>Status</label><select id="f-status">' +
+                ['paid','processing','delivered','refunded','cancelled','failed'].map(function(s){return '<option'+(o.status===s?' selected':'')+'>'+s+'</option>';}).join('') +
+              '</select></div>' +
+              '<div class="field"><label>Internal notes</label><textarea id="f-notes">' + window.ADMIN.esc(o.notes || '') + '</textarea></div>' +
+              '<div class="field"><label>License key (saved, not emailed)</label><input id="f-key" value="' + window.ADMIN.esc(o.license_key || '') + '" /></div>' +
+              '<button class="btn" id="save-btn">Save Changes</button> <span id="save-msg" style="font-size:13px;color:#3f7d1e"></span>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="panel"><h2>📧 Send License by Email</h2>' +
+              '<p style="font-size:13px;color:#6b7280;margin-bottom:12px">Emails the license key + activation instructions to <b>' + window.ADMIN.esc(o.customer_email || '—') + '</b> and marks the order delivered.</p>' +
+              '<div class="field"><label>License key *</label><input id="e-key" placeholder="e.g. XXXX-XXXX-XXXX-XXXX" /></div>' +
+              '<div class="field"><label>Activation instructions (optional)</label><textarea id="e-instr" placeholder="Download from…, enter key at…"></textarea></div>' +
+              '<button class="btn" id="send-btn">Send License Email</button> <span id="send-msg" style="font-size:13px"></span>' +
+            '</div>' +
+            '<div class="panel"><h2>Activity</h2><ul class="events" id="events"></ul></div>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('events').innerHTML = (d.events || []).map(function (e) {
+        return '<li><b>' + window.ADMIN.esc(e.event) + '</b>' + (e.detail ? ' — ' + window.ADMIN.esc(e.detail) : '') +
+          '<br><small>' + window.ADMIN.dt(e.created_at) + '</small></li>';
+      }).join('') || '<li style="color:#6b7280">No events.</li>';
+
+      document.getElementById('save-btn').addEventListener('click', async function () {
+        var msg = document.getElementById('save-msg');
+        msg.textContent = 'Saving…';
+        await window.ADMIN.api('/api/admin/orders/' + encodeURIComponent(id), {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            status: document.getElementById('f-status').value,
+            notes: document.getElementById('f-notes').value,
+            license_key: document.getElementById('f-key').value,
+          })
+        });
+        msg.textContent = 'Saved ✓'; setTimeout(function(){msg.textContent='';}, 2000);
+      });
+
+      document.getElementById('send-btn').addEventListener('click', async function () {
+        var btn = document.getElementById('send-btn'), msg = document.getElementById('send-msg');
+        var key = document.getElementById('e-key').value.trim();
+        if (!key) { msg.style.color = '#b3261e'; msg.textContent = 'Enter a license key.'; return; }
+        btn.disabled = true; msg.style.color = '#6b7280'; msg.textContent = 'Sending…';
+        try {
+          var r = await window.ADMIN.api('/api/admin/orders/' + encodeURIComponent(id) + '/send-license', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ license_key: key, instructions: document.getElementById('e-instr').value })
+          });
+          if (r.ok) { msg.style.color = '#3f7d1e'; msg.textContent = 'Sent ✓ — order marked delivered.'; setTimeout(function(){location.reload();}, 1200); }
+          else { msg.style.color = '#b3261e'; msg.textContent = r.error || 'Send failed'; btn.disabled = false; }
+        } catch (e) { msg.style.color = '#b3261e'; msg.textContent = 'Send failed'; btn.disabled = false; }
+      });
+    })();
+  </script>
+</Admin>

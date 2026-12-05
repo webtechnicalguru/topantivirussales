@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin-panel/
+Disallow: /admin/
 
 # AI search & answer engines — explicitly welcome for citation
 User-agent: GPTBot

@@ -1,0 +1,61 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Dashboard">
+  <div id="dash">
+    <div class="cards" id="stat-cards"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Revenue — last 30 days</h2>
+        <canvas id="rev-chart" width="520" height="160"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Recent Orders</h2>
+        <table>
+          <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="recent-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var d = await window.ADMIN.api('/api/admin/stats');
+      var t = d.totals || {};
+      var cards = [
+        ['Total Revenue', window.ADMIN.money(t.revenue), '#3f7d1e'],
+        ['Total Orders', t.total_orders || 0, '#1d2413'],
+        ['Paid / Pending', (t.paid || 0) + ' / ' + (t.processing || 0), '#a06a00'],
+        ['Delivered', t.delivered || 0, '#1d5fa8'],
+        ['Last 7 days', t.last_7d || 0, '#1d2413'],
+        ['Refunds', t.refunded || 0, '#b3261e'],
+      ];
+      document.getElementById('stat-cards').innerHTML = cards.map(function (c) {
+        return '<div class="stat"><div class="num" style="color:' + c[2] + '">' + c[1] + '</div><div class="lbl">' + c[0] + '</div></div>';
+      }).join('');
+
+      document.getElementById('recent-body').innerHTML = (d.recent || []).map(function (o) {
+        return '<tr class="clickable" onclick="location.href=\'/admin-panel/orders/' + o.id + '/\'">' +
+          '<td class="mono">' + window.ADMIN.esc(o.id).slice(0, 18) + '</td>' +
+          '<td>' + window.ADMIN.esc(o.customer_name || o.customer_email || '—') + '</td>' +
+          '<td>' + window.ADMIN.money(o.amount, o.currency) + '</td>' +
+          '<td>' + window.ADMIN.badge(o.status) + '</td>' +
+          '<td>' + window.ADMIN.dt(o.created_at) + '</td></tr>';
+      }).join('') || '<tr><td colspan="5" style="color:#6b7280">No orders yet.</td></tr>';
+
+      // simple bar chart
+      var cv = document.getElementById('rev-chart');
+      var ctx = cv.getContext('2d');
+      var data = d.daily || [];
+      var max = Math.max.apply(null, data.map(function (x) { return x.revenue; }).concat([1]));
+      var bw = cv.width / Math.max(data.length, 1);
+      ctx.fillStyle = '#dfe7cd';
+      data.forEach(function (x, i) {
+        var h = (x.revenue / max) * (cv.height - 20);
+        ctx.fillRect(i * bw + 1, cv.height - h, bw - 2, h);
+      });
+    })();
+  </script>
+</Admin>

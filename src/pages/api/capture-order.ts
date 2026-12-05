@@ -80,6 +80,30 @@ export const POST: APIRoute = async ({ request }) => {
     const payerName = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(' ');
 
     if (status === 'completed') {
+      // Persist the order to the admin database (non-blocking).
+      try {
+        const { sql } = await import('../../lib/admin');
+        const dbItems = (orderItems as any[]).map(i => ({
+          name: i.name, quantity: i.quantity, unit_amount: (i as any).unit_amount?.value,
+        }));
+        const itemCount = dbItems.reduce((s, i) => s + (parseInt(i.quantity, 10) || 1), 0);
+        await sql()`INSERT INTO orders
+          (id, paypal_order_id, paypal_capture_id, customer_name, customer_email,
+           customer_phone, items, item_count, amount, currency, status, raw)
+          VALUES (${orderID}, ${orderID}, ${capture?.id || null},
+                  ${payerName || null}, ${payerEmail || null},
+                  ${order.payer?.phone?.phone_number?.national_number || null},
+                  ${JSON.stringify(dbItems)}::jsonb, ${itemCount},
+                  ${capture?.amount?.value || unit?.amount?.value || null},
+                  ${capture?.amount?.currency_code || unit?.amount?.currency_code || 'USD'},
+                  'paid', ${JSON.stringify(order)}::jsonb)
+          ON CONFLICT (paypal_order_id) DO NOTHING`;
+        await sql()`INSERT INTO order_events (order_id, event, detail)
+          VALUES (${orderID}, 'order_captured', ${amount})`;
+      } catch (e) {
+        console.error('Order DB insert failed:', e);
+      }
+
       // Alert the store owner so the license can be fulfilled manually.
       sendEmail(
         env('ORDER_NOTIFY_EMAIL') || 'contact@topantivirussales.com',

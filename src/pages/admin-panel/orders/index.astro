@@ -1,0 +1,49 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+---
+<Admin title="Orders">
+  <div class="panel">
+    <h2>Orders</h2>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search name, email, order ID…" />
+      <select id="status">
+        <option value="">All statuses</option>
+        <option value="paid">Paid</option>
+        <option value="processing">Processing</option>
+        <option value="delivered">Delivered</option>
+        <option value="refunded">Refunded</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="failed">Failed</option>
+      </select>
+    </div>
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th><th>License</th><th>Date</th></tr></thead>
+      <tbody id="orders-body"><tr><td colspan="7" style="color:#6b7280">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      if (!await window.ADMIN.init()) return;
+      var q = document.getElementById('q'), st = document.getElementById('status'), body = document.getElementById('orders-body');
+      async function load() {
+        var d = await window.ADMIN.api('/api/admin/orders?status=' + encodeURIComponent(st.value) + '&q=' + encodeURIComponent(q.value));
+        var rows = d.orders || [];
+        body.innerHTML = rows.map(function (o) {
+          return '<tr class="clickable" onclick="location.href=\'/admin-panel/orders/' + o.id + '/\'">' +
+            '<td class="mono">' + window.ADMIN.esc(o.id).slice(0, 20) + '</td>' +
+            '<td>' + window.ADMIN.esc(o.customer_name || '—') + '<br><small style="color:#6b7280">' + window.ADMIN.esc(o.customer_email || '') + '</small></td>' +
+            '<td>' + o.item_count + '</td>' +
+            '<td>' + window.ADMIN.money(o.amount, o.currency) + '</td>' +
+            '<td>' + window.ADMIN.badge(o.status) + '</td>' +
+            '<td>' + (o.license_sent_at ? '✓ sent' : '—') + '</td>' +
+            '<td>' + window.ADMIN.dt(o.created_at) + '</td></tr>';
+        }).join('') || '<tr><td colspan="7" style="color:#6b7280">No orders found.</td></tr>';
+      }
+      var t;
+      q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(load, 300); });
+      st.addEventListener('change', load);
+      load();
+    })();
+  </script>
+</Admin>
