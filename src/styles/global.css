@@ -60,10 +60,10 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .brand { display: flex; align-items: center; flex-shrink: 0; }
 .brand img { height: 54px; width: auto; }
 .main-nav {
-  display: flex; gap: 2px; align-items: center;
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  white-space: nowrap;
+  display: flex; gap: 2px; align-items: center; justify-content: center;
+  flex: 1; min-width: 0; white-space: nowrap;
 }
+.header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .main-nav > a, .nav-drop > summary {
   color: var(--ink-2); font-weight: 600; font-size: 14.5px;
   padding: 9px 14px; border-radius: 10px; cursor: pointer; list-style: none;
@@ -396,7 +396,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
 
 /* ---------- cart icon ---------- */
-.cart-link { position: relative; font-size: 20px; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); margin-left: auto; }
+.cart-link { position: relative; font-size: 20px; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); }
 .cart-link:hover { background: #f1f3ec; text-decoration: none; }
 .cart-count {
   position: absolute; top: -4px; right: -4px; background: var(--sale); color: #fff;
