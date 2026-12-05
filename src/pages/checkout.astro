@@ -27,36 +27,36 @@ import Base from '../layouts/Base.astro';
           </div>
           <div class="cf-row">
             <div class="cf-field">
-              <label for="co-phone">Phone Number <span class="opt">(optional)</span></label>
-              <input id="co-phone" type="tel" maxlength="40" autocomplete="tel" />
+              <label for="co-phone">Phone Number *</label>
+              <input id="co-phone" type="tel" required maxlength="40" autocomplete="tel" />
             </div>
             <div class="cf-field">
-              <label for="co-country">Country</label>
-              <select id="co-country">
+              <label for="co-country">Country *</label>
+              <select id="co-country" required>
                 <option value="US" selected>United States</option>
                 <option value="CA">Canada</option>
               </select>
             </div>
           </div>
           <div class="cf-field">
-            <label for="co-address">Street Address <span class="opt">(optional)</span></label>
-            <input id="co-address" type="text" maxlength="200" autocomplete="street-address" />
+            <label for="co-address">Street Address *</label>
+            <input id="co-address" type="text" required maxlength="200" autocomplete="street-address" />
           </div>
           <div class="cf-row">
             <div class="cf-field">
-              <label for="co-city">City <span class="opt">(optional)</span></label>
-              <input id="co-city" type="text" maxlength="100" autocomplete="address-level2" />
+              <label for="co-city">City *</label>
+              <input id="co-city" type="text" required maxlength="100" autocomplete="address-level2" />
             </div>
             <div class="cf-field">
-              <label for="co-state">State / Province <span class="opt">(optional)</span></label>
-              <input id="co-state" type="text" maxlength="60" autocomplete="address-level1" />
+              <label for="co-state">State / Province *</label>
+              <input id="co-state" type="text" required maxlength="60" autocomplete="address-level1" />
             </div>
             <div class="cf-field">
-              <label for="co-zip">ZIP / Postal Code <span class="opt">(optional)</span></label>
-              <input id="co-zip" type="text" maxlength="20" autocomplete="postal-code" />
+              <label for="co-zip">ZIP / Postal Code *</label>
+              <input id="co-zip" type="text" required maxlength="20" autocomplete="postal-code" />
             </div>
           </div>
-          <p class="sum-note" style="margin-top:4px">⚡ Only name &amp; email are required — PayPal collects the rest securely on their side. Your license key goes to the email above within ~15 minutes of payment.</p>
+          <p class="sum-note" style="margin-top:4px">🔒 Your license key will be sent to the email above after payment — usually within ~15 minutes.</p>
         </form>
       </div>
 
@@ -135,6 +135,8 @@ import Base from '../layouts/Base.astro';
         var c = customer();
         if (!c.name) return 'Please enter your full name.';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) return 'Please enter a valid email address — your license is sent there.';
+        if (!c.phone) return 'Please enter your phone number.';
+        if (!c.address || !c.city || !c.state || !c.zip) return 'Please complete your address.';
         return '';
       }
 
