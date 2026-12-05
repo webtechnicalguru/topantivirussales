@@ -4,7 +4,7 @@
  "type": "simple",
  "description": "<h2>Avast Premium VPN 3-Years / 10-Device (Digital License)</h2>\n<p><strong>Avast Premium VPN</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Encrypts your internet connection on public Wi-Fi and private networks</li>\n  <li>Hides your IP address and browsing activity from trackers and advertisers</li>\n  <li>Access region-locked content and browse with reduced throttling</li>\n  <li>Apps for Windows, Mac, Android, iOS and routers — one account covers all devices</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 10 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
  "shortDescription": "<p><strong>Avast Premium VPN 3-Years / 10-Device</strong> — Avast Premium VPN digital license for 3 Years / 10 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
- "price": "121.49",
+ "price": "125.76",
  "regularPrice": "134.99",
  "salePrice": null,
  "onSale": true,
@@ -33,12 +33,12 @@
   {
    "label": "1 Year 10 Devices",
    "url": "/product/avast-premium-vpn-1-year-10-device-new/",
-   "price": "49.49"
+   "price": "50.09"
   },
   {
    "label": "2 Years 10 Devices",
    "url": "/product/avast-premium-vpn-2-year-10-device-new/",
-   "price": "85.49"
+   "price": "86.01"
   }
  ]
 }

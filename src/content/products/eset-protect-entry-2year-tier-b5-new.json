@@ -4,7 +4,7 @@
  "type": "simple",
  "description": "<h2>ESET Protect Entry 2-Year / 5-10 Seats (Digital License)</h2>\n<p><strong>ESET Protect Entry</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Centralized license management for every device in your organization</li>\n  <li>Advanced threat protection with behavioral analysis and exploit blocking</li>\n  <li>Email security, web protection and device control for endpoints</li>\n  <li>Deployment and reporting tools built for IT administrators</li>\n</ul>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 2 Year</li>\n  <li><strong>Coverage:</strong> 5-10 Seats</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
  "shortDescription": "<p><strong>ESET Protect Entry 2-Year / 5-10 Seats</strong> — ESET Protect Entry digital license for 2 Year / 5-10 Seats.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
- "price": "60.77",
+ "price": "61.82",
  "regularPrice": "67.52",
  "salePrice": null,
  "onSale": true,
@@ -33,17 +33,17 @@
   {
    "label": "1 Year 5-10 Seats",
    "url": "/product/eset-protect-entry-1year-tier-b5-new/",
-   "price": "30.38"
+   "price": "31.30"
   },
   {
    "label": "1 Year 11-25 Seats",
    "url": "/product/eset-protect-entry-1year-tier-b11-new/",
-   "price": "25.85"
+   "price": "26.99"
   },
   {
    "label": "3 Year 5-10 Seats",
    "url": "/product/eset-protect-entry-3year-tier-b5-new/",
-   "price": "91.15"
+   "price": "95.09"
   }
  ]
 }

@@ -14,7 +14,7 @@ const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPric
 const stockNum = parseInt((p.stockText || '').match(/\d+/)?.[0] || '', 10);
 const lowStock = p.inStock && !isNaN(stockNum) && stockNum > 0 && stockNum <= 5;
 ---
-<article class="prod-card">
+<article class="prod-card" data-aud={p.categories?.includes('business') ? 'business' : 'home'}>
   <a class="thumb" href={p.url} aria-label={p.name}>
     {img && <img src={img.src} alt={img.alt || p.name} loading="lazy" decoding="async" />}
     {p.onSale && <span class="badge-sale">Sale</span>}

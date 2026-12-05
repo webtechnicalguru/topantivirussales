@@ -71,6 +71,14 @@ function regionRank(r) {
   return 99;
 }
 
+// deterministic per-slug discount in [5.0, 10.0) so prices look organic, not uniform
+function discountFor(slug) {
+  let h = 2166136261;
+  for (let i = 0; i < slug.length; i++) { h ^= slug.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 5 + ((h >>> 0) % 1000) / 1000 * 5;
+}
+const ourPrice = s => Math.round(s.raw.priceNew * (1 - discountFor(s.slug) / 100) * 100) / 100;
+
 function isBusiness(name) {
   const n = (name || '').toLowerCase();
   if (/home\s*&\s*business|home and business/.test(n)) return false;
@@ -296,8 +304,8 @@ console.log('images downloaded:', [...imgMap.values()].filter(Boolean).length, '
 const written = [];
 for (const s of toImport) {
   const imgLocal = imgMap.get(s.slug) || '/uploads/placeholder.png';
-  const ourPrice = Math.round(s.raw.priceNew * 0.9 * 100) / 100;
-  const data = buildJson(s, imgLocal, ourPrice);
+  const price = ourPrice(s);
+  const data = buildJson(s, imgLocal, price);
   // variants within same family (new products only)
   const sibs = (famGroups.get(famKey(s)) || []).filter(x => x.slug !== s.slug);
   const existSibs = existFam.get(famKey(s)) || [];
@@ -305,7 +313,7 @@ for (const s of toImport) {
     ...sibs.map(x => ({
       label: variantLabel(x.parsed.term, x.parsed.coverage),
       url: `/product/${x.slug}/`,
-      price: (Math.round(x.raw.priceNew * 0.9 * 100) / 100).toFixed(2),
+      price: ourPrice(x).toFixed(2),
     })),
     ...existSibs.slice(0, 4).map(o => ({
       label: variantLabel(o.parsed.term, o.parsed.coverage),
@@ -335,7 +343,7 @@ for (const o of ourParsed) {
         o.data.variants.push({
           label: variantLabel(s.parsed.term, s.parsed.coverage),
           url,
-          price: (Math.round(s.raw.priceNew * 0.9 * 100) / 100).toFixed(2),
+          price: ourPrice(s).toFixed(2),
         });
         changed = true;
       }
@@ -385,17 +393,22 @@ const brandsArr = [...brandMap.values()].sort((a, b) => b.count - a.count);
 fs.writeFileSync('src/data/brands.json', JSON.stringify(brandsArr, null, 1));
 console.log('brands:', brandsArr.length);
 
-// ---------- update tags.json (add family tags) ----------
+// ---------- update tags.json (add family tags with >=2 products only) ----------
 const tags = JSON.parse(fs.readFileSync('src/data/tags.json', 'utf8'));
+const tagCounts = {};
+for (const p of allProducts) for (const t of (p.tags || [])) tagCounts[t] = (tagCounts[t] || 0) + 1;
 const tagMap = new Map(tags.map(t => [t.slug, t]));
 let nextId = Math.max(...tags.map(t => t.id || 0), 1000);
-for (const p of allProducts) for (const t of (p.tags || [])) {
-  if (!tagMap.has(t)) {
-    tagMap.set(t, { id: ++nextId, name: t.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), slug: t, count: 0 });
+for (const [slug, count] of Object.entries(tagCounts)) {
+  if (count < 2) continue; // skip thin single-product tag pages
+  if (!tagMap.has(slug)) {
+    tagMap.set(slug, { id: ++nextId, name: slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), slug, count });
   }
-  tagMap.get(t).count = allProducts.filter(x => (x.tags || []).includes(t)).length;
 }
-const tagsArr = [...tagMap.values()].sort((a, b) => (b.count || 0) - (a.count || 0));
+const tagsArr = [...tagMap.values()]
+  .map(t => ({ ...t, count: tagCounts[t.slug] || 0 }))
+  .filter(t => t.count > 0)
+  .sort((a, b) => b.count - a.count);
 fs.writeFileSync('src/data/tags.json', JSON.stringify(tagsArr, null, 1));
 console.log('tags:', tagsArr.length);
 

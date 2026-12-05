@@ -13,7 +13,7 @@ const entries = await getCollection('products');
 const items = entries
   .filter(e => e.data.categories.includes(cat.slug))
   .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
-const others = categories.filter(c => c.slug !== cat.slug && c.count > 0);
+const hasBoth = items.some(p => p.categories.includes('business')) && items.some(p => !p.categories.includes('business'));
 const site = 'https://www.topantivirussales.com';
 const crumbLd = {
   '@context': 'https://schema.org',
@@ -34,17 +34,40 @@ const crumbLd = {
 
   {cat.description && <div class="content-body" set:html={cat.description} />}
 
-  <div class="chip-row">
-    <a class="chip" href="/shop/">All brands</a>
-    {others.map(c => <a class="chip" href={c.url}>{c.name} ({c.count})</a>)}
-  </div>
+  {hasBoth && (
+    <div class="chip-row aud-filter" id="aud-filter">
+      <span class="aud-label">Audience:</span>
+      <button class="chip chip-active" data-aud="all">All</button>
+      <button class="chip" data-aud="home">🏠 Home Users</button>
+      <button class="chip" data-aud="business">🏢 Business</button>
+    </div>
+  )}
 
   {items.length > 0 ? (
-    <div class="prod-grid">
+    <div class="prod-grid" id="cat-grid">
       {items.map(p => <ProductCard product={p} />)}
     </div>
   ) : (
     <div class="empty-state">No products found in this category.</div>
   )}
   <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
+  {hasBoth && (
+    <script is:inline>
+      (function () {
+        var chips = document.querySelectorAll('#aud-filter .chip');
+        var cards = document.querySelectorAll('#cat-grid .prod-card');
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.classList.remove('chip-active'); });
+            chip.classList.add('chip-active');
+            var f = chip.getAttribute('data-aud');
+            cards.forEach(function (card) {
+              var aud = card.getAttribute('data-aud') || 'home';
+              card.style.display = (f === 'all' || aud === f) ? '' : 'none';
+            });
+          });
+        });
+      })();
+    </script>
+  )}
 </Base>
