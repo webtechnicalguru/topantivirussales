@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="My Account | Top Antivirus Sales">
+  <div class="page-head"><h1>My Account</h1></div>
+
+  <div class="acct-note">
+    <p><strong>Guest checkout — no account needed.</strong> You can place orders without registering. Order history and your wishlist are saved in this browser.</p>
+  </div>
+
+  <div class="acct-grid">
+    <section class="acct-card">
+      <h3>🛒 Order History</h3>
+      <div id="orders-empty" class="acct-empty">
+        <p>No orders yet in this browser.</p>
+        <a href="/shop/" class="acct-link">Start shopping →</a>
+      </div>
+      <div id="orders-list" style="display:none"></div>
+      <p class="acct-note-sm">Orders placed here are saved on this device only. Keep your PayPal receipt email as proof of purchase.</p>
+    </section>
+
+    <section class="acct-card">
+      <h3>♡ Wishlist</h3>
+      <div id="wish-empty" class="acct-empty">
+        <p>Your wishlist is empty.</p>
+        <a href="/shop/" class="acct-link">Browse products →</a>
+      </div>
+      <div id="wish-list" class="acct-mini-list" style="display:none"></div>
+      <a href="/wishlist/" class="acct-link" id="wish-all" style="display:none">View full wishlist →</a>
+    </section>
+
+    <section class="acct-card">
+      <h3>⇄ Compare</h3>
+      <div id="cmp-empty" class="acct-empty">
+        <p>Nothing to compare yet.</p>
+        <a href="/shop/" class="acct-link">Browse products →</a>
+      </div>
+      <div id="cmp-list" class="acct-mini-list" style="display:none"></div>
+      <a href="/compare/" class="acct-link" id="cmp-all" style="display:none">Open comparison →</a>
+    </section>
+
+    <section class="acct-card">
+      <h3>💬 Need Help?</h3>
+      <p style="font-size:14px;color:var(--muted);line-height:1.6">
+        Questions about an order, a license, or activation? Our team replies by email — usually within one business day.
+      </p>
+      <p style="margin-top:10px;font-size:14px">
+        <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a><br />
+        <a href="tel:+18449667866">+1 (844) 966-7866</a>
+      </p>
+      <a href="/contact-us/" class="acct-link">Contact form →</a>
+      <a href="/faqs/" class="acct-link">FAQs →</a>
+    </section>
+  </div>
+
+  <script is:inline src="/cart.js"></script>
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      function money(n) { return '$' + parseFloat(n).toFixed(2); }
+
+      // orders
+      var orders = TAS.ordersGet();
+      var oEmpty = document.getElementById('orders-empty');
+      var oList = document.getElementById('orders-list');
+      if (orders.length) {
+        oEmpty.style.display = 'none';
+        oList.style.display = 'block';
+        oList.innerHTML = orders.map(function (o) {
+          return '<div class="order-row"><div><b>' + o.id + '</b><br><small>' + o.date + (o.email ? ' • ' + o.email : '') + '</small></div><div><b>' + money(o.amount) + '</b></div></div>';
+        }).join('');
+      }
+
+      // wishlist preview
+      var wish = TAS.wishItems();
+      var wEmpty = document.getElementById('wish-empty');
+      var wList = document.getElementById('wish-list');
+      var wAll = document.getElementById('wish-all');
+      if (wish.length) {
+        wEmpty.style.display = 'none';
+        wList.style.display = 'block';
+        wAll.style.display = 'inline-block';
+        wList.innerHTML = wish.slice(0, 4).map(function (i) {
+          return '<a class="acct-mini" href="' + i.url + '"><img src="' + i.img + '" alt="" loading="lazy" /><span>' + i.name + '</span><b>' + money(i.price) + '</b></a>';
+        }).join('');
+      }
+
+      // compare preview
+      var cmp = TAS.cmpItems();
+      var cEmpty = document.getElementById('cmp-empty');
+      var cList = document.getElementById('cmp-list');
+      var cAll = document.getElementById('cmp-all');
+      if (cmp.length) {
+        cEmpty.style.display = 'none';
+        cList.style.display = 'block';
+        cAll.style.display = 'inline-block';
+        cList.innerHTML = cmp.slice(0, 4).map(function (i) {
+          return '<a class="acct-mini" href="' + i.url + '"><img src="' + i.img + '" alt="" loading="lazy" /><span>' + i.name + '</span><b>' + money(i.price) + '</b></a>';
+        }).join('');
+      }
+    });
+  </script>
+</Base>

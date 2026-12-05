@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="My Wishlist | Top Antivirus Sales">
+  <div class="page-head"><h1>My Wishlist</h1></div>
+
+  <div id="wish-empty" class="empty-state" style="display:none">
+    <p style="font-size:17px;margin-bottom:18px">Your wishlist is empty.</p>
+    <a class="btn-buy" href="/shop/" style="display:inline-block;padding:13px 30px;border-radius:11px;background:var(--brand);color:#fff;font-weight:700">Browse Products</a>
+  </div>
+
+  <div id="wish-wrap" style="display:none">
+    <div class="cart-layout">
+      <div class="cart-items" id="wish-items"></div>
+      <aside class="cart-summary">
+        <h3>Wishlist</h3>
+        <div class="sum-row"><span>Items</span><b id="wish-count">0</b></div>
+        <a href="/shop/" class="btn-buy" style="display:block;text-align:center;padding:13px;border-radius:11px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none">Continue Shopping</a>
+        <p class="sum-note">Tap ♡ on any product to save it here.</p>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline src="/cart.js"></script>
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      var wrap = document.getElementById('wish-wrap');
+      var empty = document.getElementById('wish-empty');
+      var itemsEl = document.getElementById('wish-items');
+
+      function money(n) { return '$' + parseFloat(n).toFixed(2); }
+
+      function render() {
+        var items = TAS.wishItems();
+        if (!items.length) {
+          wrap.style.display = 'none';
+          empty.style.display = 'block';
+          return;
+        }
+        wrap.style.display = 'block';
+        empty.style.display = 'none';
+        itemsEl.innerHTML = items.map(function (it) {
+          return '<div class="cart-item">' +
+            '<a class="ci-img" href="' + it.url + '"><img src="' + it.img + '" alt="" loading="lazy" /></a>' +
+            '<div class="ci-info"><a class="ci-name" href="' + it.url + '">' + it.name + '</a>' +
+            '<span class="ci-price">' + money(it.price) + '</span></div>' +
+            '<button class="ci-remove" data-slug="' + it.slug + '" aria-label="Remove">✕</button>' +
+          '</div>';
+        }).join('');
+        document.getElementById('wish-count').textContent = items.length;
+      }
+
+      itemsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-slug]');
+        if (btn) { TAS.wishRemove(btn.dataset.slug); render(); }
+      });
+
+      document.addEventListener('tas:changed', render);
+      render();
+    });
+  </script>
+</Base>

@@ -50,7 +50,7 @@ export const GET: APIRoute = async () => {
   <channel>
     <title>Top Antivirus Sales</title>
     <link>${SITE}/</link>
-    <description>Genuine digital antivirus and internet security licenses.</description>
+    <description>Digital antivirus and internet security licenses with instant email delivery.</description>
 ${items}
   </channel>
 </rss>`;

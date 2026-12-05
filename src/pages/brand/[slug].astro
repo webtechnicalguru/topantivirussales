@@ -17,7 +17,7 @@ const items = (await getCollection('products'))
   <nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{brand.name}</span></nav>
   <div class="page-head">
     <h1>{brand.name}</h1>
-    <p class="sub">{items.length} product{items.length === 1 ? '' : 's'} — genuine digital licenses with instant email delivery.</p>
+    <p class="sub">{items.length} product{items.length === 1 ? '' : 's'} — digital licenses with instant email delivery.</p>
   </div>
   {items.length > 0 ? (
     <div class="prod-grid">

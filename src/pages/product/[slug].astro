@@ -44,7 +44,7 @@ const jsonLd = {
   },
 };
 ---
-<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || plainLong || `${p.name} — genuine digital license, instant email delivery.`).slice(0, 155)}>
+<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={(plainDesc || plainLong || `${p.name} — digital license, instant email delivery.`).slice(0, 155)}>
   <nav class="crumbs">
     <a href="/">Home</a> / <a href="/shop/">Shop</a>
     {cat && <> / <a href={cat.url}>{cat.name}</a></>}
@@ -103,10 +103,15 @@ const jsonLd = {
         </div>
       )}
 
+      <div class="pdp-wishcmp">
+        <button class="icon-btn-lg" data-wish-btn data-slug={p.slug} data-name={p.name} data-price={p.price} data-img={img ? img.src : ''} data-url={p.url}>♡ Add to Wishlist</button>
+        <button class="icon-btn-lg" data-cmp-btn data-slug={p.slug} data-name={p.name} data-price={p.price} data-img={img ? img.src : ''} data-url={p.url}>⇄ Add to Compare</button>
+      </div>
+
       <div class="product-trust">
         <div><span>⚡</span>Instant email delivery (~15 min)</div>
         <div><span>🔒</span>Secure PayPal checkout</div>
-        <div><span>✅</span>Genuine licensed software</div>
+        <div><span>✅</span>Digital license key</div>
       </div>
 
       <ul class="pdp-meta-list">

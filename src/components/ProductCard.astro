@@ -17,6 +17,10 @@ const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPric
     {img && <img src={img.src} alt={img.alt || p.name} loading="lazy" />}
     {p.onSale && <span class="badge-sale">Sale</span>}
   </a>
+  <span class="card-actions">
+    <button class="icon-btn" data-wish-btn data-slug={p.slug} data-name={p.name} data-price={p.price} data-img={img ? img.src : ''} data-url={p.url} aria-label="Add to wishlist" title="Wishlist">♡</button>
+    <button class="icon-btn" data-cmp-btn data-slug={p.slug} data-name={p.name} data-price={p.price} data-img={img ? img.src : ''} data-url={p.url} aria-label="Add to compare" title="Compare">⇄</button>
+  </span>
   <div class="body">
     {cat && <span class="brand-tag">{cat.name}</span>}
     <a class="name" href={p.url}>{p.name}</a>

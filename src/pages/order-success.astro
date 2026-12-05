@@ -52,7 +52,18 @@ import Base from '../layouts/Base.astro';
           body: JSON.stringify({ orderID: token })
         }).then(function (r) { return r.json(); })
           .then(function (o) {
-            if (o.status === 'completed' || o.status === 'COMPLETED' || o.captureId) showDone();
+            if (o.status === 'completed' || o.status === 'COMPLETED' || o.captureId) {
+              try {
+                TAS.ordersAdd({
+                  id: o.orderID || token,
+                  date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                  amount: o.amount || '',
+                  currency: o.currency || 'USD',
+                  email: o.payerEmail || '',
+                });
+              } catch (e) {}
+              showDone();
+            }
             else { statusEl.innerHTML = '<p>Payment status: ' + (o.status || 'pending') + '. If you completed payment, your license will arrive by email shortly.</p>'; doneEl.style.display = 'block'; statusEl.style.display = 'none'; }
           })
           .catch(function () { showDone(); });

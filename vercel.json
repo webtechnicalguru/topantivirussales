@@ -6,12 +6,6 @@
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },
     { "source": "/checkout", "destination": "/cart/", "permanent": true },
-    { "source": "/checkout/", "destination": "/cart/", "permanent": true },
-    { "source": "/my-account", "destination": "/contact-us/", "permanent": true },
-    { "source": "/my-account/", "destination": "/contact-us/", "permanent": true },
-    { "source": "/wishlist", "destination": "/shop/", "permanent": true },
-    { "source": "/wishlist/", "destination": "/shop/", "permanent": true },
-    { "source": "/compare", "destination": "/shop/", "permanent": true },
-    { "source": "/compare/", "destination": "/shop/", "permanent": true }
+    { "source": "/checkout/", "destination": "/cart/", "permanent": true }
   ]
 }
