@@ -45,6 +45,18 @@ const siteLd = {
     'query-input': 'required name=search_term_string',
   },
 };
+const socialMeta = social.map(u => {
+  const host = (() => { try { return new URL(u).hostname.replace('www.', ''); } catch { return ''; } })();
+  const label = /facebook/.test(host) ? 'Facebook'
+    : /linkedin/.test(host) ? 'LinkedIn'
+    : /trustpilot/.test(host) ? 'Trustpilot'
+    : /youtube/.test(host) ? 'YouTube'
+    : /instagram/.test(host) ? 'Instagram'
+    : /pinterest/.test(host) ? 'Pinterest'
+    : /twitter|x\.com/.test(host) ? 'X'
+    : 'Website';
+  return { url: u, label };
+});
 const footerCols = [
   {
     title: 'Shop',
@@ -199,6 +211,11 @@ const footerCols = [
             <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a><br />
             <a href="tel:+18449667866">+1 (844) 966-7866</a>
           </p>
+          {socialMeta.length > 0 && (
+            <div class="footer-social">
+              {socialMeta.map(s => <a href={s.url} target="_blank" rel="noopener noreferrer" class="fs-chip" aria-label={s.label}>{s.label}</a>)}
+            </div>
+          )}
         </div>
         {footerCols.map(col => (
           <div>
