@@ -27,6 +27,10 @@ const minis = [
   { icon: '🏢', label: 'Business', sub: 'Team & company licenses', href: '/product-category/business/' },
 ];
 const totalProducts = products.length;
+// Split audience categories (home/business) from brand categories for the
+// "Shop by Brand" grid — audiences get their own row so brands look clean.
+const audienceCats = categories.filter(c => ['home-users', 'business'].includes(c.slug));
+const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.slug));
 ---
 <Base title="Top Antivirus Sales — Digital Antivirus & Security Licenses">
   <!-- HERO -->
@@ -92,7 +96,7 @@ const totalProducts = products.length;
           </div>
           <div class="hs-info">
             <span class="hs-brand">Top Antivirus Sales</span>
-            <span class="hs-name">16 Security Brands.<br />One Store. Zero Hassle.</span>
+            <span class="hs-name">{brands.length}+ Security Brands.<br />One Store. Zero Hassle.</span>
             <span class="hs-sub">Genuine digital licenses — delivered to your inbox in ~15 minutes.</span>
             <span class="hs-cta">Shop Today's Deals →</span>
           </div>
@@ -122,8 +126,20 @@ const totalProducts = products.length;
       </div>
       <a class="link-more" href="/shop/">View all →</a>
     </div>
+    <div class="aud-row">
+      {audienceCats.map(c => (
+        <a class={`aud-tile ${c.slug === 'business' ? 'aud-biz' : 'aud-home'}`} href={c.url}>
+          <span class="aud-emoji">{c.slug === 'business' ? '🏢' : '🏠'}</span>
+          <span class="aud-text">
+            <strong>{c.name}</strong>
+            <span>{c.count} products</span>
+          </span>
+          <span class="aud-arrow">→</span>
+        </a>
+      ))}
+    </div>
     <div class="cat-grid">
-      {categories.map(c => (
+      {brandCats.map(c => (
         <a class="cat-tile" href={c.url}>
           {c.name}
           <span class="count">{c.count} product{c.count === 1 ? '' : 's'}</span>

@@ -303,6 +303,24 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .cat-tile:hover::before { transform: scaleX(1); }
 .cat-tile .count { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; margin-top: 6px; }
 
+/* audience tiles (home vs business) */
+.aud-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
+.aud-tile {
+  display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); text-decoration: none; color: var(--ink);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.aud-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); text-decoration: none; }
+.aud-home { border-left: 4px solid var(--brand); }
+.aud-biz { border-left: 4px solid #3b5bdb; }
+.aud-emoji { font-size: 30px; }
+.aud-text { display: flex; flex-direction: column; flex: 1; }
+.aud-text strong { font-size: 17px; }
+.aud-text span { font-size: 13px; color: var(--muted); }
+.aud-arrow { font-size: 20px; color: var(--muted); }
+.aud-tile:hover .aud-arrow { color: var(--brand-deep); }
+
 /* ---------- product cards ---------- */
 .prod-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 720px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -945,6 +963,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
   .header-cta-alt { padding: 9px 14px; font-size: 13px; }
 }
 @media (max-width: 1024px) {
+  .aud-row { grid-template-columns: 1fr; }
   .steps, .feat-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .acct-grid { grid-template-columns: 1fr; }
