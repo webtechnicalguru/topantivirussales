@@ -175,6 +175,9 @@ const jsonLd = {
       <div class="deal-urgency" role="status">
         <span class="du-deliv">⚡ Digital license — delivered by email in ~15 min</span>
       </div>
+      <div class="coupon-reminder" id="coupon-reminder" style="display:none">
+        🏷️ Your <strong>SAVE5</strong> code gives you 5% off — it's applied automatically at checkout.
+      </div>
 
       {p.inStock && (
         <div class="pdp-actions">
@@ -258,6 +261,14 @@ const jsonLd = {
     url: p.url,
   }}>
     (function () {
+      // Show SAVE5 reminder if the visitor already claimed the discount code.
+      try {
+        if ((localStorage.getItem('tas_coupon') || '').toUpperCase() === 'SAVE5') {
+          var cr = document.getElementById('coupon-reminder');
+          if (cr) cr.style.display = '';
+        }
+      } catch (e) {}
+
       // Qty stepper
       var qty = document.getElementById('qty');
       document.querySelectorAll('[data-qty]').forEach(function (b) {

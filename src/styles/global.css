@@ -482,6 +482,32 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 }
 .pdp-short p { margin: 0 0 8px; }
 
+/* coupon reminder on PDP */
+.coupon-reminder {
+  margin: 10px 0 4px; padding: 10px 14px; border-radius: 10px;
+  background: #fdf6e3; border: 1px solid #f0dfae; color: #7a5b00;
+  font-size: 13px; font-weight: 600; line-height: 1.5;
+}
+
+/* category FAQs */
+.cat-faqs { margin: 40px 0 10px; }
+.cat-faqs h2 { font-size: 22px; margin-bottom: 14px; }
+.cat-faq {
+  border: 1px solid var(--line, #e5e7eb); border-radius: 12px;
+  padding: 0; margin-bottom: 10px; background: var(--surface, #fff);
+}
+.cat-faq summary {
+  cursor: pointer; padding: 15px 20px; font-weight: 700; font-size: 15px;
+  list-style: none; position: relative; padding-right: 44px;
+}
+.cat-faq summary::-webkit-details-marker { display: none; }
+.cat-faq summary::after {
+  content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  font-size: 20px; font-weight: 400; color: var(--brand-deep, #4a7a1e);
+}
+.cat-faq[open] summary::after { content: '–'; }
+.cat-faq p { padding: 0 20px 16px; margin: 0; font-size: 14px; color: #555; line-height: 1.6; }
+
 /* variant pills */
 .variant-block { margin: 20px 0 6px; }
 .variant-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: 10px; font-family: var(--font); }

@@ -24,6 +24,28 @@ const crumbLd = {
     { '@type': 'ListItem', position: 3, name: cat.name, item: site + cat.url },
   ],
 };
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${cat.name} — Digital Software Licenses`,
+  url: site + cat.url,
+  description: `${cat.count} ${cat.name} digital software licenses with instant email delivery for USA & Canada.`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: items.slice(0, 50).map((p, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      url: site + p.url, name: p.name,
+    })),
+  },
+};
+const faqLd = (cat.faqs || []).length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: cat.faqs.map(f => ({
+    '@type': 'Question', name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ') },
+  })),
+} : null;
 ---
 <Base title={`${cat.name} — ${cat.count} Products | Top Antivirus Sales`} description={`Shop ${cat.count} ${cat.name} digital software licenses. Genuine keys, instant email delivery, secure PayPal checkout for USA & Canada.`}>
   <nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{cat.name}</span></nav>
@@ -50,7 +72,21 @@ const crumbLd = {
   ) : (
     <div class="empty-state">No products found in this category.</div>
   )}
+  {(cat.faqs || []).length > 0 && (
+    <section class="cat-faqs">
+      <h2>Frequently Asked Questions</h2>
+      {cat.faqs.map(f => (
+        <details class="cat-faq">
+          <summary>{f.q}</summary>
+          <p set:html={f.a} />
+        </details>
+      ))}
+    </section>
+  )}
+
   <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(collectionLd)} />
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
   {hasBoth && (
     <script is:inline>
       (function () {
