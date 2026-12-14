@@ -80,6 +80,7 @@ const crumbLd = {
   ],
 };
 
+const priceValidUntil = `${new Date().getFullYear() + 1}-12-31`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -93,9 +94,32 @@ const jsonLd = {
     url,
     priceCurrency: p.currency || 'USD',
     price: p.price,
+    priceValidUntil,
+    itemCondition: 'https://schema.org/NewCondition',
     availability: p.inStock
       ? 'https://schema.org/InStock'
       : 'https://schema.org/OutOfStock',
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
+      shippingDestination: [
+        { '@type': 'DefinedRegion', addressCountry: 'US' },
+        { '@type': 'DefinedRegion', addressCountry: 'CA' },
+      ],
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'HUR' },
+        transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+      },
+    },
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: ['US', 'CA'],
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 30,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/FreeReturn',
+    },
   },
 };
 ---

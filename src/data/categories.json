@@ -1,250 +1,250 @@
 [
- {
-  "id": 90016,
-  "name": "Home Users",
-  "slug": "home-users",
-  "url": "/product-category/home-users/",
-  "count": 304,
-  "description": ""
- },
- {
-  "id": 90017,
-  "name": "Business",
-  "slug": "business",
-  "url": "/product-category/business/",
-  "count": 24,
-  "description": ""
- },
- {
-  "id": 74,
-  "name": "Bitdefender",
-  "slug": "bitdefender",
-  "url": "/product-category/bitdefender/",
-  "count": 57,
-  "description": ""
- },
- {
-  "id": 77,
-  "name": "Eset",
-  "slug": "eset",
-  "url": "/product-category/eset/",
-  "count": 55,
-  "description": ""
- },
- {
-  "id": 20,
-  "name": "Avast",
-  "slug": "avast",
-  "url": "/product-category/avast/",
-  "count": 41,
-  "description": ""
- },
- {
-  "id": 71,
-  "name": "AVG",
-  "slug": "avg",
-  "url": "/product-category/avg/",
-  "count": 35,
-  "description": ""
- },
- {
-  "id": 73,
-  "name": "Mcafee",
-  "slug": "mcafee",
-  "url": "/product-category/mcafee/",
-  "count": 23,
-  "description": ""
- },
- {
-  "id": 76,
-  "name": "Watchdog",
-  "slug": "watchdog",
-  "url": "/product-category/watchdog/",
-  "count": 21,
-  "description": ""
- },
- {
-  "id": 72,
-  "name": "Norton",
-  "slug": "norton",
-  "url": "/product-category/norton/",
-  "count": 13,
-  "description": ""
- },
- {
-  "id": 466,
-  "name": "MalwareBytes",
-  "slug": "malwarebytes",
-  "url": "/product-category/malwarebytes/",
-  "count": 10,
-  "description": ""
- },
- {
-  "id": 463,
-  "name": "Microsoft",
-  "slug": "microsoft",
-  "url": "/product-category/microsoft/",
-  "count": 8,
-  "description": ""
- },
- {
-  "id": 82,
-  "name": "Webroot",
-  "slug": "webroot",
-  "url": "/product-category/webroot/",
-  "count": 8,
-  "description": ""
- },
- {
-  "id": 81,
-  "name": "Panda Dom",
-  "slug": "panda-dom",
-  "url": "/product-category/panda-dom/",
-  "count": 7,
-  "description": ""
- },
- {
-  "id": 79,
-  "name": "Trend Micro",
-  "slug": "trend-micro",
-  "url": "/product-category/trend-micro/",
-  "count": 6,
-  "description": ""
- },
- {
-  "id": 464,
-  "name": "Iolo",
-  "slug": "iolo",
-  "url": "/product-category/iolo/",
-  "count": 5,
-  "description": ""
- },
- {
-  "id": 90018,
-  "name": "Acronis",
-  "slug": "acronis",
-  "url": "/product-category/acronis/",
-  "count": 5,
-  "description": ""
- },
- {
-  "id": 90019,
-  "name": "AOMEI",
-  "slug": "aomei",
-  "url": "/product-category/aomei/",
-  "count": 5,
-  "description": ""
- },
- {
-  "id": 90027,
-  "name": "NordVPN",
-  "slug": "nordvpn",
-  "url": "/product-category/nordvpn/",
-  "count": 5,
-  "description": ""
- },
- {
-  "id": 90020,
-  "name": "CCleaner",
-  "slug": "ccleaner",
-  "url": "/product-category/ccleaner/",
-  "count": 4,
-  "description": ""
- },
- {
-  "id": 90024,
-  "name": "HitmanPro",
-  "slug": "hitmanpro",
-  "url": "/product-category/hitmanpro/",
-  "count": 3,
-  "description": ""
- },
- {
-  "id": 90028,
-  "name": "LifeLock",
-  "slug": "lifelock",
-  "url": "/product-category/lifelock/",
-  "count": 3,
-  "description": ""
- },
- {
-  "id": 90030,
-  "name": "Skylum",
-  "slug": "skylum",
-  "url": "/product-category/skylum/",
-  "count": 3,
-  "description": ""
- },
- {
-  "id": 90025,
-  "name": "Kofax",
-  "slug": "kofax",
-  "url": "/product-category/kofax/",
-  "count": 2,
-  "description": ""
- },
- {
-  "id": 90029,
-  "name": "Parallels",
-  "slug": "parallels",
-  "url": "/product-category/parallels/",
-  "count": 2,
-  "description": ""
- },
- {
-  "id": 374,
-  "name": "HMA VPN",
-  "slug": "hma-vpn",
-  "url": "/product-category/hma-vpn/",
-  "count": 1,
-  "description": ""
- },
- {
-  "id": 453,
-  "name": "TrustPort",
-  "slug": "trustport",
-  "url": "/product-category/trustport/",
-  "count": 1,
-  "description": ""
- },
- {
-  "id": 443,
-  "name": "VIPRE",
-  "slug": "vipre",
-  "url": "/product-category/vipre/",
-  "count": 1,
-  "description": ""
- },
- {
-  "id": 90021,
-  "name": "EaseUS",
-  "slug": "easeus",
-  "url": "/product-category/easeus/",
-  "count": 1,
-  "description": ""
- },
- {
-  "id": 90022,
-  "name": "F-Secure",
-  "slug": "f-secure",
-  "url": "/product-category/f-secure/",
-  "count": 1,
-  "description": ""
- },
- {
-  "id": 90023,
-  "name": "Heimdal",
-  "slug": "heimdal",
-  "url": "/product-category/heimdal/",
-  "count": 1,
-  "description": ""
- },
- {
-  "id": 90026,
-  "name": "Nero",
-  "slug": "nero",
-  "url": "/product-category/nero/",
-  "count": 1,
-  "description": ""
- }
+  {
+    "id": 90016,
+    "name": "Home Users",
+    "slug": "home-users",
+    "url": "/product-category/home-users/",
+    "count": 304,
+    "description": "<p>Browse our full range of <strong>consumer software licenses</strong> for Windows, Mac, Android and iOS. Every product is a genuine digital license delivered by email within ~15 minutes of purchase — antivirus, VPNs, backup tools, utilities and privacy software from 29+ brands including ESET, Norton, Bitdefender, Avast, AVG, NordVPN and Malwarebytes.</p><p>All licenses are valid for customers in the <strong>USA and Canada</strong>, sold with secure PayPal checkout and covered by our 30-day refund policy for unused licenses. Multi-year terms and multi-device plans are priced to beat official retail renewals.</p>"
+  },
+  {
+    "id": 90017,
+    "name": "Business",
+    "slug": "business",
+    "url": "/product-category/business/",
+    "count": 24,
+    "description": "<p>Protect your business endpoints with <strong>business-grade antivirus and security licenses</strong> — per-seat and per-device plans designed for offices, agencies and remote teams. Our business catalog includes Avast Essential Business, AVG AntiVirus Business, ESET Protect Entry, ESET Small Business Security, Bitdefender Small Office Security and Norton Small Business.</p><p>Every license is a genuine digital key delivered instantly by email, licensed per seat or per device for terms of 1–3 years. Need protection for a specific team size? Compare seat tiers on each product page — volume pricing drops sharply on multi-year terms.</p>"
+  },
+  {
+    "id": 74,
+    "name": "Bitdefender",
+    "slug": "bitdefender",
+    "url": "/product-category/bitdefender/",
+    "count": 57,
+    "description": "<p>Bitdefender is one of the highest-scoring antivirus engines in independent tests, and our catalog covers the full consumer line: <strong>Antivirus Plus, Internet Security, Total Security, Family Pack and Antivirus for Mac</strong> — plus the <strong>Small Office Security</strong> business suite.</p><p>Licenses are available for 1, 2 and 3-year terms covering 1 to 15 devices, all delivered as genuine digital keys by email. Bitdefender Total Security is especially popular for families thanks to its parental controls and multi-device coverage.</p>"
+  },
+  {
+    "id": 77,
+    "name": "Eset",
+    "slug": "eset",
+    "url": "/product-category/eset/",
+    "count": 55,
+    "description": "<p>ESET is legendary for lightweight, high-detection protection — its scanner uses a fraction of the resources of competing suites. Our <strong>ESET catalog covers NOD32 Antivirus, Home Security Essential, Home Security Premium, Cyber Security for Mac and the business-focused Protect Entry and Small Business Security</strong> lines.</p><p>Choose 1, 2 or 3-year terms for 1, 3, 5 or 10 devices. ESET licenses activate through your free ESET HOME account and are delivered by email within minutes — genuine keys at substantially lower prices than eset.com renewals.</p>"
+  },
+  {
+    "id": 20,
+    "name": "Avast",
+    "slug": "avast",
+    "url": "/product-category/avast/",
+    "count": 41,
+    "description": "<p>Avast (now part of Gen Digital) offers one of the broadest consumer lineups: <strong>Premium Security, Internet Security, Ultimate, SecureLine VPN, Cleanup Premium, Driver Updater, AntiTrack, BreachGuard and mobile apps</strong> — plus Avast Essential Business licenses for offices.</p><p>Every Avast product here is a genuine digital license for the USA &amp; Canada region, delivered by email in ~15 minutes. Multi-year terms and multi-device plans offer the deepest savings over official renewal pricing.</p>"
+  },
+  {
+    "id": 71,
+    "name": "AVG",
+    "slug": "avg",
+    "url": "/product-category/avg/",
+    "count": 35,
+    "description": "<p>AVG shares Avast's award-winning detection engine but packages it for families and value buyers: <strong>Internet Security, Ultimate, Secure VPN, TuneUp, Driver Updater, AntiTrack</strong> and the <strong>AntiVirus Business</strong> line for offices.</p><p>All AVG licenses are genuine digital keys with instant email delivery, available in 1–3 year terms for 1 to 10+ devices. Great choice for households that want firewall, webcam and email protection without paying Norton-level prices.</p>"
+  },
+  {
+    "id": 73,
+    "name": "Mcafee",
+    "slug": "mcafee",
+    "url": "/product-category/mcafee/",
+    "count": 23,
+    "description": "<p>McAfee's consumer line centers on the <strong>McAfee+ suite</strong> — antivirus bundled with VPN, identity protection and privacy tools — alongside standalone <strong>AntiVirus and Internet Security</strong> plans for 1, 5 and 10 devices.</p><p>Licenses are genuine digital subscriptions for the USA region, delivered instantly by email. Unlimited-device plans make McAfee+ a strong pick for large households — compare Individual vs Family tiers on each product page.</p>"
+  },
+  {
+    "id": 76,
+    "name": "Watchdog",
+    "slug": "watchdog",
+    "url": "/product-category/watchdog/",
+    "count": 21,
+    "description": "<p>Watchdog Anti-Malware provides essential on-demand and real-time protection at some of the lowest prices in our catalog — a practical second-opinion scanner or budget antivirus for Windows PCs.</p><p>Available in 1, 2 and 3-year terms for 1 to 10 PCs, all delivered as genuine digital licenses by email. Ideal as a lightweight supplement to Windows Defender or a low-cost primary antivirus for secondary machines.</p>"
+  },
+  {
+    "id": 72,
+    "name": "Norton",
+    "slug": "norton",
+    "url": "/product-category/norton/",
+    "count": 13,
+    "description": "<p>Norton 360 is the most feature-bundled consumer security suite: <strong>antivirus + Secure VPN + password manager + cloud backup + SafeCam</strong>, with deluxe tiers adding <strong>LifeLock identity protection</strong>.</p><p>Our Norton catalog covers Standard, Deluxe and Premium for 1–10 devices in the USA &amp; Canada region, in 1-year terms. Genuine digital licenses delivered by email — substantially below norton.com renewal pricing.</p>"
+  },
+  {
+    "id": 466,
+    "name": "MalwareBytes",
+    "slug": "malwarebytes",
+    "url": "/product-category/malwarebytes/",
+    "count": 10,
+    "description": "<p>Malwarebytes is the specialist in adware, PUPs and advanced threats that traditional antivirus misses. Our catalog covers <strong>Premium for Windows and Mac, the Privacy VPN bundle, and Premium Standard</strong> for 1–10 devices.</p><p>Malwarebytes Premium pairs perfectly with free Windows Defender for complete protection. All licenses are genuine 1-year digital subscriptions delivered by email within minutes of payment.</p>"
+  },
+  {
+    "id": 463,
+    "name": "Microsoft",
+    "slug": "microsoft",
+    "url": "/product-category/microsoft/",
+    "count": 8,
+    "description": "<p>Microsoft licenses for every need: <strong>Windows 10 Home and Professional OEM keys, Microsoft 365 Personal and Family subscriptions, and Office Home / Home &amp; Business 2024 perpetual licenses</strong>.</p><p>Office 2024 perpetual licenses are a one-time purchase — no subscription required. Microsoft 365 plans include ongoing updates and cloud apps. All keys and subscriptions are delivered digitally by email, valid for USA &amp; Canada customers.</p>"
+  },
+  {
+    "id": 82,
+    "name": "Webroot",
+    "slug": "webroot",
+    "url": "/product-category/webroot/",
+    "count": 8,
+    "description": "<p>Webroot SecureAnywhere is famous for its tiny footprint — cloud-based protection that installs in seconds and uses almost no system resources. Our catalog includes <strong>SecureAnywhere Antivirus, Internet Security Complete and Premium with Allstate Identity Protection</strong>.</p><p>Licenses cover 1, 3 and 5 devices in 1-year terms, delivered as genuine digital keys by email. A great pick for older PCs and users who hate heavy antivirus suites.</p>"
+  },
+  {
+    "id": 81,
+    "name": "Panda Dom",
+    "slug": "panda-dom",
+    "url": "/product-category/panda-dom/",
+    "count": 7,
+    "description": "<p>Panda Dome is an affordable, full-featured security suite covering <strong>Essential, Advanced and Complete tiers</strong> — antivirus, firewall, VPN, parental controls and identity protection depending on the tier.</p><p>Licenses are available for 1 or 3 devices in 1-year terms as genuine digital keys with instant email delivery. Panda Dome Complete offers the best value for families wanting an all-in-one package at a low price.</p>"
+  },
+  {
+    "id": 79,
+    "name": "Trend Micro",
+    "slug": "trend-micro",
+    "url": "/product-category/trend-micro/",
+    "count": 6,
+    "description": "<p>Trend Micro has protected businesses and homes for decades. Our catalog covers the 2026 consumer line: <strong>Antivirus+, Internet Security and Maximum Security</strong> for 1, 3 and 5 devices.</p><p>Maximum Security adds password management, file encryption and social media privacy scanning on top of the core antivirus engine. All licenses are genuine digital keys delivered by email — 1-year terms, USA &amp; Canada region.</p>"
+  },
+  {
+    "id": 464,
+    "name": "Iolo",
+    "slug": "iolo",
+    "url": "/product-category/iolo/",
+    "count": 5,
+    "description": "<p>iolo makes PC optimization and security tools: <strong>System Mechanic, System Mechanic Pro, System Shield AntiVirus and System Mechanic Ultimate Defense</strong> — performance utilities that also include malware protection.</p><p>Licenses cover up to 10 PCs in 1-year terms, delivered as genuine digital keys by email. System Mechanic Ultimate Defense combines tune-up tools with antivirus — a cost-effective all-in-one for aging Windows PCs.</p>"
+  },
+  {
+    "id": 90018,
+    "name": "Acronis",
+    "slug": "acronis",
+    "url": "/product-category/acronis/",
+    "count": 5,
+    "description": "<p>Acronis True Image is the leading backup and disaster-recovery software. Our catalog covers <strong>True Image 2025 Perpetual licenses (1, 3 and 5 devices), True Image Advanced and Essentials 2025</strong> subscriptions.</p><p>Perpetual licenses are a one-time purchase with no expiry — back up your files, system image and mobile devices forever. Acronis Cyber Protect adds ransomware protection and cloud storage. Genuine digital licenses delivered instantly by email.</p>"
+  },
+  {
+    "id": 90019,
+    "name": "AOMEI",
+    "slug": "aomei",
+    "url": "/product-category/aomei/",
+    "count": 5,
+    "description": "<p>AOMEI specializes in disk and system utilities: <strong>Backupper Pro for full-system backups, Partition Assistant Professional for disk management, and MyRecover Pro for file recovery</strong>.</p><p>All licenses are genuine 1-year or lifetime digital keys delivered by email, covering 1–2 PCs. Essential tools for anyone migrating to a new drive, recovering deleted files or cloning systems.</p>"
+  },
+  {
+    "id": 90027,
+    "name": "NordVPN",
+    "slug": "nordvpn",
+    "url": "/product-category/nordvpn/",
+    "count": 5,
+    "description": "<p>NordVPN is the world's most popular VPN — 3,700+ servers in 60+ countries, Threat Protection that blocks malware and trackers even when the VPN is off, Meshnet for secure device networking, and Double VPN for extra encryption.</p><p>Our NordVPN plans (Standard, Plus, Basic, Complete) cover 6 devices in 1 and 2-year terms as genuine digital subscriptions delivered by email. Perfect for streaming, public Wi-Fi security and privacy-conscious browsing in the USA &amp; Canada.</p>"
+  },
+  {
+    "id": 90020,
+    "name": "CCleaner",
+    "slug": "ccleaner",
+    "url": "/product-category/ccleaner/",
+    "count": 4,
+    "description": "<p>CCleaner is the world's most popular PC cleaner. Our catalog covers <strong>CCleaner Professional for Windows and Mac, Professional Plus and the Android app</strong> — junk removal, registry cleaning, real-time monitoring and scheduled maintenance.</p><p>Genuine 1-year digital licenses delivered by email, for 1–3 PCs. Professional adds automatic cleaning and real-time junk monitoring; Professional Plus covers up to 3 PCs and includes the Performance Optimizer.</p>"
+  },
+  {
+    "id": 90024,
+    "name": "HitmanPro",
+    "slug": "hitmanpro",
+    "url": "/product-category/hitmanpro/",
+    "count": 3,
+    "description": "<p>HitmanPro is a legendary second-opinion malware scanner — cloud-based detection that catches threats other antivirus products miss. Our catalog includes <strong>HitmanPro 3-year licenses and HitmanPro.Alert</strong> for real-time exploit protection.</p><p>All licenses are genuine digital keys delivered by email, covering 1–3 PCs in 1 or 3-year terms. Run HitmanPro alongside your main antivirus for layered protection — it only charges when it finds and removes threats.</p>"
+  },
+  {
+    "id": 90028,
+    "name": "LifeLock",
+    "slug": "lifelock",
+    "url": "/product-category/lifelock/",
+    "count": 3,
+    "description": "<p>LifeLock (by Norton) is identity-theft protection — monitoring of your personal information across the dark web, credit alerts, and up to $1M+ in theft insurance depending on the tier.</p><p>Our catalog covers <strong>Standard, Advantage and Ultimate Plus</strong> 1-year plans for 1 adult, delivered as genuine digital licenses by email. Ultimate Plus adds credit and bank account monitoring plus identity restoration support — the most comprehensive tier.</p>"
+  },
+  {
+    "id": 90030,
+    "name": "Skylum",
+    "slug": "skylum",
+    "url": "/product-category/skylum/",
+    "count": 3,
+    "description": "<p>Skylum Luminar Neo is an AI-powered photo editor rivaling Lightroom — one-click background removal, sky replacement, noise reduction and batch editing for photographers.</p><p>Our catalog covers <strong>Cross-Device, Desktop and Max perpetual licenses</strong> — one-time purchases with no subscription. Genuine digital licenses delivered by email, valid for Windows and Mac. A fraction of Adobe Lightroom's cost.</p>"
+  },
+  {
+    "id": 90025,
+    "name": "Kofax",
+    "slug": "kofax",
+    "url": "/product-category/kofax/",
+    "count": 2,
+    "description": "<p>Kofax Power PDF is professional PDF software — create, edit, convert, OCR, sign and secure PDFs without a subscription. Our catalog covers <strong>Power PDF Standard and Advanced 5.0 lifetime licenses</strong>.</p><p>Perpetual licenses are a one-time purchase covering 1 PC forever. Advanced adds OCR, redaction, document comparison and batch processing — the full professional toolkit. Genuine digital keys delivered by email.</p>"
+  },
+  {
+    "id": 90029,
+    "name": "Parallels",
+    "slug": "parallels",
+    "url": "/product-category/parallels/",
+    "count": 2,
+    "description": "<p>Parallels Desktop is the gold-standard Windows-on-Mac virtualization software — run Windows apps seamlessly on macOS with near-native performance.</p><p>Our catalog covers <strong>Parallels Desktop 19 Standard and Pro</strong> 1-year licenses for 1 Mac. Pro adds developer tools, Visual Studio support and advanced networking. Genuine digital licenses delivered by email — a fraction of the parallels.com price.</p>"
+  },
+  {
+    "id": 374,
+    "name": "HMA VPN",
+    "slug": "hma-vpn",
+    "url": "/product-category/hma-vpn/",
+    "count": 1,
+    "description": "<p>HideMyAss! (HMA) Pro VPN offers one of the largest server networks in the industry — servers in 190+ countries — with fast speeds and reliable access to geo-restricted content.</p><p>Our HMA Pro VPN license covers <strong>unlimited devices</strong> in a 1-year term as a genuine digital subscription delivered by email. A strong choice for travelers and users who need servers in unusual locations.</p>"
+  },
+  {
+    "id": 453,
+    "name": "TrustPort",
+    "slug": "trustport",
+    "url": "/product-category/trustport/",
+    "count": 1,
+    "description": "<p>TrustPort is an Estonian security company offering <strong>Internet Security Sphere — antivirus plus VPN in one package</strong> — and standalone TrustPort VPN subscriptions.</p><p>Licenses are genuine digital keys delivered by email for 1 PC in 1-year terms. Sphere combines malware protection with VPN privacy — an affordable all-in-one for users who want both in a single license.</p>"
+  },
+  {
+    "id": 443,
+    "name": "VIPRE",
+    "slug": "vipre",
+    "url": "/product-category/vipre/",
+    "count": 1,
+    "description": "<p>VIPRE Advanced Security is a lightweight yet powerful antivirus suite covering Windows, Mac and Android — real-time protection, email security and anti-spyware.</p><p>Our license is a genuine 1-year digital key with <strong>global region coverage</strong>, delivered by email within minutes. A cost-effective alternative to the big-name suites with solid independent test scores.</p>"
+  },
+  {
+    "id": 90021,
+    "name": "EaseUS",
+    "slug": "easeus",
+    "url": "/product-category/easeus/",
+    "count": 1,
+    "description": "<p>EaseUS makes backup and data-recovery tools: <strong>Todo Backup Home for full system backups and Todo PCTrans for PC-to-PC migration</strong>.</p><p>Our Todo Backup Home license is a genuine lifetime digital key for 1 PC — a one-time purchase that protects your files and system forever. Delivered by email instantly. Essential for anyone replacing a hard drive or upgrading to a new PC.</p>"
+  },
+  {
+    "id": 90022,
+    "name": "F-Secure",
+    "slug": "f-secure",
+    "url": "/product-category/f-secure/",
+    "count": 1,
+    "description": "<p>F-Secure is a Finnish security company known for privacy-first products. Our catalog covers <strong>F-Secure FREEDOME VPN</strong> — tracker blocking, bank-safe browsing and encrypted connections.</p><p>The 1-year license covers 3 devices as a genuine digital subscription delivered by email. FREEDOME's tracker blocker works even without the VPN connection — a privacy-focused alternative to mainstream VPNs.</p>"
+  },
+  {
+    "id": 90023,
+    "name": "Heimdal",
+    "slug": "heimdal",
+    "url": "/product-category/heimdal/",
+    "count": 1,
+    "description": "<p>Heimdal Security provides <strong>Heimdal PRO — antivirus with a unique predictive security layer</strong> that blocks threats before they execute, backed by a 30-day money-back guarantee.</p><p>Our 2-year license covers 1 PC as a genuine digital key delivered by email. Heims Security's proactive approach stops malware at the kernel level — worth considering for users who've been hit by ransomware or stubborn infections.</p>"
+  },
+  {
+    "id": 90026,
+    "name": "Nero",
+    "slug": "nero",
+    "url": "/product-category/nero/",
+    "count": 1,
+    "description": "<p>Nero Platinum is a comprehensive media suite — <strong>CD/DVD/Blu-ray burning, video editing, audio ripping and conversion</strong> — the Swiss Army knife for anyone archiving discs or producing media.</p><p>Our license is a genuine perpetual digital key for 1 PC — a one-time purchase with lifetime use, delivered by email. Still the standard for optical media burning on Windows.</p>"
+  }
 ]
