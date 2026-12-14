@@ -568,6 +568,36 @@
       "permanent": true
     },
     {
+      "source": "/product/lifelock-ultimate-plus-1-year-1-adult-usa",
+      "destination": "/product/lifelock-ultimate-plus-by-norton-1-year-1-adult/",
+      "permanent": true
+    },
+    {
+      "source": "/product/lifelock-ultimate-plus-1-year-1-adult-usa/",
+      "destination": "/product/lifelock-ultimate-plus-by-norton-1-year-1-adult/",
+      "permanent": true
+    },
+    {
+      "source": "/product/lifelock-advantage-1-year-1-adult-usa",
+      "destination": "/product/lifelock-advantage-by-norton-1-year-1-adult/",
+      "permanent": true
+    },
+    {
+      "source": "/product/lifelock-advantage-1-year-1-adult-usa/",
+      "destination": "/product/lifelock-advantage-by-norton-1-year-1-adult/",
+      "permanent": true
+    },
+    {
+      "source": "/product/lifelock-standard-1-year-1-adult-usa",
+      "destination": "/product/lifelock-standard-by-norton-1-year-1-adult/",
+      "permanent": true
+    },
+    {
+      "source": "/product/lifelock-standard-1-year-1-adult-usa/",
+      "destination": "/product/lifelock-standard-by-norton-1-year-1-adult/",
+      "permanent": true
+    },
+    {
       "source": "/wp-content/uploads/:path*",
       "destination": "/uploads/:path*",
       "permanent": true
