@@ -438,7 +438,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 
 /* ---------- product detail (Shopify-style) ---------- */
 .pdp {
-  display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+  display: grid; grid-template-columns: minmax(0,7fr) minmax(0,13fr);
   column-gap: 48px; row-gap: 26px;
   margin: 8px 0 20px; align-items: stretch;
 }
