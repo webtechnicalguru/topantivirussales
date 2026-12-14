@@ -43,7 +43,11 @@
             return fetch('/api/create-order', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ items: items, coupon: (typeof opts.getCoupon === 'function' ? opts.getCoupon() : opts.coupon) || undefined }),
+              body: JSON.stringify({
+                items: items,
+                coupon: (typeof opts.getCoupon === 'function' ? opts.getCoupon() : opts.coupon) || undefined,
+                customer: typeof opts.getCustomer === 'function' ? opts.getCustomer() : undefined,
+              }),
             }).then(function (r) { return r.json(); })
               .then(function (o) {
                 if (!o.id) throw new Error(o.error ? JSON.stringify(o.error) : 'Could not create order');

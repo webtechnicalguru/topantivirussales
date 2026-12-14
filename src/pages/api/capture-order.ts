@@ -130,6 +130,9 @@ export const POST: APIRoute = async ({ request }) => {
           await sql()`INSERT INTO order_events (order_id, event, detail)
             VALUES (${orderID}, 'order_captured', ${amount})`;
         }
+        // Mark any abandoned-cart record for this order as recovered.
+        await sql()`UPDATE abandoned_carts SET recovered = TRUE
+          WHERE paypal_order_id = ${orderID}`.catch(() => {});
       } catch (e) {
         console.error('Order DB insert failed:', e);
       }

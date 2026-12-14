@@ -116,6 +116,34 @@ export const POST: APIRoute = async ({ request }) => {
     });
     const order = await res.json();
     if (!res.ok) return new Response(JSON.stringify({ error: order }), { status: 502 });
+
+    // Record the checkout attempt so we can send an abandoned-cart reminder
+    // if the customer never completes PayPal capture.
+    try {
+      const { sql } = await import('../../lib/admin');
+      const cust = body?.customer || {};
+      await sql()`CREATE TABLE IF NOT EXISTS abandoned_carts (
+        id SERIAL PRIMARY KEY,
+        paypal_order_id TEXT UNIQUE,
+        email TEXT,
+        name TEXT,
+        items JSONB,
+        total NUMERIC,
+        coupon TEXT,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        recovered BOOLEAN NOT NULL DEFAULT FALSE,
+        reminded_at TIMESTAMPTZ
+      )`;
+      await sql()`INSERT INTO abandoned_carts (paypal_order_id, email, name, items, total, coupon)
+        VALUES (${order.id}, ${String(cust.email || '').slice(0, 200) || null},
+                ${String(cust.name || '').slice(0, 100) || null},
+                ${JSON.stringify(lines.map(l => ({ name: l.name, qty: l.qty, price: l.price, slug: l.slug })))}::jsonb,
+                ${payTotal}, ${coupon || null})
+        ON CONFLICT (paypal_order_id) DO NOTHING`;
+    } catch (e) {
+      console.error('abandoned_carts insert failed:', e); // non-fatal
+    }
+
     return new Response(JSON.stringify({ id: order.id, approveUrl: `https://www.paypal.com/checkoutnow?token=${order.id}` }), { headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500 });
