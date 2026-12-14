@@ -503,12 +503,13 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 /* footer social chips */
 .footer-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .fs-chip {
-  display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; color: #fff;
   background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
-  padding: 6px 13px; border-radius: 999px; text-decoration: none;
-  transition: background .15s, transform .15s;
+  border-radius: 50%; text-decoration: none;
+  transition: background .15s, transform .15s, border-color .15s;
 }
-.fs-chip:hover { background: var(--brand); border-color: var(--brand); transform: translateY(-1px); }
+.fs-chip:hover { background: var(--brand); border-color: var(--brand); transform: translateY(-2px); }
 
 /* coupon reminder on PDP */
 .coupon-reminder {
