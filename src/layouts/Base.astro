@@ -53,6 +53,7 @@ const socialMeta = social.map(u => {
     : /youtube/.test(host) ? 'YouTube'
     : /instagram/.test(host) ? 'Instagram'
     : /pinterest/.test(host) ? 'Pinterest'
+    : /crunchbase/.test(host) ? 'Crunchbase'
     : /twitter|x\.com/.test(host) ? 'X'
     : 'Website';
   return { url: u, label };
