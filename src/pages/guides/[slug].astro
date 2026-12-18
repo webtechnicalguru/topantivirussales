@@ -5,17 +5,19 @@ import guides from '../../data/guides.json';
 import categories from '../../data/categories.json';
 import { getCollection } from 'astro:content';
 
-export function getStaticPaths() {
-  return guides.map(g => ({ params: { slug: g.slug }, props: { guide: g } }));
-}
-const { guide: g } = Astro.props;
-const allProducts = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
-const buyProducts = (g.products || [])
+export const prerender = false;
+
+const today = new Date().toISOString().slice(0, 10);
+const published = guides.filter(x => !x.date || x.date <= today);
+const g = published.find(x => x.slug === Astro.params.slug);
+if (!g) Astro.response.status = 404;
+const allProducts = g ? (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data })) : [];
+const buyProducts = g ? (g.products || [])
   .map((s: string) => allProducts.find(p => p.slug === s))
-  .filter(Boolean);
+  .filter(Boolean) : [];
 const site = 'https://www.topantivirussales.com';
-const url = `${site}/guides/${g.slug}/`;
-const jsonLd = {
+const url = `${site}/guides/${g?.slug ?? Astro.params.slug}/`;
+const jsonLd = g ? {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: g.title,
@@ -28,9 +30,10 @@ const jsonLd = {
     logo: { '@type': 'ImageObject', url: site + '/logo.png' },
   },
   mainEntityOfPage: url,
-};
-const others = guides.filter(x => x.slug !== g.slug);
+} : null;
+const others = published.filter(x => x.slug !== g?.slug).slice(0, 8);
 ---
+{g ? (
 <Base title={`${g.title} | Top Antivirus Sales`} description={g.description}>
   <nav class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{g.title}</span></nav>
   <div class="content-layout">
@@ -76,8 +79,17 @@ const others = guides.filter(x => x.slug !== g.slug);
       </div>
     </aside>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </Base>
+) : (
+<Base title="Guide Not Found | Top Antivirus Sales" description="This guide is not available yet.">
+  <div class="content-card content-body" style="max-width:640px;margin:60px auto;text-align:center">
+    <h1>Guide Not Found</h1>
+    <p>This article isn't published yet or doesn't exist.</p>
+    <p><a href="/guides/">Browse all buying guides →</a></p>
+  </div>
+</Base>
+)}
 
 <style>
   .guide-meta-line { color: #888; font-size: 13px; margin: -8px 0 20px; }

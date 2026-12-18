@@ -1,7 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import guides from '../../data/guides.json';
+export const prerender = false;
 const site = 'https://www.topantivirussales.com';
+const today = new Date().toISOString().slice(0, 10);
+const published = guides
+  .filter(g => !g.date || g.date <= today)
+  .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -9,7 +14,7 @@ const jsonLd = {
   url: site + '/guides/',
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: guides.map((g, i) => ({
+    itemListElement: published.map((g, i) => ({
       '@type': 'ListItem', position: i + 1,
       url: site + '/guides/' + g.slug + '/', name: g.title,
     })),
@@ -25,7 +30,7 @@ const jsonLd = {
     <article class="content-main">
       <div class="content-card content-body">
         <div class="guide-list">
-          {guides.map(g => (
+          {published.map(g => (
             <a class="guide-item" href={`/guides/${g.slug}/`}>
               <h2>{g.title}</h2>
               <p>{g.description}</p>
