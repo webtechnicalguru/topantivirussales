@@ -136,12 +136,14 @@ const jsonLd = {
     <div class="pdp-media">
       <div class="pdp-media-frame">
         {img && <img id="pdp-main-img" src={img.src} alt={img.alt || p.name} />}
+        {options.length > 1 && <span class="pdp-img-tag" id="pdp-img-tag">{currentLabel}</span>}
       </div>
       {options.length > 1 && (
         <div class="pdp-thumbs">
           {options.map(o => o.imgSrc ? (
-            <a class={`pdp-thumb${o.current ? ' current' : ''}`} href={o.url} title={o.label} data-img={o.imgSrc}>
+            <a class={`pdp-thumb${o.current ? ' current' : ''}`} href={o.url} title={o.label} data-img={o.imgSrc} data-label={o.label}>
               <img src={o.imgSrc} alt={o.label} loading="lazy" />
+              <span class="pdp-thumb-tag">{o.label}</span>
             </a>
           ) : null)}
         </div>
@@ -173,7 +175,7 @@ const jsonLd = {
           <span class="variant-label">Choose an option</span>
           <div class="variant-pills">
             {options.map(o => (
-              <a class={`vpill${o.current ? ' current' : ''}`} href={o.url} data-img={o.imgSrc || ''}>
+              <a class={`vpill${o.current ? ' current' : ''}`} href={o.url} data-img={o.imgSrc || ''} data-label={o.label}>
                 <span class="vname">{o.label}</span>
                 <span class="vprice">${o.price}</span>
               </a>
@@ -322,14 +324,23 @@ const jsonLd = {
       var mainImg = document.getElementById('pdp-main-img');
       if (mainImg) {
         var origSrc = mainImg.getAttribute('src');
+        var imgTag = document.getElementById('pdp-img-tag');
+        var origLabel = imgTag ? imgTag.textContent : '';
         document.querySelectorAll('.variant-pills, .pdp-thumbs').forEach(function (wrap) {
           wrap.addEventListener('mouseover', function (e) {
             var el = e.target.closest('[data-img]');
             var src = el && el.getAttribute('data-img');
-            if (src) mainImg.src = src;
+            if (src) {
+              mainImg.src = src;
+              if (imgTag) {
+                var lbl = el.getAttribute('data-label');
+                if (lbl) { imgTag.textContent = lbl; imgTag.hidden = false; }
+              }
+            }
           });
           wrap.addEventListener('mouseleave', function () {
             mainImg.src = origSrc;
+            if (imgTag) { imgTag.textContent = origLabel; imgTag.hidden = !origLabel; }
           });
         });
       }

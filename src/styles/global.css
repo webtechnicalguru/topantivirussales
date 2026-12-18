@@ -464,18 +464,32 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .pdp-media { display: flex; flex-direction: column; min-width: 0; }
 .pdp-media-frame {
   background: linear-gradient(160deg, #fbfcf7, #eef2e4); border: 1px solid var(--line);
-  border-radius: 20px; flex: 1; min-height: 420px;
+  border-radius: 20px; flex: 1; min-height: 420px; position: relative;
   display: flex; align-items: center; justify-content: center;
   padding: 40px;
 }
 .pdp-media-frame img { width: 100%; height: 100%; object-fit: contain; }
+.pdp-img-tag {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2;
+  background: rgba(23, 24, 28, .82); color: #fff;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+  padding: 5px 11px; border-radius: 999px; pointer-events: none;
+  max-width: calc(100% - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .pdp-thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .pdp-thumb {
-  width: 72px; height: 72px; border-radius: 12px; overflow: hidden;
+  width: 72px; height: 72px; border-radius: 12px; overflow: hidden; position: relative;
   border: 2px solid var(--line); background: #fff; padding: 0;
   transition: border-color .15s, transform .15s; flex-shrink: 0;
 }
 .pdp-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pdp-thumb-tag {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  background: rgba(23, 24, 28, .78); color: #fff;
+  font-size: 8.5px; font-weight: 700; line-height: 1.3;
+  padding: 3px 4px; text-align: center; pointer-events: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .pdp-thumb:hover { border-color: var(--brand); transform: translateY(-2px); }
 .pdp-thumb.current { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand) inset; }
 .pdp-buy {
