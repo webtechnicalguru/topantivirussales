@@ -39,13 +39,14 @@ function slugOf(url: string) {
 }
 const currentLabel = specOf(p.name) || 'Current';
 const options = [
-  { label: currentLabel, price: p.price, url: p.url, current: true, key: p.slug, spec: currentLabel },
+  { label: currentLabel, price: p.price, url: p.url, current: true, key: p.slug, spec: currentLabel, imgSrc: p.images?.[0]?.src || '' },
   ...(p.variants || []).map((v: any) => {
     const s = slugOf(v.url);
     const target = s ? bySlug.get(s) : undefined;
     return {
       label: v.label, price: v.price, url: v.url, current: false, key: s || v.url,
       spec: target ? specOf(target.name) : specOf(v.label || ''),
+      imgSrc: target?.images?.[0]?.src || '',
     };
   }),
 ].sort((a, b) => optRank(a.spec) - optRank(b.spec) || a.key.localeCompare(b.key));
@@ -134,7 +135,7 @@ const jsonLd = {
     <!-- LEFT: image -->
     <div class="pdp-media">
       <div class="pdp-media-frame">
-        {img && <img src={img.src} alt={img.alt || p.name} />}
+        {img && <img id="pdp-main-img" src={img.src} alt={img.alt || p.name} />}
       </div>
     </div>
 
@@ -163,7 +164,7 @@ const jsonLd = {
           <span class="variant-label">Choose an option</span>
           <div class="variant-pills">
             {options.map(o => (
-              <a class={`vpill${o.current ? ' current' : ''}`} href={o.url}>
+              <a class={`vpill${o.current ? ' current' : ''}`} href={o.url} data-img={o.imgSrc || ''}>
                 <span class="vname">{o.label}</span>
                 <span class="vprice">${o.price}</span>
               </a>
@@ -307,6 +308,21 @@ const jsonLd = {
       if (buyBtn) buyBtn.addEventListener('click', function () { goCheckout(buyBtn); });
       var sbBtn = document.getElementById('sb-buy-now');
       if (sbBtn) sbBtn.addEventListener('click', function () { goCheckout(sbBtn); });
+
+      // Variant image preview — hovering a variant pill swaps the main image.
+      var mainImg = document.getElementById('pdp-main-img');
+      var pillsWrap = document.querySelector('.variant-pills');
+      if (mainImg && pillsWrap) {
+        var origSrc = mainImg.getAttribute('src');
+        pillsWrap.addEventListener('mouseover', function (e) {
+          var pill = e.target.closest('.vpill');
+          var src = pill && pill.getAttribute('data-img');
+          if (src) mainImg.src = src;
+        });
+        pillsWrap.addEventListener('mouseleave', function () {
+          mainImg.src = origSrc;
+        });
+      }
     })();
   </script>
 </Base>

@@ -43,6 +43,24 @@ function groupId(name: string, slug: string) {
 
 export const GET: APIRoute = async () => {
   const entries = await getCollection('products');
+
+  // Group sibling variants by item_group_id and collect their image URLs so
+  // each item can submit up to 3 additional_image_link entries.
+  const groupKeyOf = (name: string, slug: string) => {
+    const { gid, hasGroup } = groupId(name, slug);
+    return hasGroup ? gid : slug;
+  };
+  const groupImgs = new Map<string, string[]>();
+  for (const e of entries) {
+    const p = { slug: e.id, ...e.data };
+    const src = p.images?.[0]?.src;
+    if (!src) continue;
+    const key = groupKeyOf(p.name, p.slug);
+    const arr = groupImgs.get(key) || [];
+    if (!arr.includes(src)) arr.push(src);
+    groupImgs.set(key, arr);
+  }
+
   const items = entries.map(e => {
     const p = { slug: e.id, url: `/product/${e.id}/`, ...e.data };
     const cat = categories.find(c => p.categories.includes(c.slug) && !['home-users', 'business'].includes(c.slug));
@@ -54,6 +72,8 @@ export const GET: APIRoute = async () => {
     const onSale = p.onSale && p.regularPrice && parseFloat(p.regularPrice) > parseFloat(p.price);
     const price = onSale ? p.regularPrice! : p.price;
     const { gid, hasGroup } = groupId(p.name, p.slug);
+    const groupKey = hasGroup ? gid : p.slug;
+    const extraImgs = (groupImgs.get(groupKey) || []).filter(s => s !== img?.src).slice(0, 3);
 
     return `    <item>
       <g:id>${esc(p.sku || p.slug)}</g:id>
@@ -62,7 +82,7 @@ export const GET: APIRoute = async () => {
       <description>${esc(desc.slice(0, 5000))}</description>
       <link>${esc(SITE + p.url)}</link>
       <g:image_link>${esc(img ? SITE + img.src : '')}</g:image_link>
-      <g:price>${price} ${p.currency || 'USD'}</g:price>
+${extraImgs.map(s => `      <g:additional_image_link>${esc(SITE + s)}</g:additional_image_link>\n`).join('')}      <g:price>${price} ${p.currency || 'USD'}</g:price>
 ${onSale ? `      <g:sale_price>${p.price} ${p.currency || 'USD'}</g:sale_price>\n` : ''}      <g:availability>${p.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
       <g:condition>new</g:condition>
       <g:brand>${esc(brandName)}</g:brand>
