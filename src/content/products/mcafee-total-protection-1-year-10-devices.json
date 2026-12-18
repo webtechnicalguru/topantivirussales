@@ -14,10 +14,10 @@
  "inStock": true,
  "images": [
   {
-   "src": "/uploads/2023/05/McAfee-Total-Protection-4.webp",
+   "src": "/uploads/2023/05/McAfee-Total-Protection-4-500x500.webp",
    "alt": "McAfee Total Protection 1-Year / 10-Devices",
-   "width": null,
-   "height": null
+   "width": 500,
+   "height": 500
   }
  ],
  "categories": [

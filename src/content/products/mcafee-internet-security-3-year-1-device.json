@@ -14,10 +14,10 @@
  "inStock": true,
  "images": [
   {
-   "src": "/uploads/2023/05/McAfee-Internet-Security-430x430-4.webp",
+   "src": "/uploads/2023/05/McAfee-Internet-Security-430x430-4-500x500.webp",
    "alt": "McAfee Internet Security 3-Year / 1-Device",
-   "width": null,
-   "height": null
+   "width": 500,
+   "height": 500
   }
  ],
  "categories": [

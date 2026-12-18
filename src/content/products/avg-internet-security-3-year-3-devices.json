@@ -14,10 +14,10 @@
  "inStock": true,
  "images": [
   {
-   "src": "/uploads/2023/05/AVG-Internet-Security-1.webp",
+   "src": "/uploads/2023/05/AVG-Internet-Security-1-500x500.webp",
    "alt": "AVG Internet Security 3-Year / 3-Devices",
-   "width": null,
-   "height": null
+   "width": 500,
+   "height": 500
   }
  ],
  "categories": [

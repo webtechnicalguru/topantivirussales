@@ -14,10 +14,10 @@
  "inStock": true,
  "images": [
   {
-   "src": "/uploads/2026/01/mcafee-total-protection-2026.jpg",
+   "src": "/uploads/2026/01/mcafee-total-protection-2026-500x500.jpg",
    "alt": "Mcafee Total Protection 2026",
-   "width": null,
-   "height": null
+   "width": 500,
+   "height": 500
   }
  ],
  "categories": [

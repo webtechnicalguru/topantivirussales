@@ -14,10 +14,10 @@
  "inStock": true,
  "images": [
   {
-   "src": "/uploads/2023/05/AVG-Ultimate-2.webp",
+   "src": "/uploads/2023/05/AVG-Ultimate-2-500x500.webp",
    "alt": "AVG Ultimate 3-Years / 10-Device",
-   "width": null,
-   "height": null
+   "width": 500,
+   "height": 500
   }
  ],
  "categories": [

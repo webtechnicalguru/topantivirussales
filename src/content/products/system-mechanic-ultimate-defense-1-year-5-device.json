@@ -14,10 +14,10 @@
  "inStock": true,
  "images": [
   {
-   "src": "/uploads/2026/01/system-mechanic-ultimate-defense-1.jpg",
+   "src": "/uploads/2026/01/system-mechanic-ultimate-defense-1-500x500.jpg",
    "alt": "System Mechanic Ultimate Defense",
-   "width": null,
-   "height": null
+   "width": 500,
+   "height": 500
   }
  ],
  "categories": [

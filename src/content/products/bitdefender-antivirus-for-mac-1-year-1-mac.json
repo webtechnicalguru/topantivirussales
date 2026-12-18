@@ -14,10 +14,10 @@
  "inStock": true,
  "images": [
   {
-   "src": "/uploads/2023/05/Bitdefender-Antivirus-Plus.webp",
+   "src": "/uploads/2023/05/Bitdefender-Antivirus-Plus-500x500.webp",
    "alt": "Bitdefender Antivirus for Mac 1-Year / 1-Mac - USA/Canada",
-   "width": null,
-   "height": null
+   "width": 500,
+   "height": 500
   }
  ],
  "categories": [
