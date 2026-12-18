@@ -137,6 +137,15 @@ const jsonLd = {
       <div class="pdp-media-frame">
         {img && <img id="pdp-main-img" src={img.src} alt={img.alt || p.name} />}
       </div>
+      {options.length > 1 && (
+        <div class="pdp-thumbs">
+          {options.map(o => o.imgSrc ? (
+            <a class={`pdp-thumb${o.current ? ' current' : ''}`} href={o.url} title={o.label} data-img={o.imgSrc}>
+              <img src={o.imgSrc} alt={o.label} loading="lazy" />
+            </a>
+          ) : null)}
+        </div>
+      )}
     </div>
 
     <!-- RIGHT: buy box -->
@@ -309,18 +318,19 @@ const jsonLd = {
       var sbBtn = document.getElementById('sb-buy-now');
       if (sbBtn) sbBtn.addEventListener('click', function () { goCheckout(sbBtn); });
 
-      // Variant image preview — hovering a variant pill swaps the main image.
+      // Variant image preview — hovering a variant pill or thumbnail swaps the main image.
       var mainImg = document.getElementById('pdp-main-img');
-      var pillsWrap = document.querySelector('.variant-pills');
-      if (mainImg && pillsWrap) {
+      if (mainImg) {
         var origSrc = mainImg.getAttribute('src');
-        pillsWrap.addEventListener('mouseover', function (e) {
-          var pill = e.target.closest('.vpill');
-          var src = pill && pill.getAttribute('data-img');
-          if (src) mainImg.src = src;
-        });
-        pillsWrap.addEventListener('mouseleave', function () {
-          mainImg.src = origSrc;
+        document.querySelectorAll('.variant-pills, .pdp-thumbs').forEach(function (wrap) {
+          wrap.addEventListener('mouseover', function (e) {
+            var el = e.target.closest('[data-img]');
+            var src = el && el.getAttribute('data-img');
+            if (src) mainImg.src = src;
+          });
+          wrap.addEventListener('mouseleave', function () {
+            mainImg.src = origSrc;
+          });
         });
       }
     })();
