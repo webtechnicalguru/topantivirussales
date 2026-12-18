@@ -1,12 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import guides from '../../data/guides.json';
 import categories from '../../data/categories.json';
+import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
   return guides.map(g => ({ params: { slug: g.slug }, props: { guide: g } }));
 }
 const { guide: g } = Astro.props;
+const allProducts = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const buyProducts = (g.products || [])
+  .map((s: string) => allProducts.find(p => p.slug === s))
+  .filter(Boolean);
 const site = 'https://www.topantivirussales.com';
 const url = `${site}/guides/${g.slug}/`;
 const jsonLd = {
@@ -34,6 +40,15 @@ const others = guides.filter(x => x.slug !== g.slug);
         <p class="guide-meta-line">{g.date} · {g.readTime} · By Top Antivirus Sales</p>
         <Fragment set:html={g.content} />
       </div>
+      {buyProducts.length > 0 && (
+        <div class="content-card content-body" style="margin-top:16px">
+          <h2>Get the Best Price</h2>
+          <p style="color:#666;font-size:14px;margin-top:-6px">Picked from this guide — genuine licenses, instant email delivery, secure PayPal checkout.</p>
+          <div class="prod-grid" style="margin-top:14px">
+            {buyProducts.map(p => <ProductCard product={p} />)}
+          </div>
+        </div>
+      )}
       <div class="content-card content-body" style="margin-top:16px">
         <h2>Related Guides</h2>
         <div class="guide-list">
