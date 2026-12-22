@@ -30,17 +30,19 @@ const jsonLd = g ? {
     logo: { '@type': 'ImageObject', url: site + '/logo.png' },
   },
   mainEntityOfPage: url,
+  ...(g.image ? { image: site + g.image } : {}),
 } : null;
 const others = published.filter(x => x.slug !== g?.slug).slice(0, 8);
 ---
 {g ? (
-<Base title={`${g.title} | Top Antivirus Sales`} description={g.description}>
+<Base title={`${g.title} | Top Antivirus Sales`} description={g.description} ogImage={g.image}>
   <nav class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{g.title}</span></nav>
   <div class="content-layout">
     <article class="content-main">
       <div class="content-card content-body">
         <h1>{g.title}</h1>
         <p class="guide-meta-line">{g.date} · {g.readTime} · By Top Antivirus Sales</p>
+        {g.image && <img src={g.image} alt={g.title} style="width:100%;border-radius:8px;margin:4px 0 18px" loading="eager" />}
         <Fragment set:html={g.content} />
       </div>
       {buyProducts.length > 0 && (
