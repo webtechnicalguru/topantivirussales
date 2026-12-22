@@ -39,7 +39,7 @@ function slugOf(url: string) {
 }
 const currentLabel = specOf(p.name) || 'Current';
 const options = [
-  { label: currentLabel, price: p.price, url: p.url, current: true, key: p.slug, spec: currentLabel, imgSrc: p.images?.[0]?.src || '' },
+  { label: currentLabel, price: p.price, url: p.url, current: true, key: p.slug, spec: currentLabel, imgSrc: p.images?.[0]?.src || '', fullName: p.name },
   ...(p.variants || []).map((v: any) => {
     const s = slugOf(v.url);
     const target = s ? bySlug.get(s) : undefined;
@@ -47,9 +47,55 @@ const options = [
       label: v.label, price: v.price, url: v.url, current: false, key: s || v.url,
       spec: target ? specOf(target.name) : specOf(v.label || ''),
       imgSrc: target?.images?.[0]?.src || '',
+      fullName: target ? target.name : (v.label || ''),
     };
   }),
 ].sort((a, b) => optRank(a.spec) - optRank(b.spec) || a.key.localeCompare(b.key));
+
+// --- Edition analytics: per-device / per-year cost math computed from real
+// variant pricing. These numbers are unique to each product page and give
+// buyers genuinely useful comparison context (and Google real information
+// gain versus the boilerplate licence/delivery text every page shares).
+function parseSpec(spec: string) {
+  const s = (spec || '').toLowerCase();
+  const perpetual = /perpetual|lifetime/.test(s);
+  const ym = s.match(/(\d+)\s*[-\s]?(?:year|yr)/);
+  const years = perpetual ? 0 : ym ? parseInt(ym[1], 10) : null;
+  const dm = s.match(/(\d+)\s*[-\s]?(?:device|pc|mac|seat|user)/);
+  const devices = dm ? parseInt(dm[1], 10) : null;
+  return { years, perpetual, devices };
+}
+function lineOf(name: string) {
+  const m = name.match(/\d+\s*[-\s]?(?:years?|yrs?|months?|devices?|pcs?|macs?)|perpetual|lifetime/i);
+  if (m && m.index && m.index > 8) return name.slice(0, m.index).replace(/[\s/–—-]+$/, '').trim();
+  return null;
+}
+const analytics = options.map(o => {
+  const spec = parseSpec((o as any).fullName || o.spec);
+  const priceN = parseFloat(o.price) || 0;
+  return {
+    ...o, ...spec, priceN,
+    perDevice: spec.devices ? priceN / spec.devices : null,
+    perDeviceYear: spec.devices && spec.years ? priceN / spec.devices / spec.years : null,
+    perYear: spec.years ? priceN / spec.years : null,
+    perDay: spec.years ? priceN / (spec.years * 365) : null,
+  };
+});
+const cur = analytics.find(a => a.current) || analytics[0];
+const hasCostData = cur && cur.devices && (cur.years || cur.perpetual);
+const lineName = lineOf(p.name) || p.name.replace(/\s*\(Digital License\)\s*/i, '').trim();
+// best value = lowest per-device cost among editions sharing the same device math
+const effCost = (a: any) => a.perDeviceYear ?? a.perDevice;
+const withPerDevice = analytics.filter(a => effCost(a) !== null);
+const bestValueKey = withPerDevice.length > 1
+  ? withPerDevice.reduce((best, a) => (effCost(a)! < effCost(best)! ? a : best), withPerDevice[0]).key
+  : null;
+function deviceAudience(n: number) {
+  if (n === 1) return 'a single PC or Mac';
+  if (n <= 3) return `up to ${n} devices — enough for one person's laptop, phone and a spare, or a couple sharing`;
+  if (n <= 5) return `up to ${n} devices — a good fit for a small household with several laptops and phones`;
+  return `up to ${n} devices — built for families or small offices with a fleet of machines to cover`;
+}
 const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -251,12 +297,96 @@ const jsonLd = {
     <button class="sb-buy" id="sb-buy-now">⚡ Buy Now</button>
   </div>
 
-  <!-- DESCRIPTION: full width -->
+  <!-- DESCRIPTION + EDITION ANALYSIS: full width -->
   <div class="pdp-details">
+    {hasCostData && (
+      <section class="pdd-section pdd-full">
+        <h2>{analytics.length > 1 ? `${lineName} editions compared` : `${lineName} cost breakdown`}</h2>
+        <div class="content-body">
+          {analytics.length > 1 && (
+            <>
+              <p>
+                {p.name.replace(/\s*\(Digital License\)\s*/i, '')} is one of {analytics.length} {lineName} editions on this page family.
+                The differences are how many devices the licence covers and how long it runs — and they change what you actually
+                pay per protected device more than the sticker price suggests:
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Edition</th>
+                    <th>Price</th>
+                    <th>Devices</th>
+                    <th>Term</th>
+                    <th>Per device</th>
+                    {analytics.some(a => a.perYear !== null) && <th>Per year</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {analytics.map(a => (
+                    <tr style={a.current ? 'font-weight:700' : ''}>
+                      <td>
+                        {a.current ? `${a.label} — this page` : <a href={a.url}>{a.label}</a>}
+                        {a.key === bestValueKey && !a.current && ' · best per-device value'}
+                        {a.key === bestValueKey && a.current && ' · best per-device value'}
+                      </td>
+                      <td>${a.priceN.toFixed(2)}</td>
+                      <td>{a.devices ?? '—'}</td>
+                      <td>{a.perpetual ? 'Perpetual' : a.years ? `${a.years} yr` : '—'}</td>
+                      <td>{a.perDeviceYear !== null ? `$${a.perDeviceYear.toFixed(2)}/yr` : a.perDevice !== null ? `$${a.perDevice.toFixed(2)}` : '—'}</td>
+                      {analytics.some(x => x.perYear !== null) && <td>{a.perYear !== null ? `$${a.perYear.toFixed(2)}` : '—'}</td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          <p>
+            {cur.perpetual ? (
+              <>
+                At <strong>${cur.priceN.toFixed(2)}</strong> for {cur.devices === 1 ? 'one device' : `${cur.devices} devices`}, this
+                perpetual licence works out to <strong>${cur.perDevice!.toFixed(2)} per device</strong> — a single one-time payment
+                with no subscription and no renewal date. The edition is yours for the life of the version.
+              </>
+            ) : (
+              <>
+                At <strong>${cur.priceN.toFixed(2)}</strong>, this edition covers {cur.devices === 1 ? 'one device' : `${cur.devices} devices`} for{' '}
+                {cur.years === 1 ? 'one year' : `${cur.years} years`} — that is <strong>${cur.perDevice!.toFixed(2)} per device for the
+                full term</strong>
+                {cur.perYear !== null && cur.years! > 1 && <> (about ${cur.perYear.toFixed(2)} per year)</>}
+                {cur.perYear !== null && cur.years === 1 && <> for the year</>}
+                {cur.perDay !== null && cur.priceN / (cur.years! * 365) < 0.5 && cur.devices! >= 3 && (
+                  <> — under ${(cur.perDay * 30).toFixed(2)} a month for {deviceAudience(cur.devices!)}</>
+                )}.
+              </>
+            )}
+          </p>
+          <p>
+            <strong>Who this edition fits:</strong> this licence covers {deviceAudience(cur.devices!)}.{' '}
+            {cur.perpetual ? (
+              <>Pick it if you want to own the software outright and never think about renewal dates — the trade-off is that major new versions are a separate purchase later.</>
+            ) : cur.years === 1 ? (
+              <>The one-year term keeps the upfront price lowest and suits you if you like to compare the security market again at renewal time.</>
+            ) : cur.years! >= 2 ? (
+              <>The {cur.years}-year term costs more today than a one-year licence but locks in a lower effective yearly price and removes renewal hassle in between — worth it if you already know {lineName.replace(/\s*\d{4}\s*$/, '').trim()} is the product you want to stay with.</>
+            ) : null}
+            {analytics.length > 1 && (() => {
+              const others = analytics.filter(a => !a.current);
+              const fewer = others.filter(a => a.devices !== null && cur.devices !== null && a.devices! < cur.devices!).sort((a, b) => b.devices! - a.devices!)[0];
+              const longer = others.filter(a => a.years !== null && cur.years !== null && a.years! > cur.years!).sort((a, b) => a.years! - b.years!)[0];
+              return (
+                <>
+                  {fewer && <> If you have fewer devices to protect, the <a href={fewer.url}>{fewer.label}</a> edition at ${fewer.priceN.toFixed(2)} is the cheaper entry point.</>}
+                  {longer && <> If you are confident you will stay with this product, the <a href={longer.url}>{longer.label}</a> edition spreads the cost over a longer term.</>}
+                </>
+              );
+            })()}
+          </p>
+        </div>
+      </section>
+    )}
     <section class="pdd-section pdd-full">
       <h2>Description</h2>
       <div class="content-body">
-        {p.shortDescription && <Fragment set:html={p.shortDescription} />}
         <Fragment set:html={p.description} />
       </div>
     </section>
