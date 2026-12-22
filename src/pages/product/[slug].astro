@@ -54,10 +54,25 @@ const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const plainLong = (p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+// SERP-optimized title/description: strip noise tokens from the product name,
+// then front-load price + delivery hooks that drive CTR. Long names keep the
+// full product identity instead of truncating into gibberish.
+const cleanName = p.name
+  .replace(/\s*\(Digital License\)\s*/i, ' ')
+  .replace(/\s*[–—-]\s*(Global|USA\s*\/?\s*Canada|USA)\s*$/i, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+const seoTitle = (() => {
+  const priced = `${cleanName} — $${p.price} Instant Key`;
+  if (priced.length <= 62) return priced;
+  const hooked = `${cleanName} — Instant Email Key`;
+  if (hooked.length <= 62) return hooked;
+  return cleanName;
+})();
 const metaDesc = (() => {
-  const s = (plainDesc || plainLong || `${p.name} — digital license, instant email delivery.`);
-  if (s.length <= 155) return s;
-  return s.slice(0, 155).replace(/\s+\S*$/, '') + '…';
+  const s = `Buy ${cleanName} — genuine license key emailed in ~15 minutes. $${p.price} with secure PayPal checkout. USA & Canada.`;
+  if (s.length <= 165) return s;
+  return `Buy ${cleanName} — genuine license key, instant email delivery. $${p.price}, secure PayPal checkout.`;
 })();
 
 const related = all
@@ -124,7 +139,7 @@ const jsonLd = {
   },
 };
 ---
-<Base title={`${p.name} — Buy Digital License | Top Antivirus Sales`} description={metaDesc} ogImage={img?.src}>
+<Base title={seoTitle} description={metaDesc} ogImage={img?.src}>
   <nav class="crumbs">
     <a href="/">Home</a> / <a href="/shop/">Shop</a>
     {cat && <> / <a href={cat.url}>{cat.name}</a></>}
