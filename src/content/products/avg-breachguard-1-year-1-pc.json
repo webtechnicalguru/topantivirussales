@@ -2,19 +2,19 @@
  "name": "AVG BreachGuard 1-Year / 1-PC (Digital License)",
  "sku": "BRW.1.12M",
  "type": "simple",
- "description": "<h2>AVG BreachGuard 1-Year / 1-PC (Digital License)</h2>\n<p><strong>AVG BreachGuard</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Optimizes and cleans your PC for better speed and free disk space</li>\n  <li>Removes junk files, browser leftovers and invalid registry entries safely</li>\n  <li>Real-time protection against malicious downloads and suspicious programs</li>\n  <li>Lightweight background operation with scheduled automatic maintenance</li>\n</ul>\n<p>AVG BreachGuard 1-Year / 1-PC is a genuine AVG digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1 Pc</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>\n<h3>Good to know</h3>\n<p>This license covers up to 1 device on Windows — sized for a single user who only needs protection on one machine.</p>\n<p>The 1-year term is the lowest-risk option — try the product for a full year, then renew or switch if it isn't the right fit.</p>\n<p>The license is valid for customers in the USA & Canada region — it activates through the official AVG account portal after purchase. Your license key and activation instructions are delivered by email within ~15 minutes of payment.</p>",
- "shortDescription": "<p><strong>AVG BreachGuard 1-Year / 1-PC</strong> — AVG BreachGuard digital license for 1 Year / 1 Pc.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "description": "<h2>AVG BreachGuard 1-Year / 1-PC (Digital License)</h2>\n<p><strong>AVG BreachGuard</strong> — digital license delivered by email within ~15 minutes.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Monitors the web and dark web for exposed personal information</li>\n  <li>Alerts you when accounts or credentials appear in known data breaches</li>\n  <li>Helps remove eligible personal information from data-broker and people-search databases</li>\n  <li>Provides privacy-risk guidance and access to specialist support where included</li>\n</ul>\n<h3>Overview</h3>\n<p>AVG BreachGuard is a data-breach and online-privacy service. It is not a PC cleaner and it is not antivirus software.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 1 Pc</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>AVG BreachGuard 1-Year / 1-PC</strong> — AVG BreachGuard digital license for 1 Year / 1 Pc.</p>\n<p>license key and activation instructions are normally emailed within ~15 minutes after payment verification. This is one payment to Top Antivirus Sales for the license term shown; publisher account and subscription terms may apply.</p>",
  "price": "54.83",
- "regularPrice": "59.99",
+ "regularPrice": null,
  "salePrice": null,
- "onSale": true,
+ "onSale": false,
  "currency": "USD",
  "stockText": "In stock",
  "inStock": true,
  "images": [
   {
    "src": "/uploads/avg-breachguard-1-year-1-pc.png",
-   "alt": "AVG BreachGuard 1-Year / 1-PC (Digital License) — genuine software box",
+   "alt": "AVG BreachGuard 1-Year / 1-PC (Digital License) — digital product image",
    "width": 500,
    "height": 500
   }

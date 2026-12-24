@@ -2,19 +2,19 @@
  "name": "Avast Premium VPN 3-Years / 10-Device (Digital License)",
  "sku": "AVS-VPN18T36EN-10",
  "type": "simple",
- "description": "<h2>Avast Premium VPN 3-Years / 10-Device (Digital License)</h2>\n<p><strong>Avast Premium VPN</strong> — genuine digital license with instant email delivery.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Avast SecureLine VPN — bank-grade AES-256 encryption</li>\n  <li>Servers in 30+ countries with unlimited bandwidth</li>\n  <li>Killswitch and DNS leak protection keep you private</li>\n  <li>One account covers up to 10 devices simultaneously</li>\n  <li>Works on Windows, Mac, Android and iOS</li>\n</ul>\n<p>Avast Premium VPN 3-Years / 10-Device is a genuine Avast digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>\n<h3>Overview</h3>\n<p>Avast Premium VPN Protect all your online activities from prying eyes. A single click launches a VPN and hides your IP address, allowing you to enjoy true privacy. Secure encryption All your incoming and outgoing data are encrypted and invisible to anyone outside. Invisibility without traces We don’t keep logs of your online activity. And thanks to SecureLine, no one will.</p>\n<p>Bypass geo-restrictions Access media and services available only in specific countries. See the list of server locations Speed and performance Play games, watch videos, or download large files. Our infrastructure will handle that!</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 10 Device</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA & Canada</li>\n</ul>",
- "shortDescription": "<p><strong>Avast Premium VPN 3-Years / 10-Device</strong> — Avast Premium VPN digital license for 3 Years / 10 Device.</p>\n<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the USA & Canada region.</p>",
+ "description": "<h2>Avast Premium VPN 3-Years / 10-Device</h2>\n<p>Avast Premium VPN is Avast’s standalone VPN service for encrypted connections and IP-address privacy on supported devices.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Encrypts your internet connection on public and private networks</li>\n  <li>Hides your public IP address behind the selected VPN server</li>\n  <li>Kill Switch helps prevent unprotected traffic if the VPN connection drops on supported platforms</li>\n  <li>Avast states that browsing activity logs are not kept under the VPN privacy policy</li>\n</ul>\n<h3>Overview</h3>\n<p>Avast SecureLine VPN has been rebranded as Avast Premium VPN. Activation, application naming, server availability and feature availability are controlled by Avast’s current apps and license terms.</p>\n<p>A VPN can change the visible location of your connection, but access to individual streaming or web services is not guaranteed and can vary by provider.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 3 Years</li>\n  <li><strong>Coverage:</strong> 10 Devices</li>\n  <li><strong>Delivery:</strong> Digital license key and activation instructions by email, normally within ~15 minutes after payment verification</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Premium VPN 3-Years / 10-Device</strong> — Avast standalone VPN subscription for encrypted connections and IP-address privacy.</p>\n<p>Digital license for 3 Years covering 10 devices. License key and activation instructions are normally emailed within ~15 minutes after payment verification — one payment to Top Antivirus Sales for the license term shown; publisher account and subscription terms may apply.</p>",
  "price": "124.44",
- "regularPrice": "134.99",
+ "regularPrice": null,
  "salePrice": null,
- "onSale": true,
+ "onSale": false,
  "currency": "USD",
  "stockText": "In stock",
  "inStock": true,
  "images": [
   {
    "src": "/uploads/avast-premium-vpn-3-years-10-device.png",
-   "alt": "Avast Premium VPN 3-Years / 10-Device (Digital License) — genuine software box",
+   "alt": "Avast Premium VPN 3-Years / 10-Device (Digital License) — digital product image",
    "width": 500,
    "height": 500
   }

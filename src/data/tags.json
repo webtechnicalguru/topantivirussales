@@ -600,12 +600,6 @@
   "count": 2
  },
  {
-  "id": 978,
-  "name": "Antivirus Software 2026",
-  "slug": "antivirus-software-2026",
-  "count": 2
- },
- {
   "id": 106,
   "name": "Avast",
   "slug": "avast",
@@ -648,18 +642,6 @@
   "count": 2
  },
  {
-  "id": 368,
-  "name": "Avast VPN download",
-  "slug": "avast-vpn-download",
-  "count": 2
- },
- {
-  "id": 372,
-  "name": "Avast VPN license",
-  "slug": "avast-vpn-license",
-  "count": 2
- },
- {
   "id": 142,
   "name": "AVG AntiTrack",
   "slug": "avg-antitrack",
@@ -699,12 +681,6 @@
   "id": 1020,
   "name": "Premium Security For Mac",
   "slug": "premium-security-for-mac",
-  "count": 2
- },
- {
-  "id": 1022,
-  "name": "Vpn For Multiple Devices",
-  "slug": "vpn-for-multiple-devices",
   "count": 2
  },
  {
@@ -759,12 +735,6 @@
   "id": 1044,
   "name": "Malware Protection",
   "slug": "malware-protection",
-  "count": 2
- },
- {
-  "id": 1049,
-  "name": "Bitdefender 2 Year License",
-  "slug": "bitdefender-2-year-license",
   "count": 2
  },
  {
@@ -906,24 +876,6 @@
   "count": 2
  },
  {
-  "id": 1098,
-  "name": "Mcafee Antivirus 2025",
-  "slug": "mcafee-antivirus-2025",
-  "count": 2
- },
- {
-  "id": 1099,
-  "name": "Mcafee Antivirus Usa",
-  "slug": "mcafee-antivirus-usa",
-  "count": 2
- },
- {
-  "id": 1100,
-  "name": "Mcafee Identity Protection",
-  "slug": "mcafee-identity-protection",
-  "count": 2
- },
- {
   "id": 1103,
   "name": "Mcafee Total Protection 1 Year 5 Devices",
   "slug": "mcafee-total-protection-1-year-5-devices",
@@ -966,21 +918,9 @@
   "count": 2
  },
  {
-  "id": 1114,
-  "name": "Norton 360 Deluxe 2026",
-  "slug": "norton-360-deluxe-2026",
-  "count": 2
- },
- {
   "id": 1115,
   "name": "Norton Antivirus",
   "slug": "norton-antivirus",
-  "count": 2
- },
- {
-  "id": 1116,
-  "name": "Norton Deluxe",
-  "slug": "norton-deluxe",
   "count": 2
  },
  {
@@ -1212,12 +1152,6 @@
   "count": 2
  },
  {
-  "id": 1181,
-  "name": "Bitdefender Total Security Individual",
-  "slug": "bitdefender-total-security-individual",
-  "count": 2
- },
- {
   "id": 1182,
   "name": "Bitdefender Premium Security Individual",
   "slug": "bitdefender-premium-security-individual",
@@ -1287,12 +1221,6 @@
   "id": 946,
   "name": "anti-tracking tool",
   "slug": "anti-tracking-tool",
-  "count": 1
- },
- {
-  "id": 538,
-  "name": "antispyware",
-  "slug": "antispyware",
   "count": 1
  },
  {
@@ -1386,12 +1314,6 @@
   "count": 1
  },
  {
-  "id": 414,
-  "name": "Avast online privacy",
-  "slug": "avast-online-privacy",
-  "count": 1
- },
- {
   "id": 386,
   "name": "Avast optimization tool",
   "slug": "avast-optimization-tool",
@@ -1431,18 +1353,6 @@
   "id": 402,
   "name": "Avast Ultimate 3 Year license",
   "slug": "avast-ultimate-3-year-license",
-  "count": 1
- },
- {
-  "id": 412,
-  "name": "Avast VPN 2 Years",
-  "slug": "avast-vpn-2-years",
-  "count": 1
- },
- {
-  "id": 367,
-  "name": "Avast VPN subscription",
-  "slug": "avast-vpn-subscription",
   "count": 1
  },
  {

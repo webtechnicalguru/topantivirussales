@@ -13,7 +13,7 @@ import Base from '../layouts/Base.astro';
     <div class="checkout-layout">
       <div class="co-card">
         <h3 class="co-h">Your Details</h3>
-        <p class="co-sub">Tell us where to send your license — delivery is by email within ~15 minutes of payment.</p>
+        <p class="co-sub">Tell us where to send your license — delivery is normally by email within ~15 minutes after payment verification.</p>
         <form id="co-form" novalidate>
           <div class="cf-row">
             <div class="cf-field">
@@ -56,7 +56,7 @@ import Base from '../layouts/Base.astro';
               <input id="co-zip" type="text" required maxlength="20" autocomplete="postal-code" />
             </div>
           </div>
-          <p class="sum-note" style="margin-top:4px">🔒 Your license key will be sent to the email above after payment — usually within ~15 minutes.</p>
+          <p class="sum-note" style="margin-top:4px">🔒 Your license key will be sent to the email above after payment verification — usually within ~15 minutes.</p>
         </form>
       </div>
 
@@ -65,11 +65,13 @@ import Base from '../layouts/Base.astro';
         <div id="co-items"></div>
         <div class="sum-row"><span>Subtotal</span><b id="co-subtotal">$0.00</b></div>
         <div class="sum-row" id="co-discount-row" style="display:none"><span>Discount (SAVE5)</span><b id="co-discount" style="color:var(--sale)">−$0.00</b></div>
-        <div class="sum-row"><span>Delivery</span><b>Email — instant</b></div>
+        <div class="sum-row"><span>Delivery</span><b>Email — normally ~15 min</b></div>
         <div class="sum-row total"><span>Total</span><b id="co-total">$0.00</b></div>
         <div class="coupon-msg" id="co-coupon-msg"></div>
         <div id="pp-buttons" class="pp-buttons"></div>
         <p class="sum-note">🔒 Secure payment via PayPal — pay with PayPal or debit/credit card. No PayPal account needed.</p>
+        <p class="sum-note" style="font-size:11.5px;color:var(--muted,#888)">Some publishers require an online account and may require a payment method or auto-renewal enrollment when you redeem a license key. Any publisher renewal billing is separate and managed in your publisher account; Top Antivirus Sales does not rebill you.</p>
+        <p class="sum-note" style="font-size:11.5px;color:var(--muted,#888)"><strong>Refund restriction:</strong> digital licenses are refundable within 30 days only while unused, unactivated, unredeemed and unregistered, except where we supplied an incorrect or defective license or applicable law requires otherwise.</p>
         <p class="sum-note" style="font-size:11.5px;color:var(--muted,#888)">By placing your order you agree to our <a href="/terms-and-conditions/" style="color:inherit">Terms</a>, <a href="/return-policy/" style="color:inherit">Refund Policy</a> and <a href="/disclaimer/" style="color:inherit">Disclaimer</a>.</p>
       </aside>
     </div>

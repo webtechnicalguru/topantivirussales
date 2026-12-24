@@ -72,7 +72,7 @@ export const GET: APIRoute = async ({ request }) => {
           </table>
           <p><strong>Total: $${esc(String(c.total ?? ''))}</strong></p>
           <p style="margin:24px 0"><a href="${SITE}/cart/" style="background:#83b735;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700">Complete Your Order</a></p>
-          <p>All licenses are delivered by email within ~15 minutes of payment via secure PayPal checkout.</p>
+          <p>Licenses are normally delivered by email within ~15 minutes after payment verification via secure PayPal checkout.</p>
           ${couponLine}
           <p>Questions? Reply to this email or call <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
           <p>— Top Antivirus Sales</p>`,

@@ -29,7 +29,7 @@ const collectionLd = {
   '@type': 'CollectionPage',
   name: `${cat.name} — Digital Software Licenses`,
   url: site + cat.url,
-  description: `${cat.count} ${cat.name} digital software licenses with instant email delivery for USA & Canada.`,
+  description: `${cat.count} ${cat.name} digital software licenses with fast email delivery for USA & Canada.`,
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: items.slice(0, 50).map((p, i) => ({
@@ -49,8 +49,8 @@ const faqLd = (cat.faqs || []).length ? {
 const minPrice = items.length
   ? Math.min(...items.map(x => parseFloat(x.price) || Infinity))
   : 0;
-const catTitle = `${cat.name} Licenses — Instant Key Delivery`;
-const catDesc = `Shop genuine ${cat.name} license keys${minPrice && isFinite(minPrice) ? ` from $${minPrice.toFixed(2)}` : ''} — instant email delivery in ~15 minutes, secure PayPal checkout. USA & Canada.`;
+const catTitle = `${cat.name} Licenses — Fast Key Delivery`;
+const catDesc = `Shop ${cat.name} digital license keys${minPrice && isFinite(minPrice) ? ` from $${minPrice.toFixed(2)}` : ''} — email delivery normally within ~15 minutes after payment verification, secure PayPal checkout. USA & Canada.`;
 const audienceH1: Record<string, string> = {
   'home-users': 'Antivirus & Security Software for Home Users',
   business: 'Business Antivirus & Security Licenses',
@@ -62,7 +62,7 @@ const priceNote = minPrice && isFinite(minPrice) ? ` — prices from $${minPrice
   <nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>{cat.name}</span></nav>
   <div class="page-head">
     <h1>{h1}</h1>
-    <p class="sub">{cat.count} genuine license{cat.count === 1 ? '' : 's'}{priceNote} — instant email delivery in ~15 minutes. USA &amp; Canada.</p>
+    <p class="sub">{cat.count} digital license{cat.count === 1 ? '' : 's'}{priceNote} — email delivery normally within ~15 minutes after payment verification. USA &amp; Canada.</p>
   </div>
 
   {cat.description && <div class="content-body" set:html={cat.description} />}

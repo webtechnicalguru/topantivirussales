@@ -10,12 +10,10 @@ import categories from '../data/categories.json';
 const { product: p } = Astro.props;
 const img = p.images[0];
 const cat = categories.find(c => p.categories?.includes(c.slug));
-const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPrice}` : null;
 ---
 <article class="prod-card" data-aud={p.categories?.includes('business') ? 'business' : 'home'}>
   <a class="thumb" href={p.url} aria-label={p.name}>
     {img && <img src={img.src} alt={img.alt || p.name} loading="lazy" decoding="async" />}
-    {p.onSale && <span class="badge-sale">Sale</span>}
   </a>
   <span class="card-actions">
     <button class="icon-btn" data-wish-btn data-slug={p.slug} data-name={p.name} data-price={p.price} data-img={img ? img.src : ''} data-url={p.url} aria-label="Add to wishlist" title="Wishlist">♡</button>
@@ -32,8 +30,8 @@ const regular = p.regularPrice && p.regularPrice !== p.price ? `$${p.regularPric
       <a class="quick-add" href={p.url} style="display:block;text-align:center;line-height:38px">View Options</a>
     )}
     <div class="foot">
-      <span class="price"><span class="cur">$</span>{p.price}{regular && <del>{regular}</del>}</span>
-      {p.inStock && <span class="stock">⚡ Instant email delivery</span>}
+      <span class="price"><span class="cur">$</span>{p.price}</span>
+      {p.inStock && <span class="stock">⚡ Fast email delivery</span>}
     </div>
   </div>
 </article>

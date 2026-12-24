@@ -58,6 +58,16 @@
       "permanent": true
     },
     {
+      "source": "/product/avast-premium-security-1-year-3-devices",
+      "destination": "/product/avast-premium-security-1-year-10-devices",
+      "permanent": true
+    },
+    {
+      "source": "/product/avast-premium-security-1-year-3-devices/",
+      "destination": "/product/avast-premium-security-1-year-10-devices",
+      "permanent": true
+    },
+    {
       "source": "/product/malwarebytes-premium-1-year-3-device-digital-license",
       "destination": "/product/malwarebytes-premium-standard-1-year-3-device",
       "permanent": true
@@ -615,6 +625,116 @@
     {
       "source": "/brand/:path*",
       "destination": "/product-category/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/product/avast-secureline-vpn-1-year-10-device",
+      "destination": "/product/avast-premium-vpn-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/avast-secureline-vpn-1-year-10-device/",
+      "destination": "/product/avast-premium-vpn-1-year-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/avast-secureline-vpn-2-years-10-devices",
+      "destination": "/product/avast-premium-vpn-2-years-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/avast-secureline-vpn-2-years-10-devices/",
+      "destination": "/product/avast-premium-vpn-2-years-10-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-individual-1-year-5-device",
+      "destination": "/product/bitdefender-total-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-individual-1-year-5-device/",
+      "destination": "/product/bitdefender-total-security-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-individual-2-year-5-device",
+      "destination": "/product/bitdefender-total-security-2-years-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/bitdefender-total-security-individual-2-year-5-device/",
+      "destination": "/product/bitdefender-total-security-2-years-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/iolo-system-shield-antivirus-antispyware-1-year-10-pc",
+      "destination": "/product/iolo-system-shield-antivirus-and-antispyware-1-year-10-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/iolo-system-shield-antivirus-antispyware-1-year-10-pc/",
+      "destination": "/product/iolo-system-shield-antivirus-and-antispyware-1-year-10-pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-total-protection-1-year-5-devices",
+      "destination": "/product/mcafee-total-protection-2026",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcafee-total-protection-1-year-5-devices/",
+      "destination": "/product/mcafee-total-protection-2026",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026",
+      "destination": "/product/norton-360-deluxe-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026/",
+      "destination": "/product/norton-360-deluxe-1-year-3-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026-1-year-5-device",
+      "destination": "/product/norton-360-deluxe-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026-1-year-5-device/",
+      "destination": "/product/norton-360-deluxe-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026-with-lifelock-select-1-year-5-device",
+      "destination": "/product/norton-360-deluxe-with-lifelock-select-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/norton-360-deluxe-2026-with-lifelock-select-1-year-5-device/",
+      "destination": "/product/norton-360-deluxe-with-lifelock-select-1-year-5-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-mobile-security-1-year-1-android",
+      "destination": "/product/eset-mobile-security-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/product/eset-mobile-security-1-year-1-android/",
+      "destination": "/product/eset-mobile-security-1-year-1-device",
+      "permanent": true
+    },
+    {
+      "source": "/deals",
+      "destination": "/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/deals/",
+      "destination": "/shop/",
       "permanent": true
     }
   ]

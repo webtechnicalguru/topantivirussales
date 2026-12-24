@@ -178,7 +178,7 @@ const crossSell = [...all.filter(p => p.onSale), ...all.filter(p => !p.onSale)].
       } else {
         // Direct visit (no PayPal token) — don't claim a payment happened.
         document.getElementById('paid-msg').style.display = 'none';
-        statusEl.innerHTML = '<p>If you just completed a payment, your license key and activation instructions will arrive by email within ~15 minutes. Please check your inbox and spam folder.</p>';
+        statusEl.innerHTML = '<p>If you just completed a payment, your license key and activation instructions will normally arrive by email within ~15 minutes after payment verification. Please check your inbox and spam folder.</p>';
         doneEl.style.display = 'block';
         statusEl.style.display = 'none';
       }

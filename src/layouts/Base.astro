@@ -9,7 +9,7 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
 }
-const { title, description = 'Digital antivirus & internet security licenses. Instant email delivery. Secure PayPal checkout for customers in the USA and Canada.', noindex = false, ogImage: ogImageProp } = Astro.props;
+const { title, description = 'Digital antivirus & internet security licenses. Fast email delivery. Secure PayPal checkout for customers in the USA and Canada.', noindex = false, ogImage: ogImageProp } = Astro.props;
 const path = Astro.url.pathname;
 const site = 'https://www.topantivirussales.com';
 const canonical = new URL(path, site).href;
@@ -74,7 +74,6 @@ const footerCols = [
     title: 'Shop',
     links: [
       { label: 'All Products', href: '/shop/' },
-      { label: 'On Sale', href: '/deals/' },
       ...categories.slice(0, 8).map(c => ({ label: c.name, href: c.url })),
     ],
   },
@@ -134,7 +133,7 @@ const footerCols = [
 </head>
 <body>
   <div class="announce">
-    ⚡ <strong>Instant email delivery</strong> — licenses arrive in ~15 minutes
+    ⚡ <strong>Fast email delivery</strong> — licenses normally arrive in ~15 minutes after verification
     <span class="ann-extra">&nbsp;•&nbsp; 🔒 Secure PayPal checkout &nbsp;•&nbsp; 🛡️ Digital software licenses for USA &amp; Canada</span>
   </div>
 
@@ -154,7 +153,6 @@ const footerCols = [
             ))}
           </div>
         </details>
-        <a href="/deals/" class={path === '/deals/' ? 'active' : ''}>Deals</a>
         <a href="/faqs/" class={path === '/faqs/' ? 'active' : ''}>FAQ</a>
         <a href="/contact-us/" class={path === '/contact-us/' ? 'active' : ''}>Contact</a>
         <details class="nav-drop">
@@ -187,7 +185,6 @@ const footerCols = [
           {categories.map(c => <a href={c.url}>{c.name}</a>)}
         </div>
       </details>
-      <a href="/deals/">Deals</a>
       <a href="/faqs/">FAQ</a>
       <a href="/contact-us/">Contact Us</a>
       <div class="mnav-sep"></div>
@@ -213,8 +210,8 @@ const footerCols = [
           <a href="/" aria-label="Top Antivirus Sales — home"><span class="footer-logo-wrap"><img src="/logo.png" alt="Top Antivirus Sales" class="footer-logo" /></span></a>
           <p style="font-size:14px;max-width:300px;margin-top:14px">
             Independent online software license reseller. Digital
-            antivirus and internet security products with instant email
-            delivery for customers in the USA and Canada.
+            antivirus and internet security products delivered by email
+            for customers in the USA and Canada.
           </p>
           <address style="font-size:13px;margin-top:12px;font-style:normal;line-height:1.7">
             202 Main Street<br />Wasco, OR 97065<br />United States

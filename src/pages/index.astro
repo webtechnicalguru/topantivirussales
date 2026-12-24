@@ -16,13 +16,10 @@ const hash = (s: string) => {
 };
 const shuffled = [...products].sort((a, b) => hash(a.slug) - hash(b.slug));
 
-const onSale = shuffled.filter(p => p.onSale);
-const deals = onSale.slice(0, 8);
-const bestsellerPool = shuffled.filter(p => !deals.includes(p));
-const bestsellers = bestsellerPool.slice(0, 8);
+const bestsellers = shuffled.slice(0, 8);
 const minis = [
   { icon: '🛡', label: 'Antivirus', sub: 'All major brands', href: '/shop/' },
-  { icon: '🔐', label: 'VPN & Privacy', sub: 'Secure browsing', href: '/deals/' },
+  { icon: '🔐', label: 'VPN & Privacy', sub: 'Secure browsing', href: '/shop/?q=vpn' },
   { icon: '⚙', label: 'Tune-Up Tools', sub: 'Speed up your PC', href: '/shop/' },
   { icon: '🏢', label: 'Business', sub: 'Team & company licenses', href: '/product-category/business/' },
 ];
@@ -32,14 +29,14 @@ const totalProducts = products.length;
 const audienceCats = categories.filter(c => ['home-users', 'business'].includes(c.slug));
 const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.slug));
 ---
-<Base title="Buy Antivirus Online — Instant Key Delivery | Top Antivirus Sales" description="Genuine antivirus license keys — ESET, Bitdefender, Norton, McAfee, Avast & more. Emailed in ~15 minutes, secure PayPal checkout. USA & Canada.">
+<Base title="Buy Antivirus Online — Fast Key Delivery | Top Antivirus Sales" description="Digital antivirus license keys — ESET, Bitdefender, Norton, McAfee, Avast & more. Normally emailed within ~15 minutes after verification. USA & Canada.">
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="hero-eyebrow">⚡ Instant email delivery · Secure PayPal checkout</span>
-        <h1>Buy Antivirus Online.<br /><span class="grad">Instant Key Delivery.</span><br />Prices That Make Sense.</h1>
-        <p class="lead">The simple way to buy antivirus online: genuine digital licenses for the world's leading security brands — delivered to your inbox in minutes, not days.</p>
+        <span class="hero-eyebrow">⚡ Fast email delivery · Secure PayPal checkout</span>
+        <h1>Buy Antivirus Online.<br /><span class="grad">Fast Key Delivery.</span><br />Prices That Make Sense.</h1>
+        <p class="lead">The simple way to buy antivirus online: digital licenses for the world's leading security brands — delivered to your inbox in minutes, not days.</p>
         <form class="hero-search" action="/shop/" method="get">
           <input type="search" name="q" placeholder="Search Norton, AVG, McAfee, Bitdefender…" />
           <button type="submit">Search</button>
@@ -52,7 +49,7 @@ const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.
         </div>
       </div>
       <div class="hero-stage">
-        <a class="hero-spot" href="/deals/">
+        <a class="hero-spot" href="/shop/">
           <div class="hs-visual">
             <svg class="hs-art" viewBox="0 0 400 300" role="img" aria-label="Digital license protection illustration">
               <defs>
@@ -97,8 +94,8 @@ const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.
           <div class="hs-info">
             <span class="hs-brand">Top Antivirus Sales</span>
             <span class="hs-name">{brands.length}+ Security Brands.<br />One Store. Zero Hassle.</span>
-            <span class="hs-sub">Genuine digital licenses — delivered to your inbox in ~15 minutes.</span>
-            <span class="hs-cta">Shop Today's Deals →</span>
+            <span class="hs-sub">Digital licenses — normally delivered within ~15 minutes after verification.</span>
+            <span class="hs-cta">Browse the catalog →</span>
           </div>
         </a>
         {minis.map((m, i) => (
@@ -148,30 +145,13 @@ const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.
     </div>
   </section>
 
-  <!-- DEALS -->
-  {deals.length > 0 && (
-    <section class="section" style="padding-top:0">
-      <div class="section-head">
-        <div>
-          <span class="sec-eyebrow">Offers</span>
-          <h2>🔥 Today's Deals</h2>
-          <p>Discounted digital licenses — secure PayPal checkout, instant email delivery for customers in the USA and Canada.</p>
-        </div>
-        <a class="link-more" href="/deals/">All deals →</a>
-      </div>
-      <div class="prod-grid">
-        {deals.map(p => <ProductCard product={p} />)}
-      </div>
-    </section>
-  )}
-
   <!-- BESTSELLERS -->
   <section class="section" style="padding-top:0">
     <div class="section-head">
       <div>
         <span class="sec-eyebrow">Popular</span>
-        <h2>Best Sellers</h2>
-        <p>Most popular picks from our customers.</p>
+        <h2>Featured Products</h2>
+        <p>Featured security, privacy, backup and utility software from across the catalog.</p>
       </div>
       <a class="link-more" href="/shop/">Shop all {totalProducts} products →</a>
     </div>
@@ -237,8 +217,8 @@ const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.
     <div class="feat-grid">
       <div class="feat-card">
         <div class="ic">⚡</div>
-        <h3>Instant Delivery</h3>
-        <p>Digital licenses emailed within ~15 minutes of payment.</p>
+        <h3>Fast Delivery</h3>
+        <p>Digital licenses are normally emailed within ~15 minutes after payment verification.</p>
       </div>
       <div class="feat-card">
         <div class="ic">✅</div>
@@ -260,10 +240,10 @@ const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.
 
   <!-- RESELLER TRUST -->
   <section class="section" style="padding-top:0">
-    <a class="reseller-strip" href="/about-us-3/">
-      <span class="rs-badge">✓ Authorized Reseller</span>
-      <span>Verified software license reseller — genuine keys, transparent pricing, full business disclosure.</span>
-      <span class="rs-link">View certificate →</span>
+    <a class="reseller-strip" href="/supplier-verification/">
+      <span class="rs-badge">Independent reseller</span>
+      <span>Clear license terms, transparent sourcing standards, secure checkout, and full business disclosure.</span>
+      <span class="rs-link">How we source licenses →</span>
     </a>
   </section>
 

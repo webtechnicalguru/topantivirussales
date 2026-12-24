@@ -1,0 +1,67 @@
+{
+ "file": "avast-premium-security-1-year-10-devices.json",
+ "id": 15651,
+ "name": "Avast Premium Security 1-Year / 10-Devices (Digital License)",
+ "sku": "15651",
+ "type": "simple",
+ "description": "<h2>Avast Premium Security 1-Year / 10-Devices</h2>\n<p>Avast Premium Security is Avast’s flagship antivirus suite with advanced malware protection plus a firewall, webcam shield, and ransomware defense.</p>\n<h3>Key features</h3>\n<ul>\n  <li>Advanced antivirus against viruses, ransomware, and spyware</li>\n  <li>Smart Firewall stops network intruders</li>\n  <li>Webcam Shield blocks unauthorized camera access</li>\n  <li>Real Site and Real Brand check verify website authenticity</li>\n</ul>\n<h3>Overview</h3>\n<p>Avast Premium Security is a multi-device security suite for supported Windows, Mac, Android, and iOS devices. It provides real-time malware protection, ransomware shielding, firewall and network protection, Remote Access Shield, webcam protection, phishing protection, and Real Site protection against DNS hijacking. Exact features vary by operating system.</p>\n<p>Avast SecureLine VPN, Cleanup Premium, and AntiTrack are separate products unless expressly included in a different bundle. Premium features and antivirus updates remain available during the license term shown on this page; renewal is required to continue them after the term ends.</p>\n<h3>License &amp; delivery</h3>\n<ul>\n  <li><strong>License term:</strong> 1 Year</li>\n  <li><strong>Coverage:</strong> 10-Devices</li>\n  <li><strong>Delivery:</strong> Digital license key by email, ~15 minutes after payment</li>\n  <li><strong>Payment:</strong> Secure PayPal checkout</li>\n  <li><strong>Region:</strong> USA &amp; Canada</li>\n</ul>",
+ "shortDescription": "<p><strong>Avast Premium Security 1-Year / 10-Devices</strong> — Avast Premium Security is Avast’s flagship antivirus suite with advanced malware protection plus a firewall, webcam shield, and ransomware defense.</p>\n<p>Digital license for 1 Year covering 10-Devices. License key and activation instructions are normally emailed within ~15 minutes after payment verification. This is one payment to Top Antivirus Sales for the license term and activation region shown; publisher account and subscription terms may apply.</p>",
+ "price": "71.99",
+ "regularPrice": null,
+ "salePrice": null,
+ "onSale": false,
+ "currency": "USD",
+ "stockText": "20 in stock",
+ "inStock": true,
+ "images": [
+  {
+   "src": "/uploads/generated/v2/avast-premium-security-1-year-10-devices.png",
+   "alt": "Avast Premium Security 1-Year / 10-Devices (Digital License) — 1 YEAR • 10 DEVICES",
+   "width": 500,
+   "height": 500
+  }
+ ],
+ "categories": [
+  "home-users",
+  "avast"
+ ],
+ "tags": [
+  "avast-premium-security",
+  "avast-premium-security-1-year-10-devices"
+ ],
+ "brands": [
+  "avast"
+ ],
+ "variants": [
+  {
+   "label": "1 Year 1 PC",
+   "url": "/product/avast-premium-security-1-year-1-pc/",
+   "price": "55.99"
+  },
+  {
+   "label": "1 Year 5 Devices",
+   "url": "/product/avast-premium-security-1-year-5-devices/",
+   "price": "76.79"
+  },
+  {
+   "label": "2 Years 10 Devices",
+   "url": "/product/avast-premium-security-2-years-10-devices/",
+   "price": "167.81"
+  },
+  {
+   "label": "3 Years 1 PC",
+   "url": "/product/avast-premium-security-3-years-1-pc/",
+   "price": "149.91"
+  },
+  {
+   "label": "2 Years 1 PC",
+   "url": "/product/avast-premium-security-2-years-1-pc/",
+   "price": "130.24"
+  },
+  {
+   "label": "3 Years 10 Devices",
+   "url": "/product/avast-premium-security-3-years-10-devices/",
+   "price": "256.44"
+  }
+ ]
+}

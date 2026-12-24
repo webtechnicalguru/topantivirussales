@@ -540,6 +540,12 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
   background: #fdf6e3; border: 1px solid #f0dfae; color: #7a5b00;
   font-size: 13px; font-weight: 600; line-height: 1.5;
 }
+.activation-note {
+  margin: 10px 0 4px; padding: 10px 14px; border-radius: 10px;
+  background: #f6f8fb; border: 1px solid #dfe5ee; color: #475569;
+  font-size: 12.5px; line-height: 1.55;
+}
+.activation-note strong { color: #263449; }
 
 /* category FAQs */
 .cat-faqs { margin: 40px 0 10px; }

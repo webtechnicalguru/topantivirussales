@@ -24,6 +24,17 @@ const decodeEntities = (s: string) => s
   .replace(/&#\d+;/g, ' ');
 
 const stripHtml = (s: string) => decodeEntities(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const activationRegionOf = (html: string) =>
+  (html.match(/<strong>Region:<\/strong>\s*([^<]+)/)?.[1] || 'USA & Canada')
+    .replace(/&amp;/g, '&')
+    .trim();
+const shippingCountriesFor = (region: string) => {
+  const r = region.toLowerCase();
+  if (r === 'usa') return ['US'];
+  if (r === 'canada') return ['CA'];
+  if (r.includes('europe') || r.includes('uk')) return [];
+  return ['US', 'CA'];
+};
 
 // Derive a stable item_group_id for variant families from the product NAME
 // by cutting at the first license-term marker:
@@ -43,6 +54,7 @@ function groupId(name: string, slug: string) {
 
 export const GET: APIRoute = async () => {
   const entries = await getCollection('products');
+  const feedEntries = entries.filter(e => shippingCountriesFor(activationRegionOf(e.data.description || '')).length > 0);
 
   // Group sibling variants by item_group_id and collect their image URLs so
   // each item can submit up to 3 additional_image_link entries.
@@ -51,7 +63,7 @@ export const GET: APIRoute = async () => {
     return hasGroup ? gid : slug;
   };
   const groupImgs = new Map<string, string[]>();
-  for (const e of entries) {
+  for (const e of feedEntries) {
     const p = { slug: e.id, ...e.data };
     const src = p.images?.[0]?.src;
     if (!src) continue;
@@ -61,7 +73,7 @@ export const GET: APIRoute = async () => {
     groupImgs.set(key, arr);
   }
 
-  const items = entries.map(e => {
+  const items = feedEntries.map(e => {
     const p = { slug: e.id, url: `/product/${e.id}/`, ...e.data };
     const cat = categories.find(c => p.categories.includes(c.slug) && !['home-users', 'business'].includes(c.slug));
     const brandSlug = p.brands?.[0];
@@ -69,11 +81,15 @@ export const GET: APIRoute = async () => {
     const brandName = brand?.name || cat?.name || 'Top Antivirus Sales';
     const img = p.images[0];
     const desc = stripHtml(p.description || '') || stripHtml(p.shortDescription || '') || p.name;
-    const onSale = p.onSale && p.regularPrice && parseFloat(p.regularPrice) > parseFloat(p.price);
-    const price = onSale ? p.regularPrice! : p.price;
+    const price = p.price;
     const { gid, hasGroup } = groupId(p.name, p.slug);
     const groupKey = hasGroup ? gid : p.slug;
     const extraImgs = (groupImgs.get(groupKey) || []).filter(s => s !== img?.src).slice(0, 3);
+    const shippingCountries = shippingCountriesFor(activationRegionOf(p.description || ''));
+    const shippingXml = shippingCountries.map(country => `      <g:shipping>
+        <g:country>${country}</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>`).join('\n');
 
     return `    <item>
       <g:id>${esc(p.sku || p.slug)}</g:id>
@@ -83,19 +99,12 @@ export const GET: APIRoute = async () => {
       <link>${esc(SITE + p.url)}</link>
       <g:image_link>${esc(img ? SITE + img.src : '')}</g:image_link>
 ${extraImgs.map(s => `      <g:additional_image_link>${esc(SITE + s)}</g:additional_image_link>\n`).join('')}      <g:price>${price} ${p.currency || 'USD'}</g:price>
-${onSale ? `      <g:sale_price>${p.price} ${p.currency || 'USD'}</g:sale_price>\n` : ''}      <g:availability>${p.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
+      <g:availability>${p.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
       <g:condition>new</g:condition>
       <g:brand>${esc(brandName)}</g:brand>
       <g:product_type>${esc(cat?.name || 'Software')}</g:product_type>
       <g:identifier_exists>false</g:identifier_exists>
-      <g:shipping>
-        <g:country>US</g:country>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
-      <g:shipping>
-        <g:country>CA</g:country>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
+${shippingXml}
     </item>`;
   }).join('\n');
 
@@ -104,7 +113,7 @@ ${onSale ? `      <g:sale_price>${p.price} ${p.currency || 'USD'}</g:sale_price>
   <channel>
     <title>Top Antivirus Sales</title>
     <link>${SITE}/</link>
-    <description>Digital antivirus and internet security licenses with instant email delivery.</description>
+    <description>Digital software licenses with email delivery.</description>
 ${items}
   </channel>
 </rss>`;

@@ -13,7 +13,8 @@ export async function getStaticPaths() {
 }
 
 const { product: p } = Astro.props;
-const cat = categories.find(c => p.categories.includes(c.slug));
+const cat = categories.find(c => p.categories.includes(c.slug) && !['home-users', 'business'].includes(c.slug))
+  || categories.find(c => p.categories.includes(c.slug));
 const img = p.images[0];
 
 const all = (await getCollection('products')).map(e => ({ slug: e.id, ...e.data }));
@@ -100,6 +101,32 @@ const site = 'https://www.topantivirussales.com';
 const url = site + p.url;
 const plainDesc = (p.shortDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const plainLong = (p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const activationRegion = ((p.description || '').match(/<strong>Region:<\/strong>\s*([^<]+)/)?.[1] || 'USA & Canada')
+  .replace(/&amp;/g, '&')
+  .trim();
+const productNameLower = p.name.toLowerCase();
+const publisherActivationNote = productNameLower.includes('norton') || productNameLower.includes('lifelock')
+  ? 'Norton activation requires a Norton account. Norton states that prepaid retail subscriptions require saved billing details and auto-renewal enrollment; renewal billing is controlled by Norton and can be cancelled in your Norton account.'
+  : productNameLower.includes('mcafee')
+    ? 'McAfee activation requires a McAfee account and may require a payment method and auto-renewal enrollment when a retail key is redeemed. Any future renewal billing is controlled by McAfee and can be cancelled in your McAfee account.'
+    : '';
+const outsideServiceArea = /europe|\buk\b/i.test(activationRegion);
+const shippingCountries = outsideServiceArea
+  ? []
+  : activationRegion === 'USA'
+    ? ['US']
+    : activationRegion === 'Canada'
+      ? ['CA']
+      : ['US', 'CA'];
+const stockMessage = outsideServiceArea
+  ? `Not available in USA/Canada — activation region: ${activationRegion}`
+  : activationRegion === 'USA'
+    ? '✓ In stock — activates in the USA only'
+    : activationRegion === 'Canada'
+      ? '✓ In stock — activates in Canada only'
+      : activationRegion === 'USA & Canada'
+        ? '✓ In stock — activates in the USA and Canada'
+        : `✓ In stock — activation region: ${activationRegion}`;
 // SERP-optimized title/description: strip noise tokens from the product name,
 // then front-load price + delivery hooks that drive CTR. Long names keep the
 // full product identity instead of truncating into gibberish.
@@ -109,16 +136,17 @@ const cleanName = p.name
   .replace(/\s+/g, ' ')
   .trim();
 const seoTitle = (() => {
-  const priced = `${cleanName} — $${p.price} Instant Key`;
+  const priced = `${cleanName} — $${p.price} Email Key`;
   if (priced.length <= 62) return priced;
-  const hooked = `${cleanName} — Instant Email Key`;
+  const hooked = `${cleanName} — Fast Email Key`;
   if (hooked.length <= 62) return hooked;
   return cleanName;
 })();
 const metaDesc = (() => {
-  const s = `Buy ${cleanName} — genuine license key emailed in ~15 minutes. $${p.price} with secure PayPal checkout. USA & Canada.`;
+  const regionText = activationRegion === 'USA & Canada' ? 'USA & Canada' : `activation region: ${activationRegion}`;
+  const s = `Buy ${cleanName} — digital license key normally emailed within ~15 minutes after verification. $${p.price} with secure PayPal checkout. ${regionText}.`;
   if (s.length <= 165) return s;
-  return `Buy ${cleanName} — genuine license key, instant email delivery. $${p.price}, secure PayPal checkout.`;
+  return `Buy ${cleanName} — digital license key, email delivery. $${p.price}, secure PayPal checkout.`;
 })();
 
 const related = all
@@ -158,28 +186,27 @@ const jsonLd = {
     price: p.price,
     priceValidUntil,
     itemCondition: 'https://schema.org/NewCondition',
-    availability: p.inStock
+    availability: p.inStock && !outsideServiceArea
       ? 'https://schema.org/InStock'
       : 'https://schema.org/OutOfStock',
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
-      shippingDestination: [
-        { '@type': 'DefinedRegion', addressCountry: 'US' },
-        { '@type': 'DefinedRegion', addressCountry: 'CA' },
-      ],
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'HUR' },
-        transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+    ...(shippingCountries.length ? {
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
+        shippingDestination: shippingCountries.map(country => ({ '@type': 'DefinedRegion', addressCountry: country })),
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'HUR' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+        },
       },
-    },
+    } : {}),
     hasMerchantReturnPolicy: {
       '@type': 'MerchantReturnPolicy',
       applicableCountry: ['US', 'CA'],
       returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
       merchantReturnDays: 30,
-      returnMethod: 'https://schema.org/ReturnByMail',
+      merchantReturnLink: `${site}/return-policy/`,
       returnFees: 'https://schema.org/FreeReturn',
     },
   },
@@ -218,12 +245,12 @@ const jsonLd = {
 
       <div class="pdp-price-row">
         <span class="pdp-price"><span class="cur">$</span>{p.price}</span>
-        {p.regularPrice && p.regularPrice !== p.price && <del class="pdp-was">${p.regularPrice}</del>}
-        {p.onSale && <span class="sale-banner">Sale</span>}
       </div>
 
       <div class="pdp-stockline">
-        <span class={`pdp-stock ${p.inStock ? 'in' : 'out'}`}>{p.inStock ? '✓ In stock — digital delivery' : 'Out of stock'}</span>
+        <span class={`pdp-stock ${p.inStock && !outsideServiceArea ? 'in' : 'out'}`}>
+          {p.inStock ? stockMessage : 'Out of stock'}
+        </span>
         <span class="pdp-delivery">⚡ Digital delivery by email</span>
       </div>
 
@@ -252,7 +279,7 @@ const jsonLd = {
         🏷️ Your <strong>SAVE5</strong> code gives you 5% off — it's applied automatically at checkout.
       </div>
 
-      {p.inStock && (
+      {p.inStock && !outsideServiceArea && (
         <div class="pdp-actions">
           <div class="pdp-qty">
             <button type="button" data-qty="-1" aria-label="Decrease">−</button>
@@ -270,10 +297,14 @@ const jsonLd = {
       </div>
 
       <div class="product-trust">
-        <div><span>⚡</span>Instant email delivery (~15 min)</div>
+        <div><span>⚡</span>Fast email delivery (~15 min)</div>
         <div><span>🔒</span>Secure PayPal checkout</div>
         <div><span>✅</span>Digital license key</div>
       </div>
+      {publisherActivationNote && (
+        <div class="activation-note"><strong>Publisher activation terms:</strong> {publisherActivationNote} Top Antivirus Sales does not rebill customers.</div>
+      )}
+      <div class="activation-note"><strong>Refund terms:</strong> you may request a refund within 30 days for a license that has not been activated, redeemed, registered, or used. Activated or redeemed digital licenses are not refundable unless the license supplied by us is incorrect or defective, or where applicable law requires otherwise.</div>
     </div>
 
     <!-- META: under image on desktop, below buy box on mobile -->
@@ -282,7 +313,7 @@ const jsonLd = {
       {cat && <li><span>Brand</span><a href={cat.url}>{cat.name}</a></li>}
       <li><span>Delivery</span><span>Email — ~15 min</span></li>
       <li><span>Payment</span><span>Secure PayPal</span></li>
-      <li><span>Region</span><span>USA &amp; Canada</span></li>
+      <li><span>Region</span><span>{activationRegion}</span></li>
       <li><span>Type</span><span>Digital License</span></li>
       <li><span>Activation</span><span>License key by email</span></li>
       <li><span>Contact</span><span>Email &amp; Phone</span></li>
@@ -290,12 +321,14 @@ const jsonLd = {
   </div>
 
   <!-- Sticky mobile buy bar -->
-  <div class="pdp-stickybar">
-    <div class="sb-info">
-      <span class="sb-price">${p.price}</span>
+  {!outsideServiceArea && (
+    <div class="pdp-stickybar">
+      <div class="sb-info">
+        <span class="sb-price">${p.price}</span>
+      </div>
+      <button class="sb-buy" id="sb-buy-now">⚡ Buy Now</button>
     </div>
-    <button class="sb-buy" id="sb-buy-now">⚡ Buy Now</button>
-  </div>
+  )}
 
   <!-- DESCRIPTION + EDITION ANALYSIS: full width -->
   <div class="pdp-details">

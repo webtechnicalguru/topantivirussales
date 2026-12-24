@@ -1,10 +1,13 @@
 # Top Antivirus Sales
 
 > Independent online software license reseller offering digital antivirus,
-internet security, VPN, backup, utility, and business software licenses for
-customers in the USA and Canada. All products are delivered by email within
-~15 minutes of payment. Secure PayPal checkout. One-time purchases — no
-subscriptions. 311 products across 29 brands.
+internet security, VPN, backup, utility, productivity, and business software
+licenses for customers in the USA and Canada. Products are delivered by email,
+normally within ~15 minutes after payment verification. Secure PayPal checkout.
+Fixed-term and perpetual licenses are sold for a single payment to this store;
+we do not automatically renew or rebill customers. Some publishers may require
+account registration or auto-renewal enrollment when a prepaid key is redeemed.
+301 products across 29 brands.
 
 ## Key facts
 
@@ -13,17 +16,16 @@ subscriptions. 311 products across 29 brands.
 - Phone: +1 (844) 966-7866 (Mon–Sat, 9 AM–6 PM PST)
 - Address: 202 Main Street, Wasco, OR 97065, United States
 - Payment: PayPal only (guest checkout, no account required)
-- Delivery: digital license key by email, ~15 minutes after payment
+- Delivery: digital license key and activation instructions by email, normally within ~15 minutes after payment verification
 - Refunds: 30 days for eligible unactivated licenses
-- Catalog: 311 products, 29 brands, split into Home Users and Business categories
+- Catalog: 301 products, 29 brands, split into Home Users and Business categories
 
 ## Shop
 
 - All products: https://www.topantivirussales.com/shop/
-- Current deals: https://www.topantivirussales.com/deals/
 - Home user licenses: https://www.topantivirussales.com/product-category/home-users/
 - Business licenses: https://www.topantivirussales.com/product-category/business/
-- Brands include: Avast, AVG, Acronis, AOMEI, Bitdefender, CCleaner, EaseUS, ESET, F-Secure, Heimdal, HitmanPro, HMA VPN, iolo, Kofax, LifeLock, Malwarebytes, McAfee, Microsoft, Nero, NordVPN, Panda Dome, Parallels, Skylum, Trend Micro, TrustPort, VIPRE, Watchdog, Webroot
+- Brands include: Bitdefender, ESET, Avast, AVG, Mcafee, Watchdog, Norton, Malwarebytes, Microsoft, Webroot, Panda Dome, Trend Micro, Iolo, Acronis, AOMEI, NordVPN, CCleaner, HitmanPro, LifeLock, Skylum, Kofax, Parallels, Trustport, Vipre, HMA Vpn, EaseUS, F-Secure, Heimdal, Nero
 - FAQs: https://www.topantivirussales.com/faqs/
 - Buying guides & comparisons: https://www.topantivirussales.com/guides/
 - How digital delivery works: https://www.topantivirussales.com/how-digital-delivery-works/
@@ -38,5 +40,10 @@ subscriptions. 311 products across 29 brands.
   or billing issues with a software publisher, customers should contact the
   publisher directly.
 - Product pages list license term, device coverage, price, and delivery
-  details for each item before purchase.
-- Prices are one-time purchases; license keys are delivered by email.
+  details. Customers should check edition, operating system, region, and
+  subscription-versus-perpetual terms before buying.
+- Prices are single payments to this store for the license term shown on each
+  product page; license keys are delivered by email. We do not automatically
+  renew or rebill. Publisher activation can require an online account and, for
+  some retail subscriptions, a payment method or auto-renewal enrollment managed
+  by the publisher.

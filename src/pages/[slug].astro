@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const isPolicy = /policy|terms|disclaimer|disclosure|return|verification/i.test(page.slug);
 ---
-<Base title={`${page.title} | Top Antivirus Sales`} description={`${page.title} — Top Antivirus Sales. Digital software licenses with instant email delivery and secure PayPal checkout for USA & Canada.`.slice(0, 160)}>
+<Base title={`${page.title} | Top Antivirus Sales`} description={`${page.title} — Top Antivirus Sales. Digital software licenses with fast email delivery and secure PayPal checkout for USA & Canada.`.slice(0, 160)}>
   <div class="page-head"><h1>{page.title}</h1></div>
   <div class="content-layout">
     <article class="content-main">
@@ -30,7 +30,6 @@ const isPolicy = /policy|terms|disclaimer|disclosure|return|verification/i.test(
         <a class="side-link" href="/how-digital-delivery-works/">How Digital Delivery Works</a>
         <a class="side-link" href="/return-policy/">Refund &amp; Return Policy</a>
         <a class="side-link" href="/faqs/">Frequently Asked Questions</a>
-        <a class="side-link" href="/deals/">Browse Current Deals</a>
         <a class="side-link" href="/shop/">Shop All Products</a>
       </div>
       {isPolicy && (
