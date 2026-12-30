@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from '../../lib/admin';
+import business from '../../data/business.json';
 
 export const prerender = false;
 
@@ -63,7 +64,8 @@ export const POST: APIRoute = async ({ request }) => {
             <p>Enter it at checkout for <strong>${COUPON_PERCENT}% off</strong> any order. It's already applied if you're seeing this on our site — just keep this email for your records.</p>
             <p>Shop now: <a href="https://www.topantivirussales.com/shop/">topantivirussales.com/shop</a></p>
             <p>Questions? <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> · <a href="tel:+18449667866">+1 (844) 966-7866</a></p>
-            <p>— Top Antivirus Sales</p>`,
+            <p>— Top Antivirus Sales</p>
+            <p style="font-size:12px;color:#777">Top Antivirus Sales is operated by ${business.legalName}, ${business.registeredOfficeInline}. CIN: ${business.cin}.</p>`,
         }),
       }).catch(e => console.error('Resend discount failed:', e));
     }

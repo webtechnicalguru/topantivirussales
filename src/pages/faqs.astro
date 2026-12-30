@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
 
 const faqs = [
   {
@@ -45,6 +46,19 @@ const faqs = [
       {
         q: 'Are you the official website of the software brands you sell?',
         a: 'No. Top Antivirus Sales is an independent reseller and is not the manufacturer, developer, publisher, or authorized representative of the software publishers whose products we offer. All trademarks belong to their respective owners.',
+      },
+    ],
+  },
+  {
+    cat: 'Business Information',
+    items: [
+      {
+        q: 'Who operates Top Antivirus Sales?',
+        a: `Top Antivirus Sales is the customer-facing store name operated by ${business.legalName}, a private limited company registered in India. Corporate Identification Number (CIN): ${business.cin}.`,
+      },
+      {
+        q: 'Where is the operating company registered?',
+        a: `${business.legalName}'s registered office is ${business.registeredOfficeInline}. Top Antivirus Sales is an online-only store serving customers in the United States and Canada; the registered office is not a retail location.`,
       },
     ],
   },

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import pages from '../data/pages.json';
+import business from '../data/business.json';
 
 export function getStaticPaths() {
   return pages.filter(p => !['shop', 'contact-us', 'faqs'].includes(p.slug)).map(p => ({ params: { slug: p.slug }, props: { page: p } }));
@@ -35,7 +36,7 @@ const isPolicy = /policy|terms|disclaimer|disclosure|return|verification/i.test(
       {isPolicy && (
         <div class="side-card side-card-green">
           <h3>🛡️ Independent Reseller</h3>
-          <p>Top Antivirus Sales is an independent online software license reseller — not the manufacturer or authorized representative of the software brands we sell.</p>
+          <p>Top Antivirus Sales is operated by {business.legalName} and is an independent online software license reseller — not the manufacturer or authorized representative of the software brands we sell.</p>
           <a class="side-link" href="/disclaimer/">Read our Disclaimer</a>
           <a class="side-link" href="/terms-and-conditions/">Terms &amp; Conditions</a>
         </div>

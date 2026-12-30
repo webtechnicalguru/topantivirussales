@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
 ---
 <Base title="Contact Us | Top Antivirus Sales" description="Contact Top Antivirus Sales — questions about products, orders, digital delivery, licenses, and refunds. Email contact@topantivirussales.com or call +1 (844) 966-7866.">
   <div class="page-head">
@@ -44,19 +45,20 @@ import Base from '../layouts/Base.astro';
     <aside class="contact-info">
       <div class="ci-card">
         <h3>Contact Information</h3>
-        <p><strong>Email:</strong> <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a></p>
-        <p><strong>Phone:</strong> <a href="tel:+18449667866">+1 (844) 966-7866</a></p>
-        <p><strong>Business Hours:</strong> Monday–Saturday, 9:00 AM–6:00 PM PST</p>
+        <p><strong>Email:</strong> <a href={`mailto:${business.email}`}>{business.email}</a></p>
+        <p><strong>Phone:</strong> <a href={`tel:${business.phoneHref}`}>{business.phoneDisplay}</a></p>
+        <p><strong>Customer Service Hours:</strong> {business.hoursDisplay}</p>
+        <p><strong>Customers Served:</strong> United States and Canada</p>
         <p>We aim to respond to customer inquiries within 24–48 business hours.</p>
       </div>
       <div class="ci-card">
-        <h3>Business Mailing Address</h3>
-        <p>Top Antivirus Sales<br />202 Main Street<br />Wasco, OR 97065<br />United States</p>
-        <p style="font-size:13px;color:var(--muted)">We operate online only. This mailing address is not a retail location, and no walk-in sales or customer pickups are available.</p>
+        <h3>Legal Operator &amp; Registered Office</h3>
+        <p><strong>{business.legalName}</strong><br />CIN: {business.cin}<br /><Fragment set:html={business.registeredOfficeHtml} /></p>
+        <p style="font-size:13px;color:var(--muted)">Top Antivirus Sales is the customer-facing store name operated by {business.legalName}. We operate online only; this registered office is not a retail location, and no walk-in sales or customer pickups are available.</p>
       </div>
       <div class="ci-card">
         <h3>About Us</h3>
-        <p>Top Antivirus Sales is an independent online software license reseller serving customers in the United States and Canada. We sell digital antivirus and internet security software licenses through our online store. Our products are delivered electronically, and our team is available to assist with questions about purchases made through our website.</p>
+        <p>{business.operatorStatement} We sell digital antivirus and internet security software licenses through our online store to customers in the United States and Canada. Our products are delivered electronically, and our team is available to assist with questions about purchases made through our website.</p>
       </div>
     </aside>
   </div>

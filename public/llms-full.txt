@@ -1,14 +1,16 @@
 # Top Antivirus Sales — Full Catalog (llms-full)
 
-> Independent online software license reseller. Digital antivirus, internet security, VPN, backup, utility, productivity, and business software licenses for USA & Canada. Email delivery normally within ~15 minutes after payment verification. PayPal checkout. Fixed-term and perpetual licenses sold for a single payment to this store; no automatic renewal or rebilling by this store. Publisher account, payment-method, or auto-renewal enrollment requirements may apply during activation and are managed by the publisher.
+> Online software license store operated by Hexkey Infotech Private Limited. Digital antivirus, internet security, VPN, backup, utility, productivity, and business software licenses for USA & Canada. Email delivery normally within ~15 minutes after payment verification. PayPal checkout. Fixed-term and perpetual licenses sold for a single payment to this store; no automatic renewal or rebilling by this store. Publisher account, payment-method, or auto-renewal enrollment requirements may apply during activation and are managed by the publisher.
 
 ## Business facts
 
-- Name: Top Antivirus Sales
+- Store: Top Antivirus Sales
+- Legal operator: Hexkey Infotech Private Limited
+- CIN: U72900PB2019PTC049013
 - Email: contact@topantivirussales.com
 - Phone: +1 (844) 966-7866 (Mon-Sat 9AM-6PM PST)
-- Business mailing address: 202 Main Street, Wasco, OR 97065, USA (online-only store)
-- Payment: PayPal (guest checkout OK)
+- Registered office: House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India (online-only store)
+- Payment: PayPal
 - Delivery: license key and activation instructions by email, normally within ~15 minutes
 - Refunds: 30 days for eligible unactivated licenses
 - Independent reseller — not affiliated with software publishers unless expressly stated and verifiable

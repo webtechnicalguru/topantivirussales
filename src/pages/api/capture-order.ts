@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import business from '../../data/business.json';
 
 export const prerender = false;
 
@@ -166,7 +167,8 @@ export const POST: APIRoute = async ({ request }) => {
              <p>Your license key and activation instructions will arrive in a separate email within approximately <strong>15 minutes</strong>.</p>
              <p>Please check your <strong>spam, junk, and promotions folders</strong> if you don't see it. Add <strong>contact@topantivirussales.com</strong> to your contacts to ensure delivery.</p>
              <p>Questions? Contact our support team at <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> or <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
-             <p>— Top Antivirus Sales</p>`
+             <p>— Top Antivirus Sales</p>
+             <p style="font-size:12px;color:#777">Top Antivirus Sales is operated by ${business.legalName}, ${business.registeredOfficeInline}. CIN: ${business.cin}.</p>`
           ).catch(() => {});
         }
       }

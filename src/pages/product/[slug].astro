@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
 import categories from '../../data/categories.json';
+import business from '../../data/business.json';
 
 export async function getStaticPaths() {
   const entries = await getCollection('products');
@@ -182,6 +183,12 @@ const jsonLd = {
   offers: {
     '@type': 'Offer',
     url,
+    seller: {
+      '@type': 'Organization',
+      name: business.brandName,
+      legalName: business.legalName,
+      url: site + '/',
+    },
     priceCurrency: p.currency || 'USD',
     price: p.price,
     priceValidUntil,

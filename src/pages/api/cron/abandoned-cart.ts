@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import business from '../../../data/business.json';
 
 export const prerender = false;
 
@@ -75,7 +76,8 @@ export const GET: APIRoute = async ({ request }) => {
           <p>Licenses are normally delivered by email within ~15 minutes after payment verification via secure PayPal checkout.</p>
           ${couponLine}
           <p>Questions? Reply to this email or call <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
-          <p>— Top Antivirus Sales</p>`,
+          <p>— Top Antivirus Sales</p>
+          <p style="font-size:12px;color:#777">Top Antivirus Sales is operated by ${business.legalName}, ${business.registeredOfficeInline}. CIN: ${business.cin}.</p>`,
       }),
     });
     if (res.ok) {

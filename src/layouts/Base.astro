@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import categories from '../data/categories.json';
 import social from '../data/social.json';
+import business from '../data/business.json';
 
 interface Props {
   title: string;
@@ -19,19 +20,26 @@ const ogImage = ogImageProp ? (ogImageProp.startsWith('http') ? ogImageProp : si
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Top Antivirus Sales',
+  name: business.brandName,
+  legalName: business.legalName,
+  alternateName: business.brandName,
   url: site + '/',
   logo: site + '/logo.png',
-  description: 'Independent online software license reseller serving customers in the United States and Canada.',
-  email: 'contact@topantivirussales.com',
-  telephone: '+1-844-966-7866',
+  description: `${business.operatorStatement} Digital antivirus and internet security licenses are delivered by email to customers in the United States and Canada.`,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'Corporate Identification Number',
+    value: business.cin,
+  },
+  email: business.email,
+  telephone: business.phoneSchema,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '202 Main Street',
-    addressLocality: 'Wasco',
-    addressRegion: 'OR',
-    postalCode: '97065',
-    addressCountry: 'US',
+    streetAddress: business.registeredOffice.streetAddress,
+    addressLocality: business.registeredOffice.addressLocality,
+    addressRegion: business.registeredOffice.addressRegion,
+    postalCode: business.registeredOffice.postalCode,
+    addressCountry: business.registeredOffice.addressCountry,
   },
   areaServed: [
     { '@type': 'Country', name: 'United States' },
@@ -40,16 +48,10 @@ const orgLd = {
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
-    email: 'contact@topantivirussales.com',
-    telephone: '+1-844-966-7866',
+    email: business.email,
+    telephone: business.phoneSchema,
     availableLanguage: 'English',
     areaServed: ['US', 'CA'],
-    hoursAvailable: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
   },
   ...(social.length ? { sameAs: social } : {}),
 };
@@ -227,19 +229,22 @@ const footerCols = [
       <div class="footer-grid">
         <div>
           <a href="/" aria-label="Top Antivirus Sales — home"><span class="footer-logo-wrap"><img src="/logo.png" alt="Top Antivirus Sales" class="footer-logo" /></span></a>
-          <p style="font-size:14px;max-width:300px;margin-top:14px">
-            Independent online software license reseller. Digital
-            antivirus and internet security products delivered by email
-            for customers in the USA and Canada.
+          <p style="font-size:14px;max-width:320px;margin-top:14px">
+            {business.operatorStatement} Digital antivirus and internet
+            security products are delivered by email for customers in the
+            USA and Canada.
           </p>
           <address style="font-size:13px;margin-top:12px;font-style:normal;line-height:1.7">
-            <strong>Business mailing address</strong><br />
-            202 Main Street<br />Wasco, OR 97065<br />United States<br />
+            <strong>Legal operator</strong><br />
+            {business.legalName}<br />
+            CIN: {business.cin}<br /><br />
+            <strong>Registered office</strong><br />
+            <Fragment set:html={business.registeredOfficeHtml} /><br />
             <span style="color:var(--muted)">Online-only store — no walk-in sales or pickups.</span>
           </address>
           <p style="font-size:13px;margin-top:12px">
-            <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a><br />
-            <a href="tel:+18449667866">+1 (844) 966-7866</a>
+            <a href={`mailto:${business.email}`}>{business.email}</a><br />
+            <a href={`tel:${business.phoneHref}`}>{business.phoneDisplay}</a>
           </p>
           {socialMeta.length > 0 && (
             <div class="footer-social">
@@ -273,14 +278,10 @@ const footerCols = [
         <p class="fn-msg" id="news-msg"></p>
       </div>
       <div class="footer-bottom">
-        <span>© {year} Top Antivirus Sales. All rights reserved.</span>
-        <p class="footer-legal">Top Antivirus Sales is an independent software license reseller and is not affiliated with or endorsed by the software publishers listed on this site. All trademarks belong to their respective owners. <a href="/disclaimer/">Disclaimer</a> · <a href="/terms-and-conditions/">Terms</a> · <a href="/return-policy/">Refund Policy</a></p>
-        <div class="pay-badges">
-          <span class="pay-badge pay-visa"><img src="/pay/visa.svg" alt="Visa" /></span>
-          <span class="pay-badge pay-mc"><img src="/pay/mastercard.svg" alt="Mastercard" /></span>
-          <span class="pay-badge pay-amex"><img src="/pay/americanexpress.svg" alt="American Express" /></span>
+        <span>© {year} {business.legalName}. All rights reserved.</span>
+        <p class="footer-legal">Top Antivirus Sales is operated by {business.legalName} (CIN: {business.cin}). It is an independent software license reseller and is not affiliated with or endorsed by the software publishers listed on this site. All trademarks belong to their respective owners. <a href="/disclaimer/">Disclaimer</a> · <a href="/terms-and-conditions/">Terms</a> · <a href="/return-policy/">Refund Policy</a></p>
+        <div class="pay-badges" aria-label="Payments processed by PayPal">
           <span class="pay-badge pay-pp"><img src="/pay/paypal.svg" alt="PayPal" /></span>
-          <span class="pay-badge pay-ap"><img src="/pay/applepay.svg" alt="Apple Pay" /></span>
         </div>
       </div>
     </div>

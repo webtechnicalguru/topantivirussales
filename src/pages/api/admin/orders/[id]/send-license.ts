@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { isAuthed, sql, env } from '../../../../../lib/admin';
+import business from '../../../../../data/business.json';
 
 export const prerender = false;
 
@@ -41,7 +42,8 @@ export const POST: APIRoute = async ({ request, params }) => {
         ${instructions ? `<p><strong>Activation instructions:</strong></p><p>${esc(instructions).replace(/\n/g, '<br/>')}</p>` : ''}
         <p>Please check your <strong>spam/junk folder</strong> if you don't see this email, and add <strong>contact@topantivirussales.com</strong> to your contacts.</p>
         <p>Questions? Email <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> or call <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
-        <p>— Top Antivirus Sales</p>`,
+        <p>— Top Antivirus Sales</p>
+        <p style="font-size:12px;color:#777">Top Antivirus Sales is operated by ${business.legalName}, ${business.registeredOfficeInline}. CIN: ${business.cin}.</p>`,
     }),
   });
   if (!res.ok) {
