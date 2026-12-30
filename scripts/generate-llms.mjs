@@ -54,7 +54,7 @@ is redeemed. ${productCount} products across ${brandCount} brands.
 - CIN: ${business.cin}
 - Email: ${business.email}
 - Phone: ${business.phoneDisplay} (Mon–Sat, 9 AM–6 PM PST)
-- Registered office: ${business.registeredOfficeInline} (online-only store; no walk-in sales or pickups)
+- Office address: ${business.registeredOfficeInline} (online-only store; no walk-in sales or pickups)
 - Payment: PayPal
 - Delivery: digital license key and activation instructions by email, normally within ~15 minutes after payment verification
 - Refunds: 30 days for eligible unactivated licenses
@@ -107,7 +107,7 @@ const llmsFull = `# Top Antivirus Sales — Full Catalog (llms-full)
 - CIN: ${business.cin}
 - Email: ${business.email}
 - Phone: ${business.phoneDisplay} (Mon-Sat 9AM-6PM PST)
-- Registered office: ${business.registeredOfficeInline} (online-only store)
+- Office address: ${business.registeredOfficeInline} (online-only store)
 - Payment: PayPal
 - Delivery: license key and activation instructions by email, normally within ~15 minutes
 - Refunds: 30 days for eligible unactivated licenses

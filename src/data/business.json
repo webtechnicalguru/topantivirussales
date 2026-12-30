@@ -9,16 +9,16 @@
   "hoursDisplay": "Monday–Saturday, 9:00 AM–6:00 PM PST",
   "serviceArea": "United States and Canada",
   "registeredOffice": {
-    "streetAddress": "House No 1001, Phase 4, Sector 59",
-    "localityLine": "S.A.S. Nagar, Mohali",
-    "addressLocality": "S.A.S. Nagar, Mohali",
+    "streetAddress": "C201-202, Platina Tower, Phase 8B, Sector 74",
+    "localityLine": "Mohali",
+    "addressLocality": "Mohali",
     "addressRegion": "Punjab",
-    "postalCode": "160059",
+    "postalCode": "140307",
     "addressCountry": "IN",
     "countryName": "India"
   },
-  "registeredOfficeHtml": "House No 1001, Phase 4, Sector 59<br />S.A.S. Nagar, Mohali<br />Punjab 160059, India",
-  "registeredOfficeInline": "House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India",
+  "registeredOfficeHtml": "C201-202, Platina Tower, Phase 8B, Sector 74<br />Mohali<br />Punjab 140307, India",
+  "registeredOfficeInline": "C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India",
   "operatorStatement": "Top Antivirus Sales is an online software license store operated by Hexkey Infotech Private Limited, a private limited company registered in India.",
   "independenceStatement": "Top Antivirus Sales is an independent software license reseller and is not affiliated with or endorsed by the software publishers listed on this site unless expressly stated."
 }
