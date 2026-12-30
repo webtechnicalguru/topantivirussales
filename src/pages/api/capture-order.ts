@@ -165,7 +165,7 @@ export const POST: APIRoute = async ({ request }) => {
              <p>Thank you for your purchase of <strong>${esc(productName)}</strong> (${esc(amount)}).</p>
              <p>Your license key and activation instructions will arrive in a separate email within approximately <strong>15 minutes</strong>.</p>
              <p>Please check your <strong>spam, junk, and promotions folders</strong> if you don't see it. Add <strong>contact@topantivirussales.com</strong> to your contacts to ensure delivery.</p>
-             <p>Questions? Contact Mr. Kevin Jensen at <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> or <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
+             <p>Questions? Contact our support team at <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a> or <a href="tel:+18449667866">+1 (844) 966-7866</a>.</p>
              <p>— Top Antivirus Sales</p>`
           ).catch(() => {});
         }

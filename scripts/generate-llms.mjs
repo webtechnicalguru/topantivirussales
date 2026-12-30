@@ -51,7 +51,7 @@ ${productCount} products across ${brandCount} brands.
 - Business: Top Antivirus Sales (independent reseller, not a manufacturer or official support channel)
 - Email: contact@topantivirussales.com
 - Phone: +1 (844) 966-7866 (Mon–Sat, 9 AM–6 PM PST)
-- Address: 202 Main Street, Wasco, OR 97065, United States
+- Business mailing address: 202 Main Street, Wasco, OR 97065, United States (online-only store; no walk-in sales or pickups)
 - Payment: PayPal only (guest checkout, no account required)
 - Delivery: digital license key and activation instructions by email, normally within ~15 minutes after payment verification
 - Refunds: 30 days for eligible unactivated licenses
@@ -102,7 +102,7 @@ const llmsFull = `# Top Antivirus Sales — Full Catalog (llms-full)
 - Name: Top Antivirus Sales
 - Email: contact@topantivirussales.com
 - Phone: +1 (844) 966-7866 (Mon-Sat 9AM-6PM PST)
-- Address: 202 Main Street, Wasco, OR 97065, USA
+- Business mailing address: 202 Main Street, Wasco, OR 97065, USA (online-only store)
 - Payment: PayPal (guest checkout OK)
 - Delivery: license key and activation instructions by email, normally within ~15 minutes
 - Refunds: 30 days for eligible unactivated licenses

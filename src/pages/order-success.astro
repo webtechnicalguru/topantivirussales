@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
 
 const all = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
-const crossSell = [...all.filter(p => p.onSale), ...all.filter(p => !p.onSale)].slice(0, 4);
+const crossSell = all.slice(0, 4);
 ---
 <Base title="Order Confirmed | Top Antivirus Sales" noindex={true}>
   <div class="page-head"><h1>Thank You for Your Order</h1></div>
@@ -33,7 +33,7 @@ const crossSell = [...all.filter(p => p.onSale), ...all.filter(p => !p.onSale)].
       </ul>
 
       <h3>Need help with your order?</h3>
-      <p>Your account manager is <strong>Mr. Kevin Jensen</strong>.</p>
+      <p>Our customer support team can help with delivery, activation, or order questions.</p>
       <ul>
         <li>Email: <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a></li>
         <li>Phone: <a href="tel:+18449667866">+1 (844) 966-7866</a> (Mon–Sat, 9:00 AM–6:00 PM PST)</li>

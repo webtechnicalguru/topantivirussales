@@ -1,6 +1,7 @@
 // Imports new products from supplier-products.json (antivirussales.com catalog)
-// into src/content/products/ at supplier price −10%, downloads images,
-// updates categories/brands/tags, links variant families.
+// into src/content/products/ at our fixed storefront price, downloads images,
+// updates categories/brands/tags, links variant families. Product records use
+// one transparent price — no compare-at price or permanent sale framing.
 import fs from 'fs';
 import path from 'path';
 
@@ -71,13 +72,15 @@ function regionRank(r) {
   return 99;
 }
 
-// deterministic per-slug discount in [5.0, 10.0) so prices look organic, not uniform
-function discountFor(slug) {
+// deterministic per-slug storefront margin adjustment in [5.0, 10.0) below
+// the supplier catalog price. This is our selling price only, never a
+// represented former price or discount.
+function marginAdjustmentFor(slug) {
   let h = 2166136261;
   for (let i = 0; i < slug.length; i++) { h ^= slug.charCodeAt(i); h = Math.imul(h, 16777619); }
   return 5 + ((h >>> 0) % 1000) / 1000 * 5;
 }
-const ourPrice = s => Math.round(s.raw.priceNew * (1 - discountFor(s.slug) / 100) * 100) / 100;
+const ourPrice = s => Math.round(s.raw.priceNew * (1 - marginAdjustmentFor(s.slug) / 100) * 100) / 100;
 
 function isBusiness(name) {
   const n = (name || '').toLowerCase();
@@ -303,12 +306,12 @@ function buildJson(s, imgLocal, price) {
   const segTxt = [termTxt, covTxt].filter(Boolean).join(' / ');
   const feats = bulletsFor(s);
   const desc = `<h2>${fullName}</h2>
-<p><strong>${lineCore}</strong> — genuine digital license with instant email delivery.</p>
+<p><strong>${lineCore}</strong> — digital license delivered by email within ~15 minutes after payment verification.</p>
 <h3>Key features</h3>
 <ul>
 ${feats.map(f => `  <li>${f}</li>`).join('\n')}
 </ul>
-<p>${displayName} is a genuine ${brandName} digital license at a fraction of retail pricing. Every order is delivered by email within minutes of payment, with secure PayPal checkout and real human support before and after purchase.</p>
+<p>${displayName} is offered as a digital ${brandName} license for the term, device coverage, and activation region shown on this page. Orders are processed through secure PayPal checkout, with support available before and after purchase.</p>
 <h3>License &amp; delivery</h3>
 <ul>
   <li><strong>License term:</strong> ${termTxt}</li>
@@ -318,7 +321,7 @@ ${feats.map(f => `  <li>${f}</li>`).join('\n')}
   <li><strong>Region:</strong> ${regionLabel(p.region)}</li>
 </ul>`;
   const shortDesc = `<p><strong>${displayName}</strong> — ${lineCore} digital license${segTxt ? ` for ${segTxt}` : ''}.</p>
-<p>License key and activation instructions are emailed within ~15 minutes of payment — one-time purchase for customers in the ${regionLabel(p.region)} region.</p>`;
+<p>License key and activation instructions are normally emailed within ~15 minutes after payment verification. This is one payment to Top Antivirus Sales for the license term and activation region shown; publisher account and subscription terms may apply.</p>`;
   return {
     name: fullName,
     sku: (raw.sku || '').replace(/^[*,\s]+/, '') || s.slug,
@@ -326,13 +329,13 @@ ${feats.map(f => `  <li>${f}</li>`).join('\n')}
     description: desc,
     shortDescription: shortDesc,
     price: price.toFixed(2),
-    regularPrice: raw.priceNew.toFixed(2),
+    regularPrice: null,
     salePrice: null,
-    onSale: true,
+    onSale: false,
     currency: 'USD',
     stockText: 'In stock',
     inStock: true,
-    images: [{ src: imgLocal, alt: `${fullName} — genuine software box`, width: 500, height: 500 }],
+    images: [{ src: imgLocal, alt: `${fullName} — digital product image`, width: 500, height: 500 }],
     categories: [s.brand, isBusiness(s.raw.name) ? 'business' : 'home-users'],
     tags: [slugify(p.line)],
     brands: [s.brand],

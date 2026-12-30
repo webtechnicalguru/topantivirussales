@@ -21,7 +21,8 @@ const orgLd = {
   '@type': 'Organization',
   name: 'Top Antivirus Sales',
   url: site + '/',
-  logo: ogImage,
+  logo: site + '/logo.png',
+  description: 'Independent online software license reseller serving customers in the United States and Canada.',
   email: 'contact@topantivirussales.com',
   telephone: '+1-844-966-7866',
   address: {
@@ -31,6 +32,24 @@ const orgLd = {
     addressRegion: 'OR',
     postalCode: '97065',
     addressCountry: 'US',
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'Canada' },
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    email: 'contact@topantivirussales.com',
+    telephone: '+1-844-966-7866',
+    availableLanguage: 'English',
+    areaServed: ['US', 'CA'],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
   },
   ...(social.length ? { sameAs: social } : {}),
 };
@@ -214,7 +233,9 @@ const footerCols = [
             for customers in the USA and Canada.
           </p>
           <address style="font-size:13px;margin-top:12px;font-style:normal;line-height:1.7">
-            202 Main Street<br />Wasco, OR 97065<br />United States
+            <strong>Business mailing address</strong><br />
+            202 Main Street<br />Wasco, OR 97065<br />United States<br />
+            <span style="color:var(--muted)">Online-only store — no walk-in sales or pickups.</span>
           </address>
           <p style="font-size:13px;margin-top:12px">
             <a href="mailto:contact@topantivirussales.com">contact@topantivirussales.com</a><br />
