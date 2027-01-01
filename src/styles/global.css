@@ -45,7 +45,7 @@ img { max-width: 100%; height: auto; }
 a { color: var(--brand-deep); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform: uppercase; }
-.wrap { width: 100%; padding: 0 var(--wrap-pad); }
+.wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding: 0 var(--wrap-pad); }
 
 /* ---------- announcement bar ---------- */
 .announce {
