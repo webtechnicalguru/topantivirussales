@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../../lib/catalog';
 import categories from '../../data/categories.json';
 
 export async function getStaticPaths() {
@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 
 const { cat } = Astro.props;
-const entries = await getCollection('products');
+const entries = await getVisibleProducts();
 const items = entries
   .filter(e => e.data.categories.includes(cat.slug))
   .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));

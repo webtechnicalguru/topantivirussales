@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../../lib/catalog';
 import { COUPON_CODE, COUPON_PERCENT } from './discount';
 
 export const prerender = false;
@@ -55,7 +55,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
     if (!requested.length) return new Response(JSON.stringify({ error: 'No items' }), { status: 400 });
 
-    const entries = await getCollection('products');
+    const entries = await getVisibleProducts();
     const lines: { name: string; sku: string; price: string; qty: number; slug: string }[] = [];
     for (const r of requested) {
       const entry = entries.find(e => e.id === r.slug);

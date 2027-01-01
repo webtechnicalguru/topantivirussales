@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../lib/catalog';
 import categories from '../data/categories.json';
 
-const products = (await getCollection('products'))
+const products = (await getVisibleProducts())
   .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }))
   .sort((a, b) => a.name.localeCompare(b.name));
 const catCounts = new Map<string, number>();

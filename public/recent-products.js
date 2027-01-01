@@ -7,6 +7,11 @@
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
   }
+  function visible(items) {
+    return items.filter(function (it) {
+      return !/bitdefender/i.test([(it && it.slug) || '', (it && it.name) || '', (it && it.url) || ''].join(' '));
+    });
+  }
 
   function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function money(n) { return '$' + parseFloat(n).toFixed(2); }
@@ -30,7 +35,7 @@
   }
 
   function render() {
-    var items = read().slice(0, 8);
+    var items = visible(read()).slice(0, 8);
     document.querySelectorAll('[data-recent-products]').forEach(function (el) {
       if (!items.length) return;
       el.innerHTML = items.map(card).join('');

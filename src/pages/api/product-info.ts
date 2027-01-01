@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../../lib/catalog';
 
 export const prerender = false;
 
 // Minimal public product info for the checkout "Buy Now" flow.
 export const GET: APIRoute = async ({ url }) => {
   const slug = url.searchParams.get('slug') || '';
-  const entries = await getCollection('products');
+  const entries = await getVisibleProducts();
   const e = entries.find(x => x.id === slug);
   if (!e) return new Response(JSON.stringify({ error: 'Not found' }), { status: 404 });
   const p = e.data;

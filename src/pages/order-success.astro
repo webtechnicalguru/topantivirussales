@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../lib/catalog';
 
-const all = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const all = (await getVisibleProducts()).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
 const crossSell = all.slice(0, 4);
 ---
 <Base title="Order Confirmed | Top Antivirus Sales" noindex={true}>

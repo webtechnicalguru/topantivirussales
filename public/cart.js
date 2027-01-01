@@ -9,6 +9,19 @@
     document.dispatchEvent(new CustomEvent('cart:changed'));
   }
 
+  function hiddenProduct(item) {
+    var s = [(item && item.slug) || '', (item && item.name) || '', (item && item.url) || ''].join(' ');
+    return /bitdefender/i.test(s);
+  }
+  function pruneStore(key) {
+    var v = read(key), changed = false;
+    Object.keys(v).forEach(function (k) {
+      if (/bitdefender/i.test(k) || hiddenProduct(v[k])) { delete v[k]; changed = true; }
+    });
+    if (changed) localStorage.setItem(key, JSON.stringify(v));
+  }
+  [CART, WISH, CMP].forEach(pruneStore);
+
   function snapshot(item) {
     return {
       slug: item.slug, name: item.name, price: item.price,
@@ -21,6 +34,7 @@
     cartGet: function () { return read(CART); },
     cartSet: function (c) { write(CART, c); },
     cartAdd: function (item) {
+      if (hiddenProduct(item)) return 0;
       var c = read(CART);
       var s = snapshot(item);
       if (c[item.slug]) c[item.slug].qty += item.qty || 1;
@@ -46,6 +60,7 @@
     // wishlist / compare: {slug: item}
     wishGet: function () { return read(WISH); },
     wishToggle: function (item) {
+      if (hiddenProduct(item)) return false;
       var w = read(WISH), s = snapshot(item);
       if (w[item.slug]) { delete w[item.slug]; write(WISH, w); return false; }
       w[item.slug] = s; write(WISH, w); return true;
@@ -56,6 +71,7 @@
 
     cmpGet: function () { return read(CMP); },
     cmpToggle: function (item) {
+      if (hiddenProduct(item)) return false;
       var c = read(CMP), s = snapshot(item);
       if (c[item.slug]) { delete c[item.slug]; write(CMP, c); return false; }
       if (Object.keys(c).length >= 4) return 'max';

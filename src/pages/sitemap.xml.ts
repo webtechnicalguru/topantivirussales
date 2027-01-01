@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../lib/catalog';
 import categories from '../data/categories.json';
 import pages from '../data/pages.json';
 import tags from '../data/tags.json';
@@ -14,7 +14,7 @@ function urlEntry(loc: string, lastmod?: string, priority = '0.6') {
 
 export const GET: APIRoute = async () => {
   const today = new Date().toISOString().slice(0, 10);
-  const products = (await getCollection('products')).map(e => ({ slug: e.id }));
+  const products = (await getVisibleProducts()).map(e => ({ slug: e.id }));
   const urls = [
     urlEntry('/', today, '1.0'),
     urlEntry('/shop/', today, '0.9'),

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import guides from '../../data/guides.json';
 import categories from '../../data/categories.json';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../../lib/catalog';
 
 export const prerender = false;
 
@@ -11,7 +11,7 @@ const today = new Date().toISOString().slice(0, 10);
 const published = guides.filter(x => !x.date || x.date <= today);
 const g = published.find(x => x.slug === Astro.params.slug);
 if (!g) Astro.response.status = 404;
-const allProducts = g ? (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data })) : [];
+const allProducts = g ? (await getVisibleProducts()).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data })) : [];
 const buyProducts = g ? (g.products || [])
   .map((s: string) => allProducts.find(p => p.slug === s))
   .filter(Boolean) : [];
@@ -94,7 +94,7 @@ const others = published.filter(x => x.slug !== g?.slug).slice(0, 8);
       </div>
       <div class="side-card">
         <h3>📦 Categories</h3>
-        {categories.filter(c => ['home-users', 'business'].includes(c.slug) || ['eset', 'norton', 'bitdefender', 'avast', 'avg', 'nordvpn', 'malwarebytes'].includes(c.slug)).map(c => (
+        {categories.filter(c => ['home-users', 'business'].includes(c.slug) || ['eset', 'norton', 'avast', 'avg', 'nordvpn', 'malwarebytes'].includes(c.slug)).map(c => (
           <a class="side-link" href={c.url}>{c.name}</a>
         ))}
       </div>

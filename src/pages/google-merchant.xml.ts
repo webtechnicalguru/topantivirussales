@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../lib/catalog';
 import categories from '../data/categories.json';
 import brands from '../data/brands.json';
 
@@ -53,7 +53,7 @@ function groupId(name: string, slug: string) {
 }
 
 export const GET: APIRoute = async () => {
-  const entries = await getCollection('products');
+  const entries = await getVisibleProducts();
   const feedEntries = entries.filter(e => shippingCountriesFor(activationRegionOf(e.data.description || '')).length > 0);
 
   // Group sibling variants by item_group_id and collect their image URLs so

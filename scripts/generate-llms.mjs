@@ -7,13 +7,19 @@ const categories = JSON.parse(fs.readFileSync('src/data/categories.json', 'utf8'
 const brands = JSON.parse(fs.readFileSync('src/data/brands.json', 'utf8'));
 const business = JSON.parse(fs.readFileSync('src/data/business.json', 'utf8'));
 
+const hiddenBrandSlugs = new Set(['bitdefender']);
+const isHiddenProduct = p => (p.brands || []).some(b => hiddenBrandSlugs.has(b))
+  || (p.categories || []).some(c => hiddenBrandSlugs.has(c))
+  || [...hiddenBrandSlugs].some(b => p.slug.startsWith(`${b}-`) || String(p.name || '').toLowerCase().startsWith(`${b} `));
+
 const products = fs.readdirSync(productDir)
   .filter(f => f.endsWith('.json'))
   .sort()
   .map(f => {
     const data = JSON.parse(fs.readFileSync(path.join(productDir, f), 'utf8'));
     return { slug: f.replace(/\.json$/, ''), ...data };
-  });
+  })
+  .filter(p => !isHiddenProduct(p));
 
 const decodeEntities = s => s
   .replace(/&amp;/g, '&')

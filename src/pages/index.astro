@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../lib/catalog';
 import categories from '../data/categories.json';
 import brands from '../data/brands.json';
 
-const products = (await getCollection('products')).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
+const products = (await getVisibleProducts()).map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
 
 // Deterministic pseudo-random order (FNV-1a hash of slug) so homepage
 // sections mix brands instead of listing alphabetically (all Avast first).
@@ -29,7 +29,7 @@ const totalProducts = products.length;
 const audienceCats = categories.filter(c => ['home-users', 'business'].includes(c.slug));
 const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.slug));
 ---
-<Base title="Buy Antivirus Online — Fast Key Delivery | Top Antivirus Sales" description="Digital antivirus license keys — ESET, Bitdefender, Norton, McAfee, Avast & more. Normally emailed within ~15 minutes after verification. USA & Canada.">
+<Base title="Buy Antivirus Online — Fast Key Delivery | Top Antivirus Sales" description="Digital antivirus license keys — ESET, Norton, McAfee, Avast, AVG & more. Normally emailed within ~15 minutes after verification. USA & Canada.">
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-grid">
@@ -38,7 +38,7 @@ const brandCats = categories.filter(c => !['home-users', 'business'].includes(c.
         <h1>Buy Antivirus Online.<br /><span class="grad">Fast Key Delivery.</span><br />Prices That Make Sense.</h1>
         <p class="lead">The simple way to buy antivirus online: digital licenses for the world's leading security brands — delivered to your inbox in minutes, not days.</p>
         <form class="hero-search" action="/shop/" method="get">
-          <input type="search" name="q" placeholder="Search Norton, AVG, McAfee, Bitdefender…" />
+          <input type="search" name="q" placeholder="Search Norton, AVG, McAfee, ESET…" />
           <button type="submit">Search</button>
         </form>
         <div class="hero-stats">

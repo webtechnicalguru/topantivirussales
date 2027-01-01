@@ -114,18 +114,6 @@
   "count": 8
  },
  {
-  "id": 1050,
-  "name": "Bitdefender Total Security",
-  "slug": "bitdefender-total-security",
-  "count": 8
- },
- {
-  "id": 1052,
-  "name": "Bitdefender Internet Security",
-  "slug": "bitdefender-internet-security",
-  "count": 8
- },
- {
   "id": 140,
   "name": "AVG Driver Updater",
   "slug": "avg-driver-updater",
@@ -135,12 +123,6 @@
   "id": 1031,
   "name": "Avg Security Suite",
   "slug": "avg-security-suite",
-  "count": 7
- },
- {
-  "id": 1042,
-  "name": "Bitdefender Antivirus Plus",
-  "slug": "bitdefender-antivirus-plus",
   "count": 7
  },
  {
@@ -159,12 +141,6 @@
   "id": 1038,
   "name": "Avg Ultimate",
   "slug": "avg-ultimate",
-  "count": 6
- },
- {
-  "id": 1055,
-  "name": "Bitdefender Small Office Security",
-  "slug": "bitdefender-small-office-security",
   "count": 6
  },
  {
@@ -192,12 +168,6 @@
   "count": 6
  },
  {
-  "id": 1179,
-  "name": "Bitdefender Antivirus Plus Multiplatform",
-  "slug": "bitdefender-antivirus-plus-multiplatform",
-  "count": 6
- },
- {
   "id": 352,
   "name": "Avast antivirus",
   "slug": "avast-antivirus",
@@ -213,12 +183,6 @@
   "id": 1025,
   "name": "Pc Protection Software",
   "slug": "pc-protection-software",
-  "count": 5
- },
- {
-  "id": 1043,
-  "name": "Bitdefender Usa",
-  "slug": "bitdefender-usa",
   "count": 5
  },
  {
@@ -249,24 +213,6 @@
   "id": 1017,
   "name": "Internet Security Suite",
   "slug": "internet-security-suite",
-  "count": 4
- },
- {
-  "id": 1046,
-  "name": "Bitdefender For Windows",
-  "slug": "bitdefender-for-windows",
-  "count": 4
- },
- {
-  "id": 1047,
-  "name": "Bitdefender Usa License",
-  "slug": "bitdefender-usa-license",
-  "count": 4
- },
- {
-  "id": 1051,
-  "name": "Bitdefender Antivirus",
-  "slug": "bitdefender-antivirus",
   "count": 4
  },
  {
@@ -348,12 +294,6 @@
   "count": 4
  },
  {
-  "id": 1178,
-  "name": "Bitdefender Total Security With Vpn",
-  "slug": "bitdefender-total-security-with-vpn",
-  "count": 4
- },
- {
   "id": 1186,
   "name": "Malwarebytes Premium Standard",
   "slug": "malwarebytes-premium-standard",
@@ -429,18 +369,6 @@
   "id": 1033,
   "name": "Multi Device Protection",
   "slug": "multi-device-protection",
-  "count": 3
- },
- {
-  "id": 1045,
-  "name": "Bitdefender 2025",
-  "slug": "bitdefender-2025",
-  "count": 3
- },
- {
-  "id": 1048,
-  "name": "Bitdefender Family Pack",
-  "slug": "bitdefender-family-pack",
   "count": 3
  },
  {
@@ -735,12 +663,6 @@
   "id": 1044,
   "name": "Malware Protection",
   "slug": "malware-protection",
-  "count": 2
- },
- {
-  "id": 1054,
-  "name": "Bitdefender For Business",
-  "slug": "bitdefender-for-business",
   "count": 2
  },
  {
@@ -1137,30 +1059,6 @@
   "id": 1176,
   "name": "Avast Ultimate For Android",
   "slug": "avast-ultimate-for-android",
-  "count": 2
- },
- {
-  "id": 1177,
-  "name": "Bitdefender Antivirus For Mac",
-  "slug": "bitdefender-antivirus-for-mac",
-  "count": 2
- },
- {
-  "id": 1180,
-  "name": "Bitdefender Total Security Family",
-  "slug": "bitdefender-total-security-family",
-  "count": 2
- },
- {
-  "id": 1182,
-  "name": "Bitdefender Premium Security Individual",
-  "slug": "bitdefender-premium-security-individual",
-  "count": 2
- },
- {
-  "id": 1183,
-  "name": "Bitdefender Premium Security Family",
-  "slug": "bitdefender-premium-security-family",
   "count": 2
  },
  {

@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../../lib/catalog';
 import categories from '../../data/categories.json';
 import business from '../../data/business.json';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('products');
+  const entries = await getVisibleProducts();
   return entries.map(e => ({
     params: { slug: e.id },
     props: { product: { slug: e.id, url: `/product/${e.id}/`, ...e.data } },
@@ -18,7 +18,7 @@ const cat = categories.find(c => p.categories.includes(c.slug) && !['home-users'
   || categories.find(c => p.categories.includes(c.slug));
 const img = p.images[0];
 
-const all = (await getCollection('products')).map(e => ({ slug: e.id, ...e.data }));
+const all = (await getVisibleProducts()).map(e => ({ slug: e.id, ...e.data }));
 const bySlug = new Map(all.map(x => [x.slug, x]));
 
 // Variant options sorted by a stable rank computed from each target product's

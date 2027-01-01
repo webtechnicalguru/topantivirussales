@@ -88,106 +88,6 @@
       "permanent": true
     },
     {
-      "source": "/product/bitdefender-antivirus-for-mac-1-year-1-mac-usa-canada",
-      "destination": "/product/bitdefender-antivirus-for-mac-1-year-1-mac",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-antivirus-for-mac-1-year-1-mac-usa-canada/",
-      "destination": "/product/bitdefender-antivirus-for-mac-1-year-1-mac",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-antivirus-for-mac-1-year-3-mac-usa-canada",
-      "destination": "/product/bitdefender-antivirus-for-mac-1-year-3-mac",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-antivirus-for-mac-1-year-3-mac-usa-canada/",
-      "destination": "/product/bitdefender-antivirus-for-mac-1-year-3-mac",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-antivirus-plus-1-year-1-pc-usa-canada",
-      "destination": "/product/bitdefender-antivirus-plus-1-year-1-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-antivirus-plus-1-year-1-pc-usa-canada/",
-      "destination": "/product/bitdefender-antivirus-plus-1-year-1-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-antivirus-plus-1-year-3-pc-usa-canada",
-      "destination": "/product/bitdefender-antivirus-plus-1-year-3-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-antivirus-plus-1-year-3-pc-usa-canada/",
-      "destination": "/product/bitdefender-antivirus-plus-1-year-3-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-family-pack-1-year-15-devices-usa-canada",
-      "destination": "/product/bitdefender-family-pack-1-year-15-devices",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-family-pack-1-year-15-devices-usa-canada/",
-      "destination": "/product/bitdefender-family-pack-1-year-15-devices",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-1-year-1-pc-usa-canada",
-      "destination": "/product/bitdefender-internet-security-1-year-1-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-1-year-1-pc-usa-canada/",
-      "destination": "/product/bitdefender-internet-security-1-year-1-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-1-year-3-pc-usa-canada",
-      "destination": "/product/bitdefender-internet-security-1-year-3-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-1-year-3-pc-usa-canada/",
-      "destination": "/product/bitdefender-internet-security-1-year-3-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-small-office-security-1-year-10-device-usa-canada",
-      "destination": "/product/bitdefender-small-office-security-1-year-10-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-small-office-security-1-year-10-device-usa-canada/",
-      "destination": "/product/bitdefender-small-office-security-1-year-10-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-small-office-security-1-year-5-device-usa-canada",
-      "destination": "/product/bitdefender-small-office-security-1-year-5-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-small-office-security-1-year-5-device-usa-canada/",
-      "destination": "/product/bitdefender-small-office-security-1-year-5-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-1-year-5-device-usa-canada",
-      "destination": "/product/bitdefender-total-security-1-year-5-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-1-year-5-device-usa-canada/",
-      "destination": "/product/bitdefender-total-security-1-year-5-device",
-      "permanent": true
-    },
-    {
       "source": "/product/eset-cyber-security-for-mac-1-year-1-mac-usa",
       "destination": "/product/eset-cyber-security-for-mac-1-year-1-mac",
       "permanent": true
@@ -418,46 +318,6 @@
       "permanent": true
     },
     {
-      "source": "/product/bitdefender-family-pack-2-years-15-devices-usa-canada",
-      "destination": "/product/bitdefender-family-pack-2-years-15-devices",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-family-pack-2-years-15-devices-usa-canada/",
-      "destination": "/product/bitdefender-family-pack-2-years-15-devices",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-2-years-3-pc-usa-canada",
-      "destination": "/product/bitdefender-internet-security-2-years-3-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-2-years-3-pc-usa-canada/",
-      "destination": "/product/bitdefender-internet-security-2-years-3-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-2-years-5-pc-usa-canada",
-      "destination": "/product/bitdefender-internet-security-2-years-5-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-internet-security-2-years-5-pc-usa-canada/",
-      "destination": "/product/bitdefender-internet-security-2-years-5-pc",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-2-years-5-device-usa-canada",
-      "destination": "/product/bitdefender-total-security-2-years-5-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-2-years-5-device-usa-canada/",
-      "destination": "/product/bitdefender-total-security-2-years-5-device",
-      "permanent": true
-    },
-    {
       "source": "/product/mcafee-total-protection-1-year-1-device-usa",
       "destination": "/product/mcafee-total-protection-1-year-1-device",
       "permanent": true
@@ -645,26 +505,6 @@
     {
       "source": "/product/avast-secureline-vpn-2-years-10-devices/",
       "destination": "/product/avast-premium-vpn-2-years-10-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-individual-1-year-5-device",
-      "destination": "/product/bitdefender-total-security-1-year-5-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-individual-1-year-5-device/",
-      "destination": "/product/bitdefender-total-security-1-year-5-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-individual-2-year-5-device",
-      "destination": "/product/bitdefender-total-security-2-years-5-device",
-      "permanent": true
-    },
-    {
-      "source": "/product/bitdefender-total-security-individual-2-year-5-device/",
-      "destination": "/product/bitdefender-total-security-2-years-5-device",
       "permanent": true
     },
     {

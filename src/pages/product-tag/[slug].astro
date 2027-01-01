@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
+import { getVisibleProducts } from '../../lib/catalog';
 import tags from '../../data/tags.json';
 
 export async function getStaticPaths() {
@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 
 const { tag } = Astro.props;
-const items = (await getCollection('products'))
+const items = (await getVisibleProducts())
   .filter(e => e.data.tags.includes(tag.slug))
   .map(e => ({ slug: e.id, url: `/product/${e.id}/`, ...e.data }));
 const site = 'https://www.topantivirussales.com';

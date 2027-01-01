@@ -7,7 +7,7 @@ by email, normally within ~15 minutes after payment verification. Secure PayPal
 checkout. Fixed-term and perpetual licenses are sold for a single payment to
 this store; we do not automatically renew or rebill customers. Some publishers
 may require account registration or auto-renewal enrollment when a prepaid key
-is redeemed. 301 products across 29 brands.
+is redeemed. 250 products across 28 brands.
 
 ## Key facts
 
@@ -20,14 +20,14 @@ is redeemed. 301 products across 29 brands.
 - Payment: PayPal
 - Delivery: digital license key and activation instructions by email, normally within ~15 minutes after payment verification
 - Refunds: 30 days for eligible unactivated licenses
-- Catalog: 301 products, 29 brands, split into Home Users and Business categories
+- Catalog: 250 products, 28 brands, split into Home Users and Business categories
 
 ## Shop
 
 - All products: https://www.topantivirussales.com/shop/
 - Home user licenses: https://www.topantivirussales.com/product-category/home-users/
 - Business licenses: https://www.topantivirussales.com/product-category/business/
-- Brands include: Bitdefender, ESET, Avast, AVG, Mcafee, Watchdog, Norton, Malwarebytes, Microsoft, Webroot, Panda Dome, Trend Micro, Iolo, Acronis, AOMEI, NordVPN, CCleaner, HitmanPro, LifeLock, Skylum, Kofax, Parallels, Trustport, Vipre, HMA Vpn, EaseUS, F-Secure, Heimdal, Nero
+- Brands include: ESET, Avast, AVG, Mcafee, Watchdog, Norton, Malwarebytes, Microsoft, Webroot, Panda Dome, Trend Micro, Iolo, Acronis, AOMEI, NordVPN, CCleaner, HitmanPro, LifeLock, Skylum, Kofax, Parallels, Trustport, Vipre, HMA Vpn, EaseUS, F-Secure, Heimdal, Nero
 - FAQs: https://www.topantivirussales.com/faqs/
 - Buying guides & comparisons: https://www.topantivirussales.com/guides/
 - How digital delivery works: https://www.topantivirussales.com/how-digital-delivery-works/

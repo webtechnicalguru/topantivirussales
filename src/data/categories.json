@@ -4,7 +4,7 @@
     "name": "Home Users",
     "slug": "home-users",
     "url": "/product-category/home-users/",
-    "count": 277,
+    "count": 232,
     "description": "<p>Browse consumer software licenses for Windows, Mac, Android and iOS. The catalog includes antivirus, VPN, backup, cleanup, privacy, photo, PDF, virtualization and utility software from multiple publishers.</p><p>Each product page states the license term, device or user limit, operating-system coverage, activation region, price and delivery method before checkout. Delivery is digital after payment verification; activation eligibility varies by product, so review the region line on the individual listing.</p>",
     "faqs": [
       {
@@ -38,8 +38,8 @@
     "name": "Business",
     "slug": "business",
     "url": "/product-category/business/",
-    "count": 24,
-    "description": "<p>Compare business antivirus and endpoint-security licenses for small offices, agencies and remote teams. The business catalog includes Avast Essential Business Security, AVG AntiVirus Business, Bitdefender Small Office Security, ESET Protect Entry, ESET Small Business Security, Norton Small Business Premium and Windows Professional licenses.</p><p>Seat ranges, device limits, license terms and activation regions differ by product. Review the exact business edition and user count on each listing before purchase; digital license details are delivered by email after payment verification.</p>",
+    "count": 18,
+    "description": "<p>Compare business antivirus and endpoint-security licenses for small offices, agencies and remote teams. The business catalog includes Avast Essential Business Security, AVG AntiVirus Business, ESET Protect Entry, ESET Small Business Security, Norton Small Business Premium and Windows Professional licenses.</p><p>Seat ranges, device limits, license terms and activation regions differ by product. Review the exact business edition and user count on each listing before purchase; digital license details are delivered by email after payment verification.</p>",
     "faqs": [
       {
         "q": "Is it safe to buy business software online?",
@@ -56,40 +56,6 @@
       {
         "q": "How do I choose the right plan for my devices?",
         "a": "Count every internet-connected device first — PCs, Macs, phones and tablets. Single-device licenses suit one computer; 3–5 device plans fit couples and small families; 10-device or unlimited plans cover large households and home offices. Our <a href=\"/guides/antivirus-for-multiple-devices/\">device-count guide</a> walks through the math."
-      },
-      {
-        "q": "What is your refund policy?",
-        "a": "We offer a 30-day refund window for licenses that are unused, unactivated and unredeemed. If a key doesn't work or you ordered the wrong plan, contact us with your order number and we'll make it right — typically by replacement or refund to your original payment method."
-      },
-      {
-        "q": "How long does delivery take?",
-        "a": "Digital delivery is fast — license keys are emailed normally within approximately 15 minutes after payment verification; orders requiring additional verification can take longer. Check your spam/junk folder if it doesn't arrive, and add contact@topantivirussales.com to your contacts for future orders."
-      }
-    ]
-  },
-  {
-    "id": 74,
-    "name": "Bitdefender",
-    "slug": "bitdefender",
-    "url": "/product-category/bitdefender/",
-    "count": 51,
-    "description": "<p>Shop Bitdefender consumer and small-business licenses, including Antivirus Plus, Internet Security, Total Security, Premium Security, Family Pack, Antivirus for Mac, Mobile Security, SecurePass, Premium VPN and Small Office Security.</p><p>Feature bundles differ by plan: some include a limited or unlimited VPN, password management, parental controls, scam protection or multi-platform coverage. Check the exact edition, device count, term and activation region on the product page before ordering.</p>",
-    "faqs": [
-      {
-        "q": "Is it safe to buy Bitdefender online?",
-        "a": "Top Antivirus Sales is an independent reseller, not the software manufacturer. Each listing states the license term, device limit, delivery method and activation region before checkout. Licenses are supplied for activation through the publisher's official software, portal or account system; we do not sell keygens or cracked installers. If an eligible license cannot be activated, our published refund policy explains how to request help or a refund."
-      },
-      {
-        "q": "How do I activate my Bitdefender license after purchase?",
-        "a": "Your license key and activation instructions are normally emailed within about 15 minutes after payment verification. Install the official software from the publisher's website or follow the activation instructions provided with your order. Activation steps vary by product and publisher."
-      },
-      {
-        "q": "Does this work in the USA and Canada?",
-        "a": "Activation eligibility varies by product. This store primarily serves customers in the United States and Canada, but some listings are USA-only, Canada-only, worldwide, or intended for another region. The exact activation region is displayed on each product page before checkout; review it before ordering."
-      },
-      {
-        "q": "How many devices does a Bitdefender license cover?",
-        "a": "It depends on the specific plan — Bitdefender licenses on this site range from single-device options to multi-device and unlimited-device plans. Check the \"Coverage\" line on each product page, or filter by device count when comparing options. Multi-device plans are usually the best value for households."
       },
       {
         "q": "What is your refund policy?",
