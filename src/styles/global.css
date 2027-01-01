@@ -787,7 +787,18 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: .01em; text-transform
 .content-body th { background: #f6f8f0; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
 .content-body blockquote { border-left: 3px solid var(--brand); margin: 16px 0; padding: 4px 18px; color: var(--muted); }
 .content-body ul,.content-body ol { padding-left: 22px; }
-.content-body a { font-weight: 600; }
+.content-body a {
+  color: var(--brand-deep); font-weight: 600;
+  text-decoration: underline; text-decoration-color: rgba(76,122,23,.35);
+  text-underline-offset: 3px;
+}
+.content-body a:hover { color: var(--brand-dark); text-decoration-color: var(--brand-dark); }
+.content-body a.product-link,
+.content-body a[href^="/product/"] {
+  color: #2f6fbd; text-decoration-color: rgba(47,111,189,.35);
+}
+.content-body a.product-link:hover,
+.content-body a[href^="/product/"]:hover { color: #245a9d; text-decoration-color: #245a9d; }
 .content-body hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 .content-body .btn,.content-body .button,.content-body a.button {
   display: inline-block; background: var(--brand); color: #fff !important;

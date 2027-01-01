@@ -42,7 +42,7 @@ const others = published.filter(x => x.slug !== g?.slug).slice(0, 8);
       <div class="content-card content-body">
         <h1>{g.title}</h1>
         <p class="guide-meta-line">{g.date} · {g.readTime} · By Top Antivirus Sales</p>
-        {g.image && <img src={g.image} alt={g.title} style="width:100%;border-radius:8px;margin:4px 0 18px" loading="eager" />}
+        {g.image && <img class="guide-hero" src={g.image} alt={g.title} loading="eager" />}
         <Fragment set:html={g.content} />
       </div>
       {buyProducts.length > 0 && (
@@ -113,6 +113,10 @@ const others = published.filter(x => x.slug !== g?.slug).slice(0, 8);
 )}
 
 <style>
+  .guide-hero {
+    width: 100%; height: clamp(170px, 24vw, 280px); object-fit: cover;
+    border-radius: 8px; margin: 4px 0 18px; display: block;
+  }
   .guide-meta-line { color: #888; font-size: 13px; margin: -8px 0 20px; }
   .guide-list { display: flex; flex-direction: column; gap: 12px; }
   .guide-item {
