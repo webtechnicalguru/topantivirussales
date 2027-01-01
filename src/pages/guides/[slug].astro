@@ -76,10 +76,21 @@ const others = published.filter(x => x.slug !== g?.slug).slice(0, 8);
       </div>
     </article>
     <aside class="content-side">
+      <div class="side-card side-card-green">
+        <h3>Talk to a Specialist</h3>
+        <p>Not sure which license fits — or stuck with activation?</p>
+        <a class="side-btn" href="tel:+18449667866">Call (844) 966-7866</a>
+      </div>
       <div class="side-card">
         <h3>🛒 Shop Licenses</h3>
         <p>Digital licenses — fast email delivery, secure PayPal checkout.</p>
         <a class="side-btn" href="/shop/">Shop All Products</a>
+      </div>
+      <div class="side-card">
+        <h3>Related Guides</h3>
+        {others.slice(0, 4).map(o => (
+          <a class="side-link" href={`/guides/${o.slug}/`}>{o.title}</a>
+        ))}
       </div>
       <div class="side-card">
         <h3>📦 Categories</h3>

@@ -166,6 +166,7 @@ const footerCols = [
       <nav class="main-nav">
         <a href="/" class={path === '/' ? 'active' : ''}>Home</a>
         <a href="/shop/" class={path.startsWith('/shop') || path.startsWith('/product') ? 'active' : ''}>Shop</a>
+        <a href="/guides/" class={path.startsWith('/guides') ? 'active' : ''}>Guides</a>
         <details class="nav-drop">
           <summary>Brands</summary>
           <div class="drop">
@@ -200,6 +201,7 @@ const footerCols = [
     <nav class="mobile-nav" id="mobile-nav">
       <a href="/">Home</a>
       <a href="/shop/">Shop All Products</a>
+      <a href="/guides/">Buying Guides</a>
       <details class="mnav-drop">
         <summary>Shop by Brand</summary>
         <div class="mnav-sub">
