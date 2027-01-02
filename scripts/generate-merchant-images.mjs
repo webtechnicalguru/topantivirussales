@@ -40,8 +40,7 @@ for (const [src, input] of [...sources].sort()) {
   try {
     const inputBuffer = fs.readFileSync(input);
     const hash = crypto.createHash('sha256').update(inputBuffer).digest('hex').slice(0, 12);
-    const base = path.basename(src).replace(/\.[^.]+$/, '').replace(/[^a-z0-9-]+/gi, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').toLowerCase();
-    const out = `/uploads/merchant/${base}-${hash}.jpg`;
+    const out = `/uploads/merchant/${hash}.jpg`;
     const output = path.join('public', out);
     if (!fs.existsSync(output)) {
       await sharp(inputBuffer)
