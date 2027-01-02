@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const site = 'https://www.topantivirussales.com';
+const rows = [
+  { brand: 'AVG', product: 'Internet Security', devices: 1, entry: 39.99, reference: 79.99, currency: 'USD', checked: '2027-01-01', guide: '/guides/avg-internet-security-price/', source: 'https://www.avg.com/en-us/internet-security', note: 'Official first-year and stated renewal prices' },
+  { brand: 'AVG', product: 'Internet Security', devices: 10, entry: 59.99, reference: 109.99, currency: 'USD', checked: '2027-01-01', guide: '/guides/avg-internet-security-price/', source: 'https://www.avg.com/en-us/internet-security', note: 'Official first-year and stated renewal prices' },
+  { brand: 'AVG', product: 'Ultimate', devices: 10, entry: 59.88, reference: 149.99, currency: 'USD', checked: '2027-01-01', guide: '/guides/avg-internet-security-price/', source: 'https://www.avg.com/en-us/internet-security', note: 'Bundle first-year and stated renewal prices' },
+  { brand: 'Avast', product: 'Premium Security 1+1', devices: 2, entry: 49.08, reference: 79.99, currency: 'USD', checked: '2026-12-28', guide: '/guides/avast-premium-security-price/', source: 'https://www.avast.com/en-us/premium-security', note: 'One desktop plus one mobile device' },
+  { brand: 'Avast', product: 'Premium Security', devices: 10, entry: 69.48, reference: 109.99, currency: 'USD', checked: '2026-12-28', guide: '/guides/avast-premium-security-price/', source: 'https://www.avast.com/en-us/premium-security', note: 'Official first-year and stated renewal prices' },
+  { brand: 'Bitdefender', product: 'Total Security Individual', devices: 5, entry: 59.99, reference: 109.99, currency: 'USD', checked: '2026-12-27', guide: '/guides/bitdefender-total-security-price/', source: 'https://www.bitdefender.com/en-us/consumer/total-security', note: 'First-year promotion versus regular annual price' },
+  { brand: 'Bitdefender', product: 'Total Security Family', devices: 25, entry: 79.99, reference: 139.99, currency: 'USD', checked: '2026-12-27', guide: '/guides/bitdefender-total-security-price/', source: 'https://www.bitdefender.com/en-us/consumer/total-security', note: 'Five members, first-year promotion versus regular annual price' },
+  { brand: 'Malwarebytes', product: 'Premium Ultimate', devices: 3, entry: 139.99, reference: 279.99, currency: 'USD', checked: '2026-12-29', guide: '/guides/malwarebytes-premium-price/', source: 'https://www.malwarebytes.com/windows', note: 'First-year offer versus stated regular price' },
+  { brand: 'McAfee', product: 'McAfee+ Essential / Total Protection', devices: 5, entry: 39.99, reference: 119.99, currency: 'USD', checked: '2026-12-26', guide: '/guides/mcafee-total-protection-price/', source: 'https://www.mcafee.com/en-us/antivirus/mcafee-total-protection.html', note: 'Promoted first term versus higher comparison price' },
+  { brand: 'Norton', product: 'Norton 360 Deluxe Canada', devices: 5, entry: 49.99, reference: 124.99, currency: 'CAD', checked: '2027-01-02', guide: '/guides/norton-360-canada/', source: 'https://ca.norton.com/products/norton-360-deluxe', note: 'Canadian first-year promotion versus renewal-reference price' },
+  { brand: 'Trend Micro', product: 'Maximum Security', devices: 5, entry: 74.95, reference: 104.95, currency: 'USD', checked: '2026-12-30', guide: '/guides/trend-micro-price/', source: 'https://helpcenter.trendlife.com/en-us/article/tmka-14396', note: 'Product-page price versus crossed-out reference price' },
+  { brand: 'Trend Micro', product: 'Premium Security Suite', devices: 10, entry: 109.95, reference: 154.95, currency: 'USD', checked: '2026-12-30', guide: '/guides/trend-micro-price/', source: 'https://helpcenter.trendlife.com/en-us/article/tmka-14396', note: 'Product-page price versus crossed-out reference price' },
+].map(row => ({
+  ...row,
+  increase: ((row.reference - row.entry) / row.entry) * 100,
+  threeYearEstimate: row.entry + row.reference * 2,
+}));
+const averageIncrease = rows.reduce((sum, row) => sum + row.increase, 0) / rows.length;
+const highest = rows.reduce((max, row) => row.increase > max.increase ? row : max, rows[0]);
+function money(value: number, currency: string) {
+  return new Intl.NumberFormat(currency === 'CAD' ? 'en-CA' : 'en-US', { style: 'currency', currency }).format(value);
+}
+function dateLabel(date: string) {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+}
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Antivirus Renewal Price Index',
+  url: `${site}/resources/antivirus-renewal-price-index/`,
+  description: 'Manual snapshots of first-year antivirus promotional prices compared with stated renewal, regular, or reference prices.',
+  temporalCoverage: '2026-12-26/2027-01-02',
+  measurementTechnique: 'Manual review of official product and checkout pricing, documented in linked brand pricing guides.',
+  creator: { '@type': 'Organization', name: 'Top Antivirus Sales', url: site + '/' },
+  license: 'https://www.topantivirussales.com/terms-and-conditions/',
+};
+---
+<Base title="Antivirus Renewal Price Index 2027 | Top Antivirus Sales" description="Compare antivirus first-year promotional prices with renewal or reference prices for Norton, McAfee, Bitdefender, Avast, AVG, Trend Micro, and Malwarebytes.">
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / <span>Renewal Price Index</span></nav>
+  <div class="page-head">
+    <h1>Antivirus Renewal Price Index</h1>
+    <p class="sub">Manual pricing snapshots showing how first-year antivirus promotions compare with the higher renewal, regular, or reference prices displayed by publishers.</p>
+  </div>
+  <div class="content-layout">
+    <article class="content-main">
+      <div class="stats-row">
+        <div class="stat-card"><span>Plans tracked</span><strong>{rows.length}</strong></div>
+        <div class="stat-card"><span>Average price gap</span><strong>+{averageIncrease.toFixed(0)}%</strong></div>
+        <div class="stat-card"><span>Largest observed gap</span><strong>+{highest.increase.toFixed(0)}%</strong><small>{highest.brand}</small></div>
+      </div>
+
+      <div class="content-card content-body">
+        <h2>Current index</h2>
+        <p class="index-note"><strong>Last updated:</strong> January 3, 2027. These are dated manual snapshots, not live prices. “Reference/renewal” means the higher ongoing, regular, renewal, or comparison price identified in the linked guide; it is not a guaranteed future charge.</p>
+        <div class="table-wrap">
+          <table class="index-table">
+            <thead>
+              <tr>
+                <th>Brand / plan</th>
+                <th>Devices</th>
+                <th>First-term price</th>
+                <th>Reference/renewal</th>
+                <th>Gap</th>
+                <th>Modeled 3-year cost</th>
+                <th>Checked</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(row => (
+                <tr>
+                  <td><strong>{row.brand}</strong><br /><span>{row.product}</span></td>
+                  <td>{row.devices}</td>
+                  <td>{money(row.entry, row.currency)}</td>
+                  <td>{money(row.reference, row.currency)}</td>
+                  <td><span class={row.increase >= 100 ? 'gap high' : row.increase >= 60 ? 'gap medium' : 'gap'}>+{row.increase.toFixed(0)}%</span></td>
+                  <td><strong>{money(row.threeYearEstimate, row.currency)}</strong><br /><small>{money(row.threeYearEstimate / row.devices / 3, row.currency)} per covered device/year</small></td>
+                  <td>{dateLabel(row.checked)}</td>
+                  <td><a href={row.guide}>Pricing guide</a> · <a href={row.source} target="_blank" rel="noopener noreferrer">Official source</a><br /><small>{row.note}</small></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p><small>The modeled three-year cost assumes one first-term year followed by two years at the displayed reference/renewal price, before tax and future price changes. It is a budgeting model, not a quote.</small></p>
+      </div>
+
+      <div class="content-card content-body" style="margin-top:18px">
+        <h2>How to use this index</h2>
+        <p>The promotional price is useful only for year one. For a realistic budget, multiply the reference or renewal price by the later years. For example, a plan at $39.99 for year one and $119.99 thereafter has a simple three-year pre-tax estimate of $279.97 — not three times $39.99.</p>
+        <p>Do not compare USD and CAD rows directly. Norton's Canadian row is included because regional pricing and renewal references can differ even when the product name is similar.</p>
+        <h3>Methodology</h3>
+        <ul>
+          <li>We include only rows where both an entry price and a higher renewal, regular, or reference price were documented in our brand pricing research.</li>
+          <li>Prices are manually checked snapshots from official pages or documented checkout flows; promotions and plan names can change.</li>
+          <li>Crossed-out reference prices are labeled as reference prices because publishers do not always guarantee them as future renewal charges.</li>
+          <li>Rows are not normalized by features. A more expensive suite may include a VPN, identity monitoring, cloud backup, or other tools.</li>
+          <li>Taxes, currency conversion, cash-back offers, retail discounts, and cancellation refunds are excluded.</li>
+        </ul>
+        <h3>Calculate your own cost</h3>
+        <p>Use the <a href="/resources/antivirus-cost-calculator/">cost-per-device calculator</a> to convert any offer into a multi-year total and per-device cost.</p>
+        <h3>Suggested citation</h3>
+        <div class="citation-box">
+          <code>Top Antivirus Sales. “Antivirus Renewal Price Index.” Last updated January 3, 2027. https://www.topantivirussales.com/resources/antivirus-renewal-price-index/</code>
+        </div>
+      </div>
+    </article>
+    <aside class="content-side">
+      <div class="side-card side-card-green">
+        <h3>Run your own numbers</h3>
+        <p>Enter any promotional and renewal price to see the real multi-year cost.</p>
+        <a class="side-btn" href="/resources/antivirus-cost-calculator/">Open calculator</a>
+      </div>
+      <div class="side-card">
+        <h3>Detailed price guides</h3>
+        <a class="side-link" href="/guides/norton-360-canada/">Norton 360 Canada price</a>
+        <a class="side-link" href="/guides/bitdefender-total-security-price/">Bitdefender Total Security price</a>
+        <a class="side-link" href="/guides/mcafee-total-protection-price/">McAfee Total Protection price</a>
+        <a class="side-link" href="/guides/avast-premium-security-price/">Avast Premium Security price</a>
+      </div>
+    </aside>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<style>
+  .stats-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+  .stat-card { padding: 19px; background: #fff; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow-sm); }
+  .stat-card span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .stat-card strong { display: block; font-size: 30px; color: var(--brand-dark); margin-top: 5px; }
+  .stat-card small { color: var(--muted); font-size: 12px; }
+  .index-note { padding: 13px 14px; border-left: 4px solid var(--brand); background: #f8faf4; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+  .table-wrap { overflow-x: auto; }
+  .index-table { min-width: 850px; }
+  .index-table th { white-space: nowrap; }
+  .index-table td span { color: var(--muted); font-size: 12px; }
+  .index-table small { color: var(--muted); line-height: 1.35; display: inline-block; margin-top: 3px; }
+  .gap { display: inline-block; padding: 4px 8px; border-radius: 999px; font-weight: 800; font-size: 12px; background: #edf4e4; color: #4c741e; }
+  .gap.medium { background: #fff3d6; color: #8a5600; }
+  .gap.high { background: #ffe4e0; color: #a43222; }
+  .citation-box { padding: 14px; border-radius: 10px; background: #f6f7f9; border: 1px solid var(--line); overflow-x: auto; }
+  .citation-box code { font-size: 13px; white-space: nowrap; }
+  @media (max-width: 760px) { .stats-row { grid-template-columns: 1fr; } }
+</style>

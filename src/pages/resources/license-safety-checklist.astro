@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const checks = [
+  { id: 'legal-operator', label: 'The seller clearly identifies the legal business operator and contact details', weight: 2 },
+  { id: 'exact-product', label: 'The exact product name, device count, term, platform, and region are stated before checkout', weight: 2 },
+  { id: 'official-activation', label: 'The license activates through the publisher’s official installer, account, or activation server', weight: 3 },
+  { id: 'payment-protection', label: 'Payment is made through a method with meaningful buyer protection', weight: 2 },
+  { id: 'refund-policy', label: 'A readable refund and replacement policy exists before purchase', weight: 2 },
+  { id: 'no-shared-account', label: 'You are not being sold someone else’s account login or a shared subscription seat', weight: 3 },
+  { id: 'no-remote-access', label: 'The seller does not ask for remote access to your computer merely to activate a license', weight: 2 },
+  { id: 'plausible-price', label: 'The discount is plausible and not an impossible “lifetime” offer for a subscription product', weight: 2 },
+  { id: 'publisher-support', label: 'The seller explains what happens if publisher activation or validation fails', weight: 1 },
+  { id: 'tax-and-renewal', label: 'Renewal behavior, auto-renewal, tax, and currency are clear before payment', weight: 1 },
+];
+const totalWeight = checks.reduce((sum, item) => sum + item.weight, 0);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Check Whether a Cheap Antivirus License Is Safe',
+  description: 'A practical checklist for evaluating license sellers, activation methods, refund protection, and common software-key warning signs.',
+  totalTime: 'PT5M',
+  step: checks.map((item, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: item.label,
+  })),
+};
+---
+<Base title="Antivirus License Safety Checklist | Top Antivirus Sales" description="Use this interactive checklist before buying a cheap antivirus license key online. Check seller transparency, activation, payment protection, and renewal red flags.">
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / <span>License safety checklist</span></nav>
+  <div class="page-head">
+    <h1>Antivirus License Safety Checklist</h1>
+    <p class="sub">Cheap license keys can be legitimate fixed-term retail inventory — or worthless, shared, region-locked, or impossible to activate. Check these warning signs before paying.</p>
+  </div>
+  <div class="content-layout">
+    <article class="content-main">
+      <div class="check-shell">
+        <div class="score-panel">
+          <span>Safety score</span>
+          <strong id="score">0/{totalWeight}</strong>
+          <p id="scoreText">Answer the checklist to evaluate the offer. No information is transmitted or stored.</p>
+        </div>
+        <div class="check-list">
+          {checks.map(item => (
+            <label class="check-item" for={item.id}>
+              <input id={item.id} type="checkbox" data-weight={item.weight} />
+              <span>{item.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="content-card content-body" style="margin-top:18px">
+        <h2>Why these checks matter</h2>
+        <h3>Official activation is the dividing line</h3>
+        <p>A legitimate license key should activate through the software publisher's normal licensing system. That may be an installer activation screen, publisher account, or official redemption portal. If the seller instead asks you to sign in to someone else's account, use a modified installer, disable security software, or allow remote access “for activation,” treat that as a serious warning sign.</p>
+        <h3>“Lifetime” antivirus is usually not lifetime</h3>
+        <p>Most mainstream consumer antivirus products are subscription or fixed-term licenses. A cheap “lifetime” key may be a misused volume license, a shared account, a region-specific key, a stolen key, or simply a license that stops validating later. Compare the exact license term rather than relying on marketplace wording.</p>
+        <h3>Device count and region can change the value</h3>
+        <p>A low price is not comparable unless the product tier, device count, term, supported platforms, and activation region match. A one-device key is not equivalent to a ten-device family plan, and a regional license may fail outside its intended market.</p>
+        <h3>Use reversible payment methods</h3>
+        <p>Irreversible payment methods leave little recourse if the key never arrives or fails validation. PayPal, credit cards, and other protected methods are generally safer than wire transfers, cryptocurrency, gift cards, or direct bank transfers.</p>
+        <h2>What to do after purchase</h2>
+        <ul>
+          <li>Download the software only from the publisher's official website or documented installer source.</li>
+          <li>Activate promptly and keep the order email, license details, and payment receipt.</li>
+          <li>Check the displayed subscription or license expiry inside the publisher account or application.</li>
+          <li>If activation fails, contact the seller promptly with the exact error code and screenshot.</li>
+          <li>Never give a seller remote control of your computer unless you independently trust and understand why it is required.</li>
+        </ul>
+      </div>
+    </article>
+    <aside class="content-side">
+      <div class="side-card side-card-green">
+        <h3>Our verification approach</h3>
+        <p>See how Top Antivirus Sales evaluates suppliers, license terms, activation behavior, and support responsibilities.</p>
+        <a class="side-btn" href="/supplier-verification/">Supplier verification</a>
+      </div>
+      <div class="side-card">
+        <h3>Related resources</h3>
+        <a class="side-link" href="/resources/antivirus-cost-calculator/">Cost-per-device calculator</a>
+        <a class="side-link" href="/resources/antivirus-renewal-price-index/">Renewal Price Index</a>
+        <a class="side-link" href="/product-purchase-license-disclosure/">License purchase disclosure</a>
+        <a class="side-link" href="/how-digital-delivery-works/">How digital delivery works</a>
+      </div>
+    </aside>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<script is:inline>
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.check-item input[type="checkbox"]'));
+    var total = boxes.reduce(function (sum, box) { return sum + Number(box.dataset.weight || 0); }, 0);
+    function update() {
+      var score = boxes.reduce(function (sum, box) { return sum + (box.checked ? Number(box.dataset.weight || 0) : 0); }, 0);
+      document.getElementById('score').textContent = score + '/' + total;
+      var text = 'Some important checks are missing. Verify the exact license terms before paying.';
+      if (score >= total) text = 'All basic checks passed. Still verify the final checkout total, region, and activation result promptly.';
+      else if (score >= total * 0.75) text = 'Mostly positive, but the missing checks may materially affect value or activation risk.';
+      else if (score >= total * 0.45) text = 'Mixed signals. Do not rely on a low price until the missing items are resolved.';
+      else if (score > 0) text = 'High risk. Missing operator, activation, payment, or license details are significant warning signs.';
+      document.getElementById('scoreText').textContent = text;
+    }
+    boxes.forEach(function (box) { box.addEventListener('change', update); });
+  })();
+</script>
+
+<style>
+  .check-shell { display: grid; grid-template-columns: 270px minmax(0,1fr); gap: 18px; }
+  .score-panel, .check-list { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); }
+  .score-panel { padding: 24px; align-self: start; position: sticky; top: 110px; background: linear-gradient(180deg,#f8fbf2,#fff); }
+  .score-panel span { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .score-panel strong { display: block; font-size: 42px; color: var(--brand-dark); margin: 7px 0; }
+  .score-panel p { color: var(--ink-2); font-size: 14px; line-height: 1.55; margin: 0; }
+  .check-list { padding: 10px; }
+  .check-item { display: flex; gap: 13px; align-items: flex-start; padding: 15px 14px; border-bottom: 1px solid var(--line); cursor: pointer; border-radius: 9px; }
+  .check-item:last-child { border-bottom: 0; }
+  .check-item:hover { background: #f8faf4; }
+  .check-item input { width: 19px; height: 19px; accent-color: var(--brand); flex: 0 0 auto; margin-top: 1px; }
+  .check-item span { font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 800px) { .check-shell { grid-template-columns: 1fr; } .score-panel { position: static; } }
+</style>

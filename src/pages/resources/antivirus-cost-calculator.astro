@@ -1,0 +1,211 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const site = 'https://www.topantivirussales.com';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Antivirus Cost-per-Device Calculator',
+  url: `${site}/resources/antivirus-cost-calculator/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web browser',
+  description: 'Calculate the multi-year cost and cost per protected device for antivirus subscriptions with introductory and renewal pricing.',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  creator: { '@type': 'Organization', name: 'Top Antivirus Sales', url: site + '/' },
+};
+---
+<Base title="Antivirus Cost-per-Device Calculator | Top Antivirus Sales" description="Calculate the real multi-year cost of antivirus software, including renewal increases, unused devices, and cost per device per year.">
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / <span>Cost calculator</span></nav>
+  <div class="page-head">
+    <h1>Antivirus Cost-per-Device Calculator</h1>
+    <p class="sub">A low first-year price is only the beginning. Enter the promotional price, renewal price, device count, and time period to see the real cost.</p>
+  </div>
+  <div class="content-layout">
+    <article class="content-main">
+      <div class="calc-shell">
+        <div class="calc-inputs">
+          <h2>Your numbers</h2>
+          <label>Currency
+            <select id="currency">
+              <option value="USD">US dollars (USD)</option>
+              <option value="CAD">Canadian dollars (CAD)</option>
+            </select>
+          </label>
+          <label>First-year price
+            <span class="field-wrap"><span>$</span><input id="firstPrice" type="number" min="0" step="0.01" value="49.99" inputmode="decimal" /></span>
+          </label>
+          <label>Renewal price per year
+            <span class="field-wrap"><span>$</span><input id="renewalPrice" type="number" min="0" step="0.01" value="109.99" inputmode="decimal" /></span>
+          </label>
+          <label>Devices covered by the plan
+            <input id="coveredDevices" type="number" min="1" max="100" step="1" value="5" inputmode="numeric" />
+          </label>
+          <label>Devices you actually use
+            <input id="usedDevices" type="number" min="1" max="100" step="1" value="3" inputmode="numeric" />
+          </label>
+          <label>Years to compare
+            <input id="years" type="number" min="1" max="5" step="1" value="3" inputmode="numeric" />
+          </label>
+          <div class="optional-box">
+            <h3>Optional fixed-license comparison</h3>
+            <p>Use this only if the fixed license covers the same devices and you would repurchase it after its term ends.</p>
+            <label>Fixed-license price
+              <span class="field-wrap"><span>$</span><input id="fixedPrice" type="number" min="0" step="0.01" placeholder="Optional" inputmode="decimal" /></span>
+            </label>
+            <label>Fixed-license term in years
+              <input id="fixedTerm" type="number" min="1" max="5" step="1" value="1" inputmode="numeric" />
+            </label>
+          </div>
+        </div>
+        <div class="calc-results" aria-live="polite">
+          <h2>Real cost</h2>
+          <div class="result-main">
+            <span>Total over selected period</span>
+            <strong id="totalCost">$0.00</strong>
+          </div>
+          <div class="result-grid">
+            <div><span>Cost per covered device/year</span><strong id="coveredCost">$0.00</strong></div>
+            <div><span>Cost per device you use/year</span><strong id="usedCost">$0.00</strong></div>
+            <div><span>Renewal increase</span><strong id="increase">0%</strong></div>
+            <div><span>Renewal portion</span><strong id="renewalTotal">$0.00</strong></div>
+          </div>
+          <div class="comparison" id="comparisonBox" hidden>
+            <h3>Fixed-license comparison</h3>
+            <p id="fixedSummary"></p>
+            <strong id="savings"></strong>
+          </div>
+          <p class="calc-note" id="verdict"></p>
+          <button class="copy-btn" id="copyResult" type="button">Copy result summary</button>
+          <p class="copy-status" id="copyStatus"></p>
+        </div>
+      </div>
+
+      <div class="content-card content-body" style="margin-top:18px">
+        <h2>How the calculation works</h2>
+        <p>The calculator treats the first year separately because many antivirus subscriptions use introductory pricing. The multi-year total is:</p>
+        <p><strong>first-year price + (renewal price × remaining years)</strong></p>
+        <p>It then divides that total by the number of devices and years. The “devices you actually use” figure is important because paying for ten devices while protecting three can make an apparently cheap plan expensive in practice.</p>
+        <h2>What this calculator does not include</h2>
+        <p>Sales tax, currency conversion, optional add-ons, cancellation refunds, publisher price changes, and multi-user family-plan differences are not included. If you are comparing US and Canadian offers, convert the full checkout total into the same currency first.</p>
+        <h2>Before buying</h2>
+        <ul>
+          <li>Check whether the price is a first-term promotion or the ongoing rate.</li>
+          <li>Confirm the exact device count, platforms, term, region, and renewal behavior.</li>
+          <li>Use the <a href="/resources/antivirus-renewal-price-index/">Renewal Price Index</a> to compare common introductory and reference prices.</li>
+          <li>Use the <a href="/resources/license-safety-checklist/">license safety checklist</a> before buying an unusually cheap key.</li>
+        </ul>
+      </div>
+    </article>
+    <aside class="content-side">
+      <div class="side-card side-card-green">
+        <h3>Renewal data</h3>
+        <p>See real examples of promotional and renewal/reference price gaps by brand.</p>
+        <a class="side-btn" href="/resources/antivirus-renewal-price-index/">View price index</a>
+      </div>
+      <div class="side-card">
+        <h3>Price guides</h3>
+        <a class="side-link" href="/guides/bitdefender-total-security-price/">Bitdefender Total Security price</a>
+        <a class="side-link" href="/guides/mcafee-total-protection-price/">McAfee Total Protection price</a>
+        <a class="side-link" href="/guides/avast-premium-security-price/">Avast Premium Security price</a>
+        <a class="side-link" href="/guides/avg-internet-security-price/">AVG Internet Security price</a>
+      </div>
+    </aside>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<script is:inline>
+  (function () {
+    var ids = ['currency', 'firstPrice', 'renewalPrice', 'coveredDevices', 'usedDevices', 'years', 'fixedPrice', 'fixedTerm'];
+    function el(id) { return document.getElementById(id); }
+    function num(id) {
+      var value = parseFloat(el(id).value);
+      return Number.isFinite(value) ? value : 0;
+    }
+    function whole(id, min, max) {
+      return Math.max(min, Math.min(max, Math.round(num(id) || min)));
+    }
+    function calculate() {
+      var currency = el('currency').value === 'CAD' ? 'CAD' : 'USD';
+      var money = new Intl.NumberFormat(currency === 'CAD' ? 'en-CA' : 'en-US', { style: 'currency', currency: currency });
+      var first = num('firstPrice');
+      var renewal = num('renewalPrice');
+      var devices = whole('coveredDevices', 1, 100);
+      var used = whole('usedDevices', 1, 100);
+      var years = whole('years', 1, 5);
+      var total = first + renewal * Math.max(0, years - 1);
+      var perCovered = total / devices / years;
+      var perUsed = total / used / years;
+      var increase = first > 0 && renewal > 0 ? ((renewal - first) / first) * 100 : 0;
+      var renewalPortion = renewal * Math.max(0, years - 1);
+      el('totalCost').textContent = money.format(total);
+      el('coveredCost').textContent = money.format(perCovered);
+      el('usedCost').textContent = money.format(perUsed);
+      el('increase').textContent = increase > 0 ? '+' + increase.toFixed(0) + '%' : '0%';
+      el('renewalTotal').textContent = money.format(renewalPortion);
+      var fixedPrice = num('fixedPrice');
+      var fixedTerm = whole('fixedTerm', 1, 5);
+      var box = el('comparisonBox');
+      var fixedTotal = 0;
+      var difference = 0;
+      if (fixedPrice > 0) {
+        fixedTotal = fixedPrice * Math.ceil(years / fixedTerm);
+        difference = total - fixedTotal;
+        box.hidden = false;
+        el('fixedSummary').textContent = 'Repeating the fixed license as needed would cost about ' + money.format(fixedTotal) + ' over ' + years + ' year' + (years === 1 ? '' : 's') + '.';
+        el('savings').textContent = difference >= 0 ? 'Estimated difference: ' + money.format(difference) + ' less than the renewal subscription.' : 'Estimated difference: ' + money.format(Math.abs(difference)) + ' more than the renewal subscription.';
+      } else {
+        box.hidden = true;
+      }
+      var verdict = 'Check whether the renewal price is guaranteed or only a current reference price before relying on this estimate.';
+      if (increase >= 100) verdict = 'The renewal price is at least double the first-year price. Treat the promotional price as a short-term discount, not the real long-term cost.';
+      else if (increase >= 50) verdict = 'The renewal price is substantially higher than the first-year price. Compare the multi-year total before buying.';
+      else if (increase <= 0 && first > 0 && renewal > 0) verdict = 'The entered renewal is not higher than the first-year price. Confirm that both prices cover the same product, term, region, and devices.';
+      el('verdict').textContent = verdict;
+      el('copyResult').dataset.summary = 'Antivirus cost estimate: ' + money.format(total) + ' over ' + years + ' years; ' + money.format(perUsed) + ' per actively used device per year; renewal increase ' + (increase > 0 ? '+' + increase.toFixed(0) + '%' : '0%') + (fixedPrice > 0 ? '; fixed-license comparison total ' + money.format(fixedTotal) + '.' : '.');
+    }
+    ids.forEach(function (id) {
+      el(id).addEventListener('input', calculate);
+      el(id).addEventListener('change', calculate);
+    });
+    el('copyResult').addEventListener('click', function () {
+      var text = el('copyResult').dataset.summary || '';
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { el('copyStatus').textContent = 'Copied.'; });
+      } else {
+        el('copyStatus').textContent = text;
+      }
+    });
+    calculate();
+  })();
+</script>
+
+<style>
+  .calc-shell { display: grid; grid-template-columns: minmax(280px,.9fr) minmax(300px,1.1fr); gap: 18px; }
+  .calc-inputs, .calc-results { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm); }
+  .calc-inputs h2, .calc-results h2 { margin: 0 0 18px; font-size: 22px; }
+  .calc-inputs label { display: block; font-weight: 700; font-size: 13px; color: var(--ink-2); margin-bottom: 14px; }
+  .calc-inputs input, .calc-inputs select { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 9px; font: inherit; background: #fff; }
+  .calc-inputs input:focus, .calc-inputs select:focus { outline: 2px solid rgba(131,183,53,.25); border-color: var(--brand); }
+  .field-wrap { display: flex; align-items: center; gap: 5px; }
+  .field-wrap > span { color: var(--muted); font-weight: 700; }
+  .optional-box { margin-top: 20px; padding: 16px; border-radius: 12px; background: #f7faf1; border: 1px solid #e1edcc; }
+  .optional-box h3 { font-size: 15px; margin: 0 0 5px; }
+  .optional-box p { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0 0 12px; }
+  .result-main { padding: 20px; border-radius: 14px; background: var(--brand-soft); display: flex; justify-content: space-between; gap: 18px; align-items: center; margin-bottom: 14px; }
+  .result-main span, .result-grid span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .result-main strong { font-size: clamp(30px, 4vw, 44px); color: var(--brand-dark); }
+  .result-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .result-grid > div { border: 1px solid var(--line); border-radius: 12px; padding: 15px; }
+  .result-grid strong { display: block; font-size: 21px; margin-top: 6px; }
+  .comparison { margin-top: 14px; padding: 15px; border-radius: 12px; border: 1px solid #d9e8bd; background: #fbfef6; }
+  .comparison h3 { margin: 0 0 6px; font-size: 16px; }
+  .comparison p { margin: 0 0 7px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .calc-note { margin: 16px 0; padding: 13px 14px; border-left: 4px solid var(--brand); background: #f8faf4; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+  .copy-btn { border: 0; border-radius: 9px; padding: 12px 16px; background: var(--brand); color: #fff; font-weight: 700; cursor: pointer; }
+  .copy-btn:hover { background: var(--brand-dark); }
+  .copy-status { min-height: 18px; color: var(--brand-deep); font-size: 13px; margin: 8px 0 0; overflow-wrap: anywhere; }
+  @media (max-width: 900px) { .calc-shell { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .result-grid { grid-template-columns: 1fr; } .result-main { align-items: flex-start; flex-direction: column; } }
+</style>

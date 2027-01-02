@@ -105,6 +105,8 @@ const footerCols = [
       { label: 'Contact Us', href: '/contact-us/' },
       { label: 'FAQs', href: '/faqs/' },
       { label: 'Buying Guides', href: '/guides/' },
+      { label: 'Tools & Resources', href: '/resources/' },
+      { label: 'Editorial Policy', href: '/editorial-policy/' },
       { label: 'How Digital Delivery Works', href: '/how-digital-delivery-works/' },
       { label: 'Supplier Verification', href: '/supplier-verification/' },
     ],
@@ -173,6 +175,7 @@ const footerCols = [
         <a href="/" class={path === '/' ? 'active' : ''}>Home</a>
         <a href="/shop/" class={path.startsWith('/shop') || path.startsWith('/product') ? 'active' : ''}>Shop</a>
         <a href="/guides/" class={path.startsWith('/guides') ? 'active' : ''}>Guides</a>
+        <a href="/resources/" class={path.startsWith('/resources') ? 'active' : ''}>Resources</a>
         <details class="nav-drop">
           <summary>Brands</summary>
           <div class="drop">
@@ -208,6 +211,7 @@ const footerCols = [
       <a href="/">Home</a>
       <a href="/shop/">Shop All Products</a>
       <a href="/guides/">Buying Guides</a>
+      <a href="/resources/">Tools & Resources</a>
       <details class="mnav-drop">
         <summary>Shop by Brand</summary>
         <div class="mnav-sub">

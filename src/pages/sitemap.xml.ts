@@ -23,6 +23,11 @@ export const GET: APIRoute = async () => {
     ...tags.map(t => urlEntry(`/product-tag/${t.slug}/`, today, '0.4')),
     ...pages.filter(p => p.slug !== 'shop').map(p => urlEntry(p.url, today, '0.5')),
     urlEntry('/guides/', today, '0.7'),
+    urlEntry('/resources/', today, '0.7'),
+    urlEntry('/resources/antivirus-renewal-price-index/', today, '0.8'),
+    urlEntry('/resources/antivirus-cost-calculator/', today, '0.8'),
+    urlEntry('/resources/license-safety-checklist/', today, '0.8'),
+    urlEntry('/editorial-policy/', today, '0.5'),
     ...guides.filter(g => !g.date || g.date <= today).map(g => urlEntry(`/guides/${g.slug}/`, g.date || today, '0.6')),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
