@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getVisibleProducts } from '../lib/catalog';
 import categories from '../data/categories.json';
 import brands from '../data/brands.json';
+import merchantImages from '../data/merchant-images.json';
 
 const SITE = 'https://www.topantivirussales.com';
 
@@ -24,6 +25,7 @@ const decodeEntities = (s: string) => s
   .replace(/&#\d+;/g, ' ');
 
 const stripHtml = (s: string) => decodeEntities(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const merchantImage = (src?: string) => (src && (merchantImages as Record<string, string>)[src]) || src || '';
 const activationRegionOf = (html: string) =>
   (html.match(/<strong>Region:<\/strong>\s*([^<]+)/)?.[1] || 'USA & Canada')
     .replace(/&amp;/g, '&')
@@ -84,7 +86,13 @@ export const GET: APIRoute = async () => {
     const price = p.price;
     const { gid, hasGroup } = groupId(p.name, p.slug);
     const groupKey = hasGroup ? gid : p.slug;
-    const extraImgs = (groupImgs.get(groupKey) || []).filter(s => s !== img?.src).slice(0, 3);
+    const mainImage = merchantImage(img?.src);
+    const extraImgs: string[] = [];
+    for (const src of groupImgs.get(groupKey) || []) {
+      const mapped = merchantImage(src);
+      if (mapped && mapped !== mainImage && !extraImgs.includes(mapped)) extraImgs.push(mapped);
+      if (extraImgs.length >= 3) break;
+    }
     const shippingCountries = shippingCountriesFor(activationRegionOf(p.description || ''));
     const shippingXml = shippingCountries.map(country => `      <g:shipping>
         <g:country>${country}</g:country>
@@ -97,7 +105,7 @@ export const GET: APIRoute = async () => {
       <title>${esc(p.name.slice(0, 150))}</title>
       <description>${esc(desc.slice(0, 5000))}</description>
       <link>${esc(SITE + p.url)}</link>
-      <g:image_link>${esc(img ? SITE + img.src : '')}</g:image_link>
+      <g:image_link>${esc(mainImage ? SITE + mainImage : '')}</g:image_link>
 ${extraImgs.map(s => `      <g:additional_image_link>${esc(SITE + s)}</g:additional_image_link>\n`).join('')}      <g:price>${price} ${p.currency || 'USD'}</g:price>
       <g:availability>${p.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
       <g:condition>new</g:condition>
